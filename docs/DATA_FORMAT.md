@@ -499,6 +499,15 @@ shared-basis object: an entry belongs to exactly one TCB.
 | `paragraph`  | string        | Verbatim qualifier, e.g. `"(a)"` or `"(a)(1)(2)(b)"`. Needs exactly one `provisions` entry. Checked against the resolved version's paragraphs (below), never rewritten. |
 | `effect`     | enum          | `include` (default) or `exclude`. An exclude ref needs `provisions` and takes no `to`, `skip` or `paragraph`. |
 
+**14 CFR Part 23 is two documents.** The 2017 rewrite renumbered the part, so
+`faa/23` holds 23-0 to 23-63 and `faa/23-amdt64` holds 23-64 onward (code
+`14 CFR 23 (Amdt 64+)`). A ref or citation names the one in force at its
+level: "Part 23 … including Amendments 23-1 through 23-64" is `{"document":
+"23-amdt64", "to": "23-64"}`, the rewrite's sections at 23-64. One entry may
+reference both. §§23.1457, 23.1459, 23.1529 and A23 are separate provisions
+in each document; A23 is a different appendix on each side. The tools choose
+the document. The build has no link between the two.
+
 ### Resolution rules
 
 The build resolves each entry's references **within that entry only** —

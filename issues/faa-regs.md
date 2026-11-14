@@ -222,20 +222,33 @@ cached DRS doc under `input/cache/drs/far_doc/`), transcribe them, and add a
 `text.tsv` `replace_text` row per appendix with the images as evidence. Check
 whether eCFR has a text rendering of either appendix before transcribing.
 
-### FAA-29. Part 23 from 23-64 is staged separately, not joined to Part 23
+### FAA-29. Part 23 from 23-64: aircraft not yet restaged against `23-amdt64`
 
-The rewrite (§23.2005 onward) is built as its own document `23-amdt64`
-(tools/s00_docs/FAA_REGS.md §Part 23 from Amendment 23-64): 23-64 and 23-65,
-69 sections, staged 2026-11-14, not promoted, not read against the source
-beyond a whole-tree word check against eCFR. The old `23` still stops at
-23-63. 51 basis entries on 21 models (14 TCDS, e.g. A00121CE, A00009CH) cite
-23-64 or later and still resolve to nothing: cert-basis resolution knows
-nothing of `23-amdt64`.
+The rewrite (§23.2005 onward) is its own document `23-amdt64` (23-64, 23-65,
+69 sections; not read against the source beyond a whole-tree word check
+against eCFR). Decided 2026-11-14: the two stay separate documents and the
+tools pick one by level (tools/s00_docs/FAA_REGS.md §Part 23 from Amendment
+23-64; docs/DATA_FORMAT.md). No contract change. The TCDS interpreter, the
+TCDS citation parser and the FAA deviation emitter route citations, and the
+upstream check watches eCFR Part 23 as `23-amdt64`. A prototype build of
+`data/` with the new refs (35 entries, 13 aircraft files) passed with 130 more
+resolved rows.
 
-**To close:** decide how the two join (later revisions of one document, or two
-documents linked for resolution; §§23.1457, 23.1459 and 23.1529 exist in
-both), promote, and make the upstream check watch Part 23 for amendments after
-23-65.
+Still open:
+
+- Restage the FAA TCDS and the FAA deviations, then promote the 21 aircraft
+  (14 TCDS: 3A12, A4CE, A00009CH, A1WI, A25SO, A19SO, A00072CE, A78EU,
+  A00059SE, A00121CE, A60EU, A57CE, A37CE, A00007SE) and the 2 deviation
+  records citing `Sec. 23.2400`.
+- `tools/s99_tests/compare_stages.py` stages no `23-amdt64`, so it shows these
+  lines as `doc_not_in_dataset`, not resolved. Add the series to its FAA
+  stages.
+- A citation of 23.1457, 23.1459, 23.1529 or A23 with no amendment level
+  (deviation regulation fields, ELOS lines) names the old `23`. A post-2017
+  record may mean the rewrite. The record's date could decide.
+- An entry with a document-wide ref to `23` and a scoped ref to one of those
+  four in `23-amdt64` would hold both provisions. No TCDS line does that
+  today. If one appears, the interpreter should add an exclude ref on `23`.
 
 ### FAA-30. Symbols that DRS has only as images are missing from the text
 

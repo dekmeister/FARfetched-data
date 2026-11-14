@@ -322,8 +322,22 @@ the interpreter still doesn't read:
   "Amendments 23-1 through 1- 23" (R3000, garbled range).
 - Cross-references to another field: "(for applicable amendments see
   A.II.4)" on the Piper EASA TCDS, "As per para. A.II.5".
-- Amendment 23-64 and later (PC-24, Bristell B23, G1000 NXi additions):
-  FAA-29.
+- Amendment 23-64 and later: fixed in tools 2026-11-14 (FAA-29), waiting
+  for a restage and promotion. On the 2026-11-14 staged tree, 35 of the 56
+  lines that cite 23-64+ or §23.2xxx resolve (plus the 408's whole-part line,
+  A00016WI not staged). The rest are forms in this list, independent of
+  FAA-29: a level before the list across a note ("as amended by Amendment
+  23-64 (see NOTE 9): 14 CFR 23.2010 and 23.2325(g)", 3A12, A4CE); "Appendix
+  A" in a section list (TBM 700); a level-less trailing "§ 23.2005
+  Certification Level …" or "§ 23.2010 … DDS" (Bristell B23, PC-24, PC-12);
+  titles between sections (Kodiak 200); a paragraph range "23.2270 (a) – (d)"
+  (DA 42); the 408's optional design regulations, which state no level.
+- List headers split from their sections: "Additions for 14 CFR Part 23
+  Amendment 64:" (3A12, A4CE) and A37CE's "Additions for … 14 CFR Part 23 as
+  amended by Amendment 23-64 (see NOTE 9):" are entries of their own, and the
+  sections are the next entry ("23.2000, 23.2005, 23.2010, 23.2325(g),
+  23.2510", `no_pattern`). The interpreter now refuses the header a
+  document-wide ref; joining the two entries is a TCDS layout fix.
 - An unclosed "(Note:" on a basis line (one of the F-20261112-08 leads).
 - Sections the dataset lacks at the cited level: CS 23.1310 at CS-23
   Amendment 4 (PZL M28; no `cs-23/1310.json`).
