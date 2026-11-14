@@ -10,7 +10,7 @@
         "issuer": "EASA",
         "tcds_number": "EASA.A.027",
         "revision": "10",
-        "revision_date": null,
+        "revision_date": "2025-07-01",
         "source_url": "https://www.easa.europa.eu/en/downloads/7471/en",
         "holder": "ZLIN AERO a.s."
       },
@@ -87,7 +87,14 @@
           "raw_reference": "\u00a7 23. 1323 \u2013 At the speeds above 240 km/hr, the accomplished correction is on the safe side.",
           "applicability": null,
           "applicability_notes": null,
-          "references": []
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "number": "1323"
+            }
+          ]
         },
         {
           "display_order": 6,

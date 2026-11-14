@@ -441,3 +441,36 @@ Smaller leftovers, listed once. 436 title `auciliary` (field script passed it); 
 Promoted this run, contrary to the hold in F-20261114d-01. Reader confirmed "21 FR 3339" is the correct page for the Part 3 whole-revision (script flag was the known 86a vs 3.87 mismatch). The underlying defect remains: the 86a key has no section in the source. The cite sits on a file that should probably not exist.
 - Suggested area: already F-20261114d-01
 - Promotion: promoted
+
+
+## 2026-11-14 promote-staged (sixth run today; aircraft, changed files only)
+
+- **Scope:** the developer split the promotion. Of 127 staged aircraft files, only the 40 changed ones were reviewed and promoted. The 87 new helicopter TCDS (Airbus Helicopters 40, Leonardo 17, Bell 9, Robinson 6, Sikorsky 5, others 10) were not read: the combined must-read was ~2.65M tokens, over the 800k hard stop. They are still staged. Documents and deviations: nothing to promote.
+- **Delta (40 changed):** basis-lines 19 (+2 with references), fields-only/metadata 20 (of which tcds-revision 11).
+- **Scripts:** fields.py 21 field changes, 14 distinct checks, all ok (`manufacturer_group` 9, `tcds.holder` 1, `tcds.revision_date` 4). `not_read.tsv`: `fields: verified by script` 8. Candidate (staged over data/) built with zero unresolved references; the post-promotion build also passes, zero unresolved.
+- **Reading:** 25 items read / 25 available, 5 batches, 1 wave: 19 basis-lines diffs, 1 references diff, 5 field samples (all ok). No document or deviation items.
+- **Cost:** estimated ~287,100 tokens; actual ~321,000 (5 Sonnet readers: 52.8k/75.8k/57.1k/74.5k/60.9k), 1.12× the estimate, within tolerance. Readers judged against the pipeline's text slices in the batches, not the PDFs.
+- **Promoted:** aircraft 39 changed files (all 20 field-only plus 19 basis-line files). **Held back:** `aircraft/airbus-defence-and-space-s-a/c-295.json` (F-20261114f-01). Not reviewed, still staged: 87 new files. Orphans left for the user: 288 aircraft files under data/ that are not in staged (`tools/out/reports/promote_orphans_aircraft.tsv`; the count is against the approved partial tree, so not meaningful). Orphans from the full step-1 dry run: none.
+- **Pre-existing seen:** `regulation-no-refs` on the merged Aviat Part 23 line and on Hawker 4000 elect-to-comply lines (references `[]`); runaway lines on Be-200ES-E (3.1.3.2, 2037 chars) and C-295 (line 43). New check hits on the 6 other kept files are these same lines, re-flagged because line numbers moved.
+- **Check candidates:** regulation lines with `references: []` whose text contains `Amdt N`, `Amendment N` or `Change N`; `raw_reference` ending in a stray footnote digit after `)`, like `(CS-25 Amdt 1)2`; an EASA basis line starting with a section number such as `\d+\.\d+ For modification` whose applicability is non-null and was inherited from the previous bullet.
+
+### F-20261114f-01 · major · tcds-lines · aircraft/airbus-defence-and-space-s-a/c-295.json (EASA.A.186 rev 8)
+
+New in staged: lines 33-35 carry applicability "• For HIRF / Elect to comply". Line 34 is the "For Powerplant" FAR 25.901 entry, not HIRF. Line 35 is one runaway line holding the whole 9.11-9.18 block, so every 9.11+ requirement is now labelled HIRF. data/ had applicability `None` there. The staged merge of line 43 is otherwise an improvement (stray ` .` artefacts removed, Form NR 90 furniture gone), but 43 is still a runaway with applicability "Plus for Safety" (pre-existing).
+- Source: input/TCDS/EASA/EASA.A.186_Issue8.pdf p.67 (tcds_text lines 3307-3312)
+- Suggested area: issues/ EASA TCDS file (applicability carry-over on bullet lists)
+- Promotion: held back
+
+### F-20261114f-02 · major · tcds-lines · aircraft/aviat-aircraft-inc/a-1c-180.json (EASA.IM.A.294 rev 4)
+
+Merged Part 23 `raw_reference` is cut off after "Other standards conforming to TC/TCDS". Source continues "standards certified by individual EU member States prior to 28 September 2003 are also acceptable." a-1a and a-1b carry the full text. Pre-existing (staged otherwise fixes the split line at "1.").
+- Source: input/TCDS/EASA/EASA.IM.A.294_Issue4.pdf p.4
+- Suggested area: issues/ EASA TCDS file
+- Promotion: promoted (pre-existing)
+
+### F-20261114f-03 · minor · tcds-references · aviat a-1, a-1a, a-1b, a-1c-180; textron-aviation-inc/4000.json
+
+Staged improves these (split lines merged, junk lines removed, 4000's elect-to-comply section numbers restored and 25.981(a)(3)/25.1435 split), but the lines still have `references: []`: "Part 23 ... dated 1. February 1965, Amendment 23-1 thru 23-31" and the 4000's 25.723, 25.791, 25.981(a)(3), 25.1435 (CS-25 Amdt 1). On the 4000, `raw_reference` now starts `- ` for the source's U+F02D bullet glyph, and 25.981(a)(3) ends in a stray footnote digit (`Amdt 1)2`). Be-200ES-E: runaway 3.1.3.2 line (2037 chars) swallows the SC list; the staged change only drops the Form NR 90C footer inside it.
+- Source: input/TCDS/EASA/EASA.IM.A.294_Issue4.pdf p.4; EASA.IM.A.172_Issue4.pdf p.5; EASA.IM.A.114_Issue3.pdf p.5-6
+- Suggested area: issues/ EASA TCDS file (not checked against open issues)
+- Promotion: promoted (pre-existing)
