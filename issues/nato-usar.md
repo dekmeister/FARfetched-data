@@ -59,7 +59,7 @@ sample-review the 250 `line-split` versions (a spot check of 40 read right).
 
 ### NATO-5. Limits of the continuity review
 
-505 provisions, 848 versions; eight decision rows cover the identity breaks.
+506 provisions, 849 versions; eight decision rows cover the identity breaks.
 
 - Not decided row by row: 8 same-number pairs that continue on an identical
   title with rewritten text (57, U2, 341, U850, 1195, 1197, 1199, 1201).
@@ -83,15 +83,3 @@ the next sibling label) finds only this provision. Audit F-20261112-12.
 **To close:** keep a break before a whole source line that ends in `:` after
 a sentence end and before a sibling label (extractor and structure rule), or
 accept it for one provision.
-
-### NATO-8. USAR.1769 runs on into USAR.1765(c)
-
-The heading `U1769 USAR.U1769 "Abort" control for automatic take-off system
-or automatic landing system`, `See AMC.1769` and its body (`Where a UAV
-System is equipped …`) are stored as the end of U1765 (c), and there is no
-U1769 provision. STANAG 4671 Ed1 p. 159; AEP-4671 EdB V1 heading p. 179
-(1-I-12), body p. 180. The extractor misses a heading that starts
-`U1769 USAR.U1769`. Found by a TEXT-1 reader, 2026-11-14.
-
-**To close:** recognise that heading form in extract, re-stage, and check no
-other heading is missed the same way.
