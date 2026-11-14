@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "4E84F045F9A325A386258402004608E9.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-A-9",
+  "title": "Operation Test Compliance for Fly-by-Wire Flight Control Systems",
+  "stage": "final",
+  "published_on": "2018-06-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/4E84F045F9A325A386258402004608E9.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.671 | Sec. 25.681 | Sec. 25.683",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "671"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "681"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "683"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

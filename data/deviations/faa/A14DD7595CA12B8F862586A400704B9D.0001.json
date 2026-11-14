@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "A14DD7595CA12B8F862586A400704B9D.0001",
+  "kind": "elos",
+  "number": "PS12-0038-P-19",
+  "title": "Equivalent Level of Safety (ELOS) Finding for the Fuel Tank Ignition Prevention - Hot Surface Ignition Temperature on the Boeing Model 737-7/-8/-9/-8200/-10 airplanes, Project # PS12-0037, PS12-0038, PS12-0039, PS15-0560, and PS17-0010",
+  "stage": "final",
+  "published_on": "2021-03-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A14DD7595CA12B8F862586A400704B9D.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "737-7 | 737-8 | 737-9 | 737-10 | 737-8200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.981",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "981"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID128539061520231002122301.0001",
+  "kind": "elos",
+  "number": "AT-01-2015-0016-P-3-GVII",
+  "title": "Equivalent Level of Safety Finding for Turbine Tailpipe Fire Detection",
+  "stage": "final",
+  "published_on": "2023-09-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID128539061520231002122301.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVIII-1 | GVIII-2",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1181 | Sec. 25.1183 | Sec. 25.1187 | Sec. 25.1193 | Sec. 25.1203",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1181"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1183"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1187"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

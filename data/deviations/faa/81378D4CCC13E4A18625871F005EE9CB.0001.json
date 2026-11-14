@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "81378D4CCC13E4A18625871F005EE9CB.0001",
+  "kind": "elos",
+  "number": "ST17570LA-T-F-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements for External Modifications on a Cessna Model 560 Citation V airplane.",
+  "stage": "final",
+  "published_on": "2021-06-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/81378D4CCC13E4A18625871F005EE9CB.0001",
+  "applicant": "Coulson Aviation (USA) Inc",
+  "make": "Textron Aviation Inc.",
+  "model": "560",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

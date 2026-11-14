@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "AB87A88B8ADF751D862582BA00694571.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-S-34",
+  "title": "Cabin Ventilation Humidity Requirement",
+  "stage": "final",
+  "published_on": "2017-09-25",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/AB87A88B8ADF751D862582BA00694571.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.831",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "831"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

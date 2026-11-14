@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "CAED7D2F77DDCDAD8625840200461BD4.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-P-15",
+  "title": "Engine and APU Fire Protection",
+  "stage": "final",
+  "published_on": "2018-07-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/CAED7D2F77DDCDAD8625840200461BD4.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1193",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

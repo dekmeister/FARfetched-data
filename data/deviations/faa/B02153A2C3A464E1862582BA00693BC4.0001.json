@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "B02153A2C3A464E1862582BA00693BC4.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-A-12",
+  "title": "Failure Criteria Considered Under the Aeroelastic Stability Requirements",
+  "stage": "final",
+  "published_on": "2017-06-08",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/B02153A2C3A464E1862582BA00693BC4.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300",
+  "regulation_ref": "Sec 25.629 | Sec. 21.21 | Sec. 25.671 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "629"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "671"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

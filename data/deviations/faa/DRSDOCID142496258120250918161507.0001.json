@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID142496258120250918161507.0001",
+  "kind": "elos",
+  "number": "ST11148IB-T-S-5 Regulatory",
+  "title": "quivalent Level of Safety (ELOS) Finding for Equipment, Systems, and Installation Requirements: Use of ARAC Recommendations to 14 CFR 25.1301 and 25.1309",
+  "stage": "final",
+  "published_on": "2025-08-27",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID142496258120250918161507.0001",
+  "applicant": "Israel Aerospace Industries (IAI)",
+  "make": "The Boeing Company",
+  "model": "777-300ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1301 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

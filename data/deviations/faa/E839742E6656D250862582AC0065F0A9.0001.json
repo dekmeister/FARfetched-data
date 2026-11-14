@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "E839742E6656D250862582AC0065F0A9.0001",
+  "kind": "elos",
+  "number": "AT10750IB-T-CS-7",
+  "title": "Increase of the Maximum Passenger Capacity",
+  "stage": "final",
+  "published_on": "2018-06-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E839742E6656D250862582AC0065F0A9.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A319-111 | A319-112 | A319-113 | A319-114 | A319-115 | A319-131 | A319-132 | A319-133 | A319-151N | A319-171N",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

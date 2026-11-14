@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "975CF9D1BB9E106186257CD10068C628.0001",
+  "kind": "elos",
+  "number": "TC00952IB-T-P-21",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Ignition Switches on a Dassault Aviation Model Falcon 5X airplane, FAA Project # TC00952IB-T",
+  "stage": "final",
+  "published_on": "2014-05-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/975CF9D1BB9E106186257CD10068C628.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Falcon 5X",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1145",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1145"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

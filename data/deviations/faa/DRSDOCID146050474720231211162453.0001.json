@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID146050474720231211162453.0001",
+  "kind": "elos",
+  "number": "TXTAV-18571-P-2",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Powerplant Valve Indication",
+  "stage": "final",
+  "published_on": "2023-12-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID146050474720231211162453.0001",
+  "applicant": "Textron Aviation Inc.",
+  "make": "Textron Aviation Inc.",
+  "model": "560XL (XLS+ BPC)",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1141",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1141"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

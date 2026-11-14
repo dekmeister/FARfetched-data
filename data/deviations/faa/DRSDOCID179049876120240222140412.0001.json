@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID179049876120240222140412.0001",
+  "kind": "elos",
+  "number": "ODA-2547-02-F-1",
+  "title": "Vibration/Buffeting Compliance Criteria, Upgrade of 2Ku to an Intelsat Electronically Steerable Antenna (ESA) Installation",
+  "stage": "final",
+  "published_on": "2024-02-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID179049876120240222140412.0001",
+  "applicant": "Delta Engineering Corporation",
+  "make": "The Boeing Company",
+  "model": "737-8 | 737-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

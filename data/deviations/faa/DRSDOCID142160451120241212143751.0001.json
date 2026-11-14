@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID142160451120241212143751.0001",
+  "kind": "elos",
+  "number": "ODA-GED-P343-25.773(a)(2)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Test Requirements for Effects on Pilot Compartment View",
+  "stage": "final",
+  "published_on": "2024-12-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID142160451120241212143751.0001",
+  "applicant": "ALOFT AeroArchitects",
+  "make": "Embraer S.A.",
+  "model": "ERJ 170-100 LR | ERJ 170-100 SE | ERJ 170-100 STD | ERJ 170-100 SU | ERJ 170-200 LL | ERJ 170-200 LR | ERJ 170-200 STD | ERJ 170-200 SU",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

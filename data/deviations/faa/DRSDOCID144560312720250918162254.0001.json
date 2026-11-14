@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID144560312720250918162254.0001",
+  "kind": "elos",
+  "number": "ST11148IB-T-SE-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Test Requirements for Effects on Pilot Compartment View",
+  "stage": "final",
+  "published_on": "2025-08-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID144560312720250918162254.0001",
+  "applicant": "Israel Aerospace Industries (IAI)",
+  "make": "The Boeing Company",
+  "model": "777-300ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.733",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "733"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "2BF1343F69C8D91986257F4E0056116B.0001",
+  "kind": "elos",
+  "number": "TC6918SE-T-CS-1",
+  "title": "INFORMATION: Equivalent Level of Safety Finding for Escape Slide Inflation Times on Boeing Model 787-8/-9/-10 (Project Nos. TC6918SE-T, PS06-0496, PS06-0497, PS13-0546 and PS14-1031)",
+  "stage": "final",
+  "published_on": "2015-11-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/2BF1343F69C8D91986257F4E0056116B.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787-8 | 787-9 | 787-10",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.809 | Sec. 25.810",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "809"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "810"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

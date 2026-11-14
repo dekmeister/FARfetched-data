@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "C9D8610757B826DD86257E3600499D34.0001",
+  "kind": "elos",
+  "number": "PS09-0863-P-9",
+  "title": "Fire Safety Requirements for the PW4062 Engine Fan Case",
+  "stage": "final",
+  "published_on": "2014-10-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C9D8610757B826DD86257E3600499D34.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "767-2C",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1181 | Sec. 25.1182",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1181"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1182"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

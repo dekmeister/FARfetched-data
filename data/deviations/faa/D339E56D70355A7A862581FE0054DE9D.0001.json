@@ -1,0 +1,82 @@
+{
+  "issuer": "FAA",
+  "record_id": "D339E56D70355A7A862581FE0054DE9D.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-A-11",
+  "title": "Ground Load Conditions",
+  "stage": "final",
+  "published_on": "2017-11-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/D339E56D70355A7A862581FE0054DE9D.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.471 | Sec. 25.473 | Sec. 25.477 | Sec. 25.479 | Sec. 25.481 | Sec. 25.485 | Sec. 25.493 | Sec. 25.499 | Sec. 25.503 | Sec. 25.507 | Sec. 25.511 | Sec. 25.723",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "471"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "473"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "477"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "479"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "481"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "485"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "493"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "499"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "503"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "507"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "511"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "723"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

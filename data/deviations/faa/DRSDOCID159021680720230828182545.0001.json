@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID159021680720230828182545.0001",
+  "kind": "elos",
+  "number": "AT10903IB-T-C-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for pressurization prevention means for ATR 72-212A Large Cargo Door (LCD) including an Embedded/Crew Door located on the forward left side.",
+  "stage": "final",
+  "published_on": "2020-05-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID159021680720230828182545.0001",
+  "applicant": "ATR",
+  "make": "ATR - GIE Avions de Transport R\u00e9gional",
+  "model": "ATR72-212A",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.783",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "783"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

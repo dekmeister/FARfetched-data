@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "AEAE980401167219862578E7006DF456.0001",
+  "kind": "elos",
+  "number": "PS06-0413-F-20",
+  "title": "Standby Air Data System on Boeing Models 787-8",
+  "stage": "final",
+  "published_on": "2011-08-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/AEAE980401167219862578E7006DF456.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787-8",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1325",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1325"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -374,3 +374,70 @@ The restored `(a)` reads `3.1833.189` where the PDF has `3.183-3.189` (p.12-13).
 - Also minor: 411.json restored `(a)` keeps `instgjlation` (OCR).
 - Suggested area: issues/ CAR file
 - Promotion: promoted (pre-existing; staged is no worse)
+
+## 2026-11-14 promote-staged (fourth run today; all remaining CAR 3 words/metadata files)
+
+- **Delta:** 443 files: 307 fields-only, 427 with metadata, 126 with words, 12 layout-only (CAR 3 `caa/car-3` and `cab/car-3-reissue`, all documents). Aircraft and deviations: nothing to promote (0 changes). Build: candidate and data/ both build, 0 unresolved; `text_missing` 98 → 90, `paragraphs` 73,805 → 73,896.
+- **Checked by script:** fields.py 98 distinct checks over 605 field changes: `title_at_revision 63 ok`, `publication_cite 22 ok / 2 flag` (cited kind), `provenance 11 unverifiable`. Whole-tree new hits: 28 checks + 58 scan hits, all attached to items and read (length-drop/jump, truncated-end, duplicate-paragraph, toc-run, stray-symbols): dismissed except as logged below. No `VERSIONS` flags.
+- **Reading:** 159 items read of the available: 13 field flags + 7 field samples (of 85), 139 words diffs (all); layout-only 0 of 12 and the 304 fields-only/metadata files not read (`not_read.tsv`: "fields: verified by script"). 13 batches, 1 wave. Downscaled to class_sample 0, field_sample 5, cite_sample 2.
+- **Cost:** estimated ~691k; actual ~886k (13 readers, 1 wave): +28%, under a third, but the field batch ran 96k vs 40k est and diff batches ~66k vs ~55k each. `BASE["diff"]` 2,500 → 3,400 and `BASE["field"]` 600 → 3,000 raised in `batches.py` (user asked for recalibration).
+- **Result:** 2 blocker (both pre-existing), 9 major, 7 minor findings in 25 items; every other word hunk read was a fix (trailing amendment text, FR filing lines, TOC bleed, title tails, `TEXT MISSING` filled from source).
+- **Promoted:** 442 files (all `caa/car-3` and `cab/car-3-reissue` changes, with `_document.json` unchanged) via `promote --staged $S/approved/documents`. Includes 84a/85a/84/85/1 (earlier held for F-20261114c-01/02; now read in the diff batches without a new blocker).
+- **Held back:** `cab/car-3-reissue/86a.json` (F-20261114d-01): its only change is adding a cite to a section CAR3R-0 doesn't print.
+- **Orphans left for the user:** 0 at the step-1 dry runs. (The 326 listed by the partial approved-tree run are meaningless.)
+- **Pre-existing seen:** `auciliary` title typo on 436 (01.10/06.11), `i tems` on 636, 698 body holds the next provision "3.699", 304 table flat and `{e)`, 186(a) formula OCR salad, 583 text is the Subpart E TOC, 270 CAR3-0 text is the contents page (should be `TEXT MISSING`), `USCOMM-DC` furniture on 75, 396 and 779 `TEXT MISSING` where the amendment text exists in source.
+- **Check candidates:** a version text made of a run of `3.NNN Title.` TOC entries, or ending in an `AUTHORITY: §§ … SOURCE: §§ …` footer. Short lowercase margin fragments after a closing `]` or between sentences (`uance.`, `clude all those`, `Fcate.`). Text ending `tion]` after `§§ N.NNN-N,` (OCR-split "[Deletion]" tag), or `formula: ]` with no formula line. `USCOMM-DC-NNNN` tokens. A `title_at_revision` with OCR letter swaps (`auciliary`). A document key with no matching `§ N` in its source TOC (86a vs printed 3.87). A trailing section-group heading run onto the last provision (`HULLS AND FLoats`).
+
+### F-20261114d-01 · blocker · metadata · documents/cab/car-3-reissue/86a.json CAR3R-0
+
+The key `86a` has no section in CAR3R-0: the section printed is §3.87 "Landing requirements; airplanes of 6,000 lbs. or less" (TOC and p.8 col.3). The file is `TEXT MISSING` with title `6,0000lbs`. Staged adds `publication_cite: 21 FR 3339` (correct for the whole-Part revision, p.3339) to this non-existent section. Same defect already in data/.
+- Source: input/Regs/CAR/FR/FR-1956-05-22.txt p.5; CAR3R-0 p.8
+- Suggested area: issues/ CAR file (key/section mismatch; probably override or extractor)
+- Promotion: held back (the only change adds a cite to a section that doesn't exist)
+
+### F-20261114d-02 · major · boundary · documents/cab/car-3-reissue/583.json, documents/caa/car-3/270.json CAR3-0
+
+Version text is the contents page, not the provision. 583 CAR3R-0: Subpart E TOC ("3.584 Correction factor…"); source line 14579 has the one-sentence body (100 F. at sea level, decreasing 3.6 F. per thousand feet). 270 CAR3-0: staged makes the TOC text longer, adding more TOC lines and the AUTHORITY/SOURCE footer; source has only the TOC entry (line 178), so it should be `TEXT MISSING` as 3.791 CAR3-0 correctly is. Both already in data/.
+- Suggested area: issues/ CAR file
+- Promotion: promoted (pre-existing, staged no worse; 583 reader marked blocker)
+
+### F-20261114d-03 · major · furniture · documents/caa/car-3/{11,12,702}.json, cab/car-3-reissue/364.json
+
+New content has OCR debris the source doesn't have: 11 CAR3-12 (d)(2) stray `Fcate. tion … requir onditions … uired.` (PDF p.20-21 reads clean); 12 CAR3-3 ends `uance. clude all those` after the closing `]` (lines 582-591); 702 CAR3-14 figure 3-15/3-16/3-17 table debris run into (b) and the (1)-(3) lead-in; 364 CAR3R-0 ends with the next heading `HULLS AND FLoats` run on.
+- Promotion: promoted (each replaces TOC junk, `TEXT MISSING` or worse text)
+
+### F-20261114d-04 · major · formula · documents/caa/car-3/217.json CAR3-13; documents/cab/car-3-reissue/186.json CAR3R-0
+
+217: incremental tail load formula Δt = 0.1KUVS_t a_t(1 − 3.58a_w/R_w) and its where-list are an image in the source (CAR3-13_full.pdf p.56); staged text ends `formula: ]`. 186(a): load-factor formula is OCR salad (`2=81+ Ww 10,000 eBory…`); scan p.12 shows n = 2.1 + 24,000/(W+10,000) with a limit the reader couldn't read. Staged moves the 186 text to the right section; not fixed.
+- Suggested area: issues/ CAR file (formula override)
+- Promotion: promoted (217 new content; 186 pre-existing)
+
+### F-20261114d-05 · minor · ocr/boundary · documents/cab/car-3-reissue/{436,636,698,304,359,396,184,779,75}.json, caa/car-3/383.json
+
+Smaller leftovers, listed once. 436 title `auciliary` (field script passed it); 636 title `i tems`; 698 body still holds next provision `33.699 Landing light installation`; 304 casting-factor table flat, `(c)` read as `{e)`; 359 keeps leading `. . * * .` and trailing `§§ 3.359-1…tion]`; 396 (CAR3R-2) now `TEXT MISSING`, real text at CAR3R-2.raw.txt l.166+ ("13. By adding a new § 3.396"); 184 and 779 `TEXT MISSING` where the amendment only adds words (779's sentence is printed in source); 75 ends `USCOMM-DC~10077 a2o`; 383 ends on a comma, as the source does (no defect).
+- Promotion: promoted (all staged-no-worse; 396/184/779 improve on preamble junk)
+
+
+## 2026-11-14 promote-staged (fifth run today; NATO U1769 + layout, 156 FAA deviation titles, 86a cite)
+
+- **Delta:** deviation fields-only 156 (plus 6643 `key` → `record_id` renames, ignored per the developer: trivial); document new-file 1 (nato U1769), words 1 (U1765), layout-only 16, fields-only/metadata 1 (cab 86a cite). Aircraft: nothing.
+- **Scripts:** fields.py `deviation.title` 156 flag, `publication_cite` 1 flag. All 156 title flags machine-checked as one cause: old title held a literal `\n` (backslash-n) that the DRS listing also carries as text; staged drops it, and the titles are otherwise identical (whitespace-normalised, 156/156). Checked by script, not read. checks.py: 0 new hits; scan_data: 59 hits, all CAR (not in this delta). Candidate build OK (schema v16, 0 unresolved). Base data/ could not be built before promotion (still `key`; schema already wants `record_id`).
+- **Reading:** 13 items read, 3 batches, 1 wave: 1 field flag (86a cite), 10 diff (2 words, 8 of 26 layout-only sampled), 2 full (U1769 × 2 editions). Deviation title flags not read (script-checked).
+- **Cost:** estimated ~108,800 tokens; actual 166,700 (3 Sonnet readers, 52k/59k/55k) — about 1.5× the estimate, over the one-third tolerance. Constants raised in batches.py (READER_OVERHEAD 40k, full-doc 8k, diff 2k); the same plan now estimates ~201k.
+- **Promoted:** documents 18 changed + 1 new (all of the above); deviations 6799 (156 titles + renames). Held back: none. Orphans: none. Build after promotion passes. Dry runs show nothing left.
+- **Pre-existing seen:** 86a is a key with no matching section (already F-20261114d-01).
+- **Check candidates:** NATO USAR version text starting `See AMC.` followed by a capitalised word on the same line (source has a paragraph break).
+
+### F-20261114e-01 · minor · structure · documents/nato/stanag-4671/U1769.json (Ed1, EdB-V1)
+
+"See AMC.U1769" is its own paragraph in both PDFs, followed by a blank line and "Where a UAS…". Staged text is one flat line, so the cross-reference runs into the body. Words and numbers match the source.
+- Source: input/Regs/NATO/AEP-4671 EdB V1 and STANAG-4671 Ed1, USAR U1769
+- Not checked: EdB-V1 `publication_cite` "NSO/0427(2019)JCGUAS/4671" not found in the pdftotext output (cover page image?); other NATO files use the same cite.
+- Suggested area: issues/text-layout.md (TEXT-)
+- Promotion: promoted (new file; staged no worse than the data/ state, which lacked it)
+
+### F-20261114e-02 · minor · metadata · documents/cab/car-3-reissue/86a.json CAR3R-0
+
+Promoted this run, contrary to the hold in F-20261114d-01. Reader confirmed "21 FR 3339" is the correct page for the Part 3 whole-revision (script flag was the known 86a vs 3.87 mismatch). The underlying defect remains: the 86a key has no section in the source. The cite sits on a file that should probably not exist.
+- Suggested area: already F-20261114d-01
+- Promotion: promoted

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID166242735020220411203526.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-10",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Critical Thrust Reverser on Airbus Model A350-900, A350-1000 and A330-841, A330-941 (New Engine Option) airplanes, FAA Project Numbers TC0544IB-T, AT10383IB-T and AT10413IB-T.",
+  "stage": "final",
+  "published_on": "2022-04-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID166242735020220411203526.0001",
+  "applicant": "Airbus SAS",
+  "make": "Airbus SAS",
+  "model": "A330-841 | A330-941",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.933 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "933"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX3035F.0001",
+  "kind": "exemption",
+  "number": "3035F",
+  "title": null,
+  "stage": "final",
+  "published_on": "1988-04-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX3035F.0001",
+  "applicant": "Boeing Commercial Airplane Co.",
+  "model": "Boeing B-747-206B | Boeing B-747-283B | Boeing B-747-306 | Boeing B-747-356BC | Boeing B-747-357 | Boeing B-747-357BC | N221GE | N221GF | N1295E | N1298E | N1309E | N4501Q | N4502R | N4548M | N4551N",
+  "regulation_ref": "21.601 | 25.1301(a) | 25.1303(b)(2)",
+  "disposition": "Amendment",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301",
+      "paragraph": "(a)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1303",
+      "paragraph": "(b)(2)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "21.601",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

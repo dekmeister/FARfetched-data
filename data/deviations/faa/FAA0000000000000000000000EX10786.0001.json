@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX10786.0001",
+  "kind": "exemption",
+  "number": "10786",
+  "title": null,
+  "stage": "final",
+  "published_on": "2013-06-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX10786.0001",
+  "applicant": "Wipaire, Incorporated",
+  "model": "C-208 | C-208B",
+  "regulation_ref": "135.113 | Part 23.3(a)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "3",
+      "paragraph": "(a)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "135.113",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

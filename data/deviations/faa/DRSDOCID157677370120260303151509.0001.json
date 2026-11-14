@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID157677370120260303151509.0001",
+  "kind": "elos",
+  "number": "ST11792IB-R-29.807",
+  "title": "Equivalent Level of Safety (ELOS) Finding for passenger emergency exits \u2013 other than side-of-fuselage",
+  "stage": "final",
+  "published_on": "2024-03-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID157677370120260303151509.0001",
+  "applicant": "M.A.G. Mecaer Aviation Group S.P.A.",
+  "make": "Airbus Helicopters",
+  "model": "H160-B",
+  "regulation_ref": "Sec. 21.21 | Sec. 29.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

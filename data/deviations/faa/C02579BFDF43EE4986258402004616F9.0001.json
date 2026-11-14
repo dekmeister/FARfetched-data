@@ -1,0 +1,57 @@
+{
+  "issuer": "FAA",
+  "record_id": "C02579BFDF43EE4986258402004616F9.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-P-12",
+  "title": "Digital-Only Display of Engine High Pressure Rotor Speed, Engine Oil Pressure, Oil Temperature, Engine Vibration Monitor, and Fuel Temperature",
+  "stage": "final",
+  "published_on": "2018-07-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C02579BFDF43EE4986258402004616F9.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.901 | Sec. 25.903 | Sec. 25.1305 | Sec. 25.1309 | Sec. 25.1321 | Sec. 25.1322 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "901"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "903"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1305"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1321"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1322"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

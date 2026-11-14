@@ -1,0 +1,39 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA000000000000000000000000EX108.0001",
+  "kind": "exemption",
+  "number": "108",
+  "title": null,
+  "stage": "final",
+  "published_on": "1960-08-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA000000000000000000000000EX108.0001",
+  "applicant": "Dept. Natural Resources State Of Wa",
+  "regulation_ref": "25.80 | 43.30(A)(12) | 49.15 | 49.24 | 54.2(A) | 60.17(C)",
+  "disposition": "Granted",
+  "citation_gaps": [
+    {
+      "cited": "25.80",
+      "reason": "section_not_in_document"
+    },
+    {
+      "cited": "43.30(A)(12)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "49.15",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "49.24",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "54.2(A)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "60.17(C)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

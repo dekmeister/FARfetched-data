@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "F84E73CCD13D5FFE86257F4E005A705F.0001",
+  "kind": "elos",
+  "number": "TC6918SE-T-ES-19",
+  "title": "INFORMATION: Equivalent Level of Safety Finding on Cabin Altitude Warning System for Operations into High Altitude Airports for the Boeing Company Model 787-8/-9/-10 (Project Nos. TC6918SE-T, PS06-0496, PS06-0497, PS13- 0546 and PS14-1031)",
+  "stage": "final",
+  "published_on": "2015-11-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/F84E73CCD13D5FFE86257F4E005A705F.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787-8 | 787-9 | 787-10",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841 | Sec. 25.1309 | Sec. 25.1447",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

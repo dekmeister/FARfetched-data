@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID182503670020240109162958.0001",
+  "kind": "elos",
+  "number": "AT-01-2015-0016-S-27-GVII",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Combined Aircraft Pressurization Outflow and Positive Pressure Differential Relief Valves",
+  "stage": "final",
+  "published_on": "2024-01-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID182503670020240109162958.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVIII-1 | GVIII-2",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.365 | Sec. 25.841 | Sec. 25.843 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "365"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "843"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

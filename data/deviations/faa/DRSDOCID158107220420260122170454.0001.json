@@ -1,0 +1,52 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID158107220420260122170454.0001",
+  "kind": "elos",
+  "number": "AT11910IB-A-23.1303",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Indications removal from Primary Flight Displays during ground phase",
+  "stage": "final",
+  "published_on": "2025-12-29",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID158107220420260122170454.0001",
+  "applicant": "Daher/Socata A/S",
+  "make": "Daher Aerospace",
+  "model": "TMB 700",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.1301 | Sec. 23.1303 | Sec. 23.1309 | Sec. 23.1311 | Sec. 23.1321 | Sec. 23.1459",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1301"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1303"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1311"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1321"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1459"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

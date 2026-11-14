@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID193943618420251210144934.0001",
+  "kind": "elos",
+  "number": "ODA-ADC-0214-SE-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Test Requirements for Effects on Pilot Compartment View",
+  "stage": "final",
+  "published_on": "2025-12-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID193943618420251210144934.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "The Boeing Company",
+  "model": "DC-9-81 (MD-81) | DC-9-82 (MD-82) | DC-9-83 (MD-83) | DC-9-87 (MD-87) | MD-88 | MD-90-30",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID192069978820230621151548.0001",
+  "kind": "elos",
+  "number": "AT11224IB-A-P-2",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Current Speed Control (CSC) \u2013 Motion and Effect of Cockpit Control and Engine Controls",
+  "stage": "final",
+  "published_on": "2022-12-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID192069978820230621151548.0001",
+  "applicant": "Embraer S.A.",
+  "make": "Embraer S.A.",
+  "model": "EMB-505",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.779 | Sec. 23.1143",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "779"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1143"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

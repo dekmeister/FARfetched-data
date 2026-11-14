@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX1406.0001",
+  "kind": "exemption",
+  "number": "1406",
+  "title": null,
+  "stage": "final",
+  "published_on": "1971-08-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX1406.0001",
+  "applicant": "Trans World Airlines, Inc.",
+  "model": "Boeing B-747 | N17106",
+  "regulation_ref": "25.809 | 121.310",
+  "disposition": "Letter Grant",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "809"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.310",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

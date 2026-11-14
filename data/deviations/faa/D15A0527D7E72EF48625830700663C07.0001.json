@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "D15A0527D7E72EF48625830700663C07.0001",
+  "kind": "elos",
+  "number": "TC0777IB-T-P-15",
+  "title": "Engine Ignition Switch",
+  "stage": "final",
+  "published_on": "2018-09-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/D15A0527D7E72EF48625830700663C07.0001",
+  "applicant": "Mitsubishi Aircraft Corporation",
+  "make": "Mitsubishi Aircraft Corporation",
+  "model": "MRJ-200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1145",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1145"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

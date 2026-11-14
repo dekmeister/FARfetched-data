@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID165048392820250314200234.0001",
+  "kind": "elos",
+  "number": "ENV24051-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2024-12-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID165048392820250314200234.0001",
+  "applicant": "Nextant Aerospace",
+  "make": "Bombardier Inc.",
+  "model": "CL-600-2B16 (601-3A Variant) | CL-600-2B16 (601-3R Variant) | CL-600-2B16 (604 Variant)",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

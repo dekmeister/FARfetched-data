@@ -1,0 +1,20 @@
+{
+  "issuer": "FAA",
+  "record_id": "CE8379AFE5320C6286257632006DB2D8.0001",
+  "kind": "elos",
+  "number": "8040-ELOS-97-NE-01",
+  "title": "Foreign object ingestion (bird ingestion)",
+  "stage": "final",
+  "published_on": "2009-08-27",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/CE8379AFE5320C6286257632006DB2D8.0001",
+  "applicant": "General Electric",
+  "make": "General Electric Aircraft Engines",
+  "model": "CF34-8C1",
+  "regulation_ref": "Sec. 33.77",
+  "citation_gaps": [
+    {
+      "cited": "Sec. 33.77",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

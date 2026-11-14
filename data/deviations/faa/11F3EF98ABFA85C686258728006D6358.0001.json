@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "11F3EF98ABFA85C686258728006D6358.0001",
+  "kind": "elos",
+  "number": "ST06344WI-T-P-1, Revision A",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Powerplant Instrumentation for RCI LDS-2100 Installation on Boeing 767-300F Series Aircraft, FAA Project # ST06344WI-T",
+  "stage": "final",
+  "published_on": "2019-11-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/11F3EF98ABFA85C686258728006D6358.0001",
+  "applicant": "Rockwell Collins, Inc.",
+  "make": "Boeing Company, The",
+  "model": "767-300 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

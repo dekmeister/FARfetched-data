@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID165470665520230925142452.0001",
+  "kind": "elos",
+  "number": "TC8700AT-T-S-17 Rev. 1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Control System Failure Criteria",
+  "stage": "final",
+  "published_on": "2022-05-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID165470665520230925142452.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVI | GVIII-1 | GVIII-2",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

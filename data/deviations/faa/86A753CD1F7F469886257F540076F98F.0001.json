@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "86A753CD1F7F469886257F540076F98F.0001",
+  "kind": "elos",
+  "number": "AT7180NY-T-GA-P-01",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Flight Critical Thrust Reverser on BD-700-2A12 and 2A13, FAA Project ATC7180NY-T",
+  "stage": "final",
+  "published_on": "2015-05-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/86A753CD1F7F469886257F540076F98F.0001",
+  "applicant": "Bombardier Inc.",
+  "make": "Bombardier Inc.",
+  "model": "BD-700-2A12 | BD-700-2A13",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.933 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "933"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

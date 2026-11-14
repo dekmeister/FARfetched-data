@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "7AA37ED07DC3C65686257CF600517FC9.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-33",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Thrust Reverser Testing for the Airbus Model A350 airplane (FAA Project Number TC0544IB-T)",
+  "stage": "final",
+  "published_on": "2012-11-30",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/7AA37ED07DC3C65686257CF600517FC9.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350",
+  "regulation_ref": "Sec. 25.934 | Sec. 33.97",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "934"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 33.97",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

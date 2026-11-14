@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FEF92CEFF684925F8625840200461B6F.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-S-17-GVI",
+  "title": "Flight Control System Failure",
+  "stage": "final",
+  "published_on": "2018-07-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FEF92CEFF684925F8625840200461B6F.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.671 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "671"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

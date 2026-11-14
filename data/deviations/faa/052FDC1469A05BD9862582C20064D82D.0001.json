@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "052FDC1469A05BD9862582C20064D82D.0001",
+  "kind": "elos",
+  "number": "TC0777IB-T-P-7",
+  "title": "Cowling and Nacelle Skin Fireproof Regions",
+  "stage": "final",
+  "published_on": "2018-07-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/052FDC1469A05BD9862582C20064D82D.0001",
+  "applicant": "Mitsubishi Aircraft Corporation",
+  "make": "Mitsubishi Aircraft Corporation",
+  "model": "MRJ-200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1193",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

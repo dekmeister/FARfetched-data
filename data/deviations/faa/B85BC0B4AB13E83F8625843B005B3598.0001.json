@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "B85BC0B4AB13E83F8625843B005B3598.0001",
+  "kind": "elos",
+  "number": "AT11032IB-T-EE-5",
+  "title": "Early Extended Operations (ETOPS) Airplane Demonstration Tests",
+  "stage": "final",
+  "published_on": "2019-07-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/B85BC0B4AB13E83F8625843B005B3598.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A330-841 | A330-941",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1535 | Sec. K25",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1535"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

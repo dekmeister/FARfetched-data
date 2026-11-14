@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "0A8F75872C688204862586A3006397CD.0001",
+  "kind": "elos",
+  "number": "Cessna-072100-S-2",
+  "title": "Cabin Pressurization - High Elevation Takeoff and Landing Operations",
+  "stage": "final",
+  "published_on": "2015-06-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/0A8F75872C688204862586A3006397CD.0001",
+  "applicant": "Cessna",
+  "make": "Cessna Aircraft Company",
+  "model": "680A",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

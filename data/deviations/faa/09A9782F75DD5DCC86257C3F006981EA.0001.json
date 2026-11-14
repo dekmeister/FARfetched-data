@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "09A9782F75DD5DCC86257C3F006981EA.0001",
+  "kind": "elos",
+  "number": "ACE-14-01",
+  "title": "Cockpit Controls Location and 14 CFR 23.781(b), Shape Single Power Lever",
+  "stage": "final",
+  "published_on": "2013-12-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/09A9782F75DD5DCC86257C3F006981EA.0001",
+  "applicant": "SOCATA",
+  "make": "SOCATA",
+  "model": "TBM 700",
+  "regulation_ref": "Sec. 23.777 | Sec. 23.781",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "777"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "781"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "781",
+      "paragraph": "(b)"
+    }
+  ]
+}

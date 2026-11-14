@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX5958.0001",
+  "kind": "exemption",
+  "number": "5958",
+  "title": null,
+  "stage": "final",
+  "published_on": "1994-08-26",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX5958.0001",
+  "applicant": "Delta Air Lines, Inc.",
+  "model": "McDonnell Douglass MD-11",
+  "regulation_ref": "25.813(e) | 121.310(f)(5)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813",
+      "paragraph": "(e)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.310(f)(5)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

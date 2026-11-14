@@ -1,0 +1,40 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX11041.0001",
+  "kind": "exemption",
+  "number": "11041",
+  "title": null,
+  "stage": "final",
+  "published_on": null,
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX11041.0001",
+  "applicant": "FedEx Express",
+  "model": "Boeing 767-300F/-300BCF/-300BDSF",
+  "regulation_ref": "25.785(j) | 25.812(e) | 25.857(e) | 25.1447(c)(2)(i)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "785",
+      "paragraph": "(j)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812",
+      "paragraph": "(e)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "857",
+      "paragraph": "(e)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447",
+      "paragraph": "(c)(2)(i)"
+    }
+  ]
+}

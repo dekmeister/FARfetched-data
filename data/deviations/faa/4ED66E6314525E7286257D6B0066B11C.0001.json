@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "4ED66E6314525E7286257D6B0066B11C.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-G-5",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Instructions for Continued Airworthiness for Structural Inspections Tasks Derived from the Damage Tolerance Evaluation Required for Compliance with 25.571on the Airbus Model A350-900 airplane (FAA Project Number TC0544IB-T)",
+  "stage": "final",
+  "published_on": "2014-02-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/4ED66E6314525E7286257D6B0066B11C.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900",
+  "regulation_ref": "Sec. 21.50 | Sec. 25.1529 | Sec. 26.11",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1529"
+    },
+    {
+      "issuer": "FAA",
+      "document": "26",
+      "number": "11"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "571"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.50",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

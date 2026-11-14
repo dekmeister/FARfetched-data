@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "3456012782F213A486257D6B0063FCC4.0001",
+  "kind": "elos",
+  "number": "TC0717IB-T-P-9",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Engine Fire Detectors in Tailpipe on a Model EMB-550 airplane, FAA Project # TC0717IB-T",
+  "stage": "final",
+  "published_on": "2013-10-24",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/3456012782F213A486257D6B0063FCC4.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "EMB-545 | EMB-550",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1203",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

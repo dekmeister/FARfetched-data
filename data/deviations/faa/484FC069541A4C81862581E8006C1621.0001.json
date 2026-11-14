@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "484FC069541A4C81862581E8006C1621.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-ES-11",
+  "title": "Overpressure Relief Valves and Outflow Valves",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/484FC069541A4C81862581E8006C1621.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.365 | Sec. 25.841 | Sec. 25.843 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "365"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "843"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "1F270492B4B1B499862586CA0052EB17.0001",
+  "kind": "elos",
+  "number": "ST06562WI-T-C-1",
+  "title": "Type III Emergency Exit Obstructions on Dassault Mystere-Falcon 900 airplane, Serial Number 55",
+  "stage": "final",
+  "published_on": "2020-01-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/1F270492B4B1B499862586CA0052EB17.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Mystere-Falcon 900",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.813",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

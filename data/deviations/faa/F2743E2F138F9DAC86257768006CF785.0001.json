@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "F2743E2F138F9DAC86257768006CF785.0001",
+  "kind": "elos",
+  "number": "TD0765IB-T-S-1",
+  "title": "High Altitude Landing Operations",
+  "stage": "final",
+  "published_on": "2010-07-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/F2743E2F138F9DAC86257768006CF785.0001",
+  "applicant": "Embraer",
+  "make": "Embraer - Empresa Brasileira de Aeronautica S.A.",
+  "model": "EMB-135BJ",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

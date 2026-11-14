@@ -1,0 +1,24 @@
+{
+  "issuer": "FAA",
+  "record_id": "BFCC2D8B9B5CE78E862585820044CD5A.0001",
+  "kind": "elos",
+  "number": "TC08355CC-E-0-0",
+  "title": "Power Level Indication and Fuel System Icing",
+  "stage": "final",
+  "published_on": "2020-06-01",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/BFCC2D8B9B5CE78E862585820044CD5A.0001",
+  "applicant": "Engineered Propulsion Systems",
+  "make": "Engineered Propulsion Systems",
+  "model": "V43A",
+  "regulation_ref": "Sec. 33.7 | Sec. 33.35",
+  "citation_gaps": [
+    {
+      "cited": "Sec. 33.7",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 33.35",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

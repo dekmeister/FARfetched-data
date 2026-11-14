@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID120222090920240710135342.0001",
+  "kind": "elos",
+  "number": "AT09299CH-R-P-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Crash Resistance Fuel System Components",
+  "stage": "final",
+  "published_on": "2023-12-08",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID120222090920240710135342.0001",
+  "applicant": "The Enstrom Helicopter Corporation",
+  "make": "The Enstrom Helicopter Corporation",
+  "model": "480 | 480B",
+  "regulation_ref": "Sec. 21.21 | Sec. 27.952",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "27",
+      "number": "952"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

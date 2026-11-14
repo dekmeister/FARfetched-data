@@ -1,0 +1,36 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX1934.0001",
+  "kind": "exemption",
+  "number": "1934",
+  "title": null,
+  "stage": "final",
+  "published_on": "1973-12-26",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX1934.0001",
+  "applicant": "Erickson Air-Crane Co.",
+  "model": "S-64E",
+  "regulation_ref": "29.1503(B) | 29.1505 | 91.31 | 133.45",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1503"
+    },
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1505"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "91.31",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "133.45",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

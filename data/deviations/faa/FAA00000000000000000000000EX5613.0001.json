@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX5613.0001",
+  "kind": "exemption",
+  "number": "5613",
+  "title": null,
+  "stage": "final",
+  "published_on": "1993-03-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX5613.0001",
+  "applicant": "Boeing Commercial Airplane Group",
+  "model": "Boeing B-757-200",
+  "regulation_ref": "25.1415(c) | 121.339(c)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1415",
+      "paragraph": "(c)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.339(c)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

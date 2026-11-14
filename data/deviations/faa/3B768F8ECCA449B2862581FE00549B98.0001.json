@@ -1,0 +1,57 @@
+{
+  "issuer": "FAA",
+  "record_id": "3B768F8ECCA449B2862581FE00549B98.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-A-10",
+  "title": "Continuous Turbulence Loads and Rough Air Speed",
+  "stage": "final",
+  "published_on": "2017-11-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/3B768F8ECCA449B2862581FE00549B98.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.341 | Sec. 25.343 | Sec. 25.345 | Sec. 25.371 | Sec. 25.373 | Sec. 25.391 | Sec. 25.1517",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "341"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "343"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "345"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "371"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "373"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "391"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1517"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

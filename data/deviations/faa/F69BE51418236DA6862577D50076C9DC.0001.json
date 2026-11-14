@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "F69BE51418236DA6862577D50076C9DC.0001",
+  "kind": "elos",
+  "number": "AT5627NY-T-P-1",
+  "title": "Bombardier Aerospace project on a CL-600-2E25 Thrust Reverser System",
+  "stage": "final",
+  "published_on": "2010-10-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/F69BE51418236DA6862577D50076C9DC.0001",
+  "applicant": "Bombardier Aerospace",
+  "make": "Bombardier Inc.",
+  "model": "CL-600-2E25 (CRJ-1000)",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.933 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "933"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

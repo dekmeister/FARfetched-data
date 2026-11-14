@@ -1,0 +1,34 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX5260.0001",
+  "kind": "exemption",
+  "number": "5260",
+  "title": null,
+  "stage": "final",
+  "published_on": "1990-12-26",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX5260.0001",
+  "applicant": "Dehavilland Division, Boeing Of Canada",
+  "model": "De Havilland DHC-8-311",
+  "regulation_ref": "25.807(d) | 25.1557(d) | 121.310(f)(vi)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807",
+      "paragraph": "(d)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1557",
+      "paragraph": "(d)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.310(f)(vi)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

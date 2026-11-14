@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "C1652AD7AE5655DE862581EC006AC100.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-30",
+  "title": "Flammability Reduction Means (FRM) Alternate Descent Rate",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C1652AD7AE5655DE862581EC006AC100.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.981 | Sec. M25.1 | Sec. M25.2 | Sec. M25.3 | Sec. M25.4 | Sec. M25.5 | Sec. N25.1 | Sec. N25.2 | Sec. N25.3 | Sec. N25.4",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "981"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

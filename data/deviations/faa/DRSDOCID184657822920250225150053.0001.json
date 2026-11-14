@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID184657822920250225150053.0001",
+  "kind": "elos",
+  "number": "AT-01-2010-0026-S-30",
+  "title": "Finding for Incorporation of CS 25.1309 Amdt. 20 and 24 differences for Safety Analysis affected by Significant Changes on Model GVII-G400 airplane",
+  "stage": "final",
+  "published_on": "2024-06-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID184657822920250225150053.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G400",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "EASA",
+      "document": "cs-25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

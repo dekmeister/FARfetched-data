@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID156342911520260810133232.0001",
+  "kind": "elos",
+  "number": "AT21575IB-T-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2026-08-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID156342911520260810133232.0001",
+  "applicant": "Bombardier Inc.",
+  "make": "Bombardier Inc.",
+  "model": "BD-700-1A10 | BD-700-1A11",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID109712072620240910140736.0001",
+  "kind": "elos",
+  "number": "ST11059CH-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2024-09-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID109712072620240910140736.0001",
+  "applicant": "Liberty Partners Inc.",
+  "make": "Gulfstream Aerospace LP",
+  "model": "Gulfstream 200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

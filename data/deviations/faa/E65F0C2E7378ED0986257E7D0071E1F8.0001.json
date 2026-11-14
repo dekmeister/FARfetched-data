@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "E65F0C2E7378ED0986257E7D0071E1F8.0001",
+  "kind": "elos",
+  "number": "PS12-0038-P-20",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Engine Aft Fairing Compartment and Main Strut Fire Safety Requirements on the Boeing Model 737-7, 737-8, and 737-9 Airplanes, FAA Project Numbers PS12-0037, PS12-0038, PS12-0039",
+  "stage": "final",
+  "published_on": "2015-06-22",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E65F0C2E7378ED0986257E7D0071E1F8.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "737-7 | 737-8 | 737-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1182 | Sec. 25.1183",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1182"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1183"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

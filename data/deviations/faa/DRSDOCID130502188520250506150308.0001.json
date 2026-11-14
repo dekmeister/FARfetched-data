@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID130502188520250506150308.0001",
+  "kind": "elos",
+  "number": "AT10383IB-T-P-1038",
+  "title": "Firewall Caps and Seals Fire Withstanding Capability",
+  "stage": "final",
+  "published_on": "2025-04-08",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID130502188520250506150308.0001",
+  "applicant": "Airbus SAS",
+  "make": "Airbus SAS",
+  "model": "A350-941 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.865 | Sec. 25.1191",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "865"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1191"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "E65B877DA6481F8A86257960004D69B7.0001",
+  "kind": "elos",
+  "number": "ANM-100S-0120-CI-1",
+  "title": "Aisle Width on a Model 747 and 747-8",
+  "stage": "final",
+  "published_on": "2011-11-30",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E65B877DA6481F8A86257960004D69B7.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "747-8 Series | 747-100 Series | 747-100B Series | 747-100B SUD Series | 747-200B Series | 747-200C Series | 747-200F Series | 747-300 Series | 747-400 Series | 747-400D Series | 747-400F Series | 747SP Series | 747SR Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.815",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "815"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

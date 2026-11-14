@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "2988FB62CCC85D35862580C200656D97.0001",
+  "kind": "elos",
+  "number": "AT07442NY-T-F-02",
+  "title": "Operational approval for landings with approach path angles equal to 5.5 degrees, at London City airport (EGLC) only",
+  "stage": "final",
+  "published_on": "2016-05-24",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/2988FB62CCC85D35862580C200656D97.0001",
+  "applicant": "Bombardier Aerospace",
+  "make": "Bombardier Inc.",
+  "model": "CL-600-2B16 (CL-604)",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.125",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "125"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

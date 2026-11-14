@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX1657.0001",
+  "kind": "exemption",
+  "number": "1657",
+  "title": null,
+  "stage": "final",
+  "published_on": "1972-10-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX1657.0001",
+  "applicant": "Air America, Inc.",
+  "model": "De Havilland DHC-4A | N539Y | N544Y | N11014",
+  "regulation_ref": "4b.362 | 21.101(a)(1) | 25.2",
+  "disposition": "Letter Grant",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "2"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "21.101(a)(1)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

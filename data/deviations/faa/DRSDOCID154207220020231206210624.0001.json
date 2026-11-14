@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID154207220020231206210624.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-P-15 Rev 1",
+  "title": "Equivalent Level of Safety (ELOS) for Engine and APU Fire Protection",
+  "stage": "final",
+  "published_on": "2023-11-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID154207220020231206210624.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G400 | GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1193",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

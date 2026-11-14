@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID151481179720240528214550.0001",
+  "kind": "elos",
+  "number": "AT01032CE-A-P-2",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Powerplant Instruments \u2013 Normal Operating Range Color",
+  "stage": "final",
+  "published_on": "2022-08-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID151481179720240528214550.0001",
+  "applicant": "Embraer S.A.",
+  "make": "Embraer S.A.",
+  "model": "505",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

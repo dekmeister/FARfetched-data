@@ -1,0 +1,35 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX2776.0001",
+  "kind": "exemption",
+  "number": "2776",
+  "title": null,
+  "stage": "final",
+  "published_on": "1979-07-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX2776.0001",
+  "applicant": "Geschwender Aeromotive, Inc. | Sedgwick, James L.",
+  "regulation_ref": "21.25(a)(1) | 21.191 | 23.903(a)(1) | 91.42(A)(2)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "903",
+      "paragraph": "(a)(1)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "21.25(a)(1)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "21.191",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.42(A)(2)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

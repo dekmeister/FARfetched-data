@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "D6D60DA2DA67D6568625857500667970.0001",
+  "kind": "elos",
+  "number": "PS13-1000-CS-29",
+  "title": "Fuselage Door Aural Warning Systems",
+  "stage": "final",
+  "published_on": "2020-04-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/D6D60DA2DA67D6568625857500667970.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "777-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.783",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "783"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX6104.0001",
+  "kind": "exemption",
+  "number": "6104",
+  "title": null,
+  "stage": "final",
+  "published_on": "1995-06-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX6104.0001",
+  "applicant": "Southwest Airlines Co.",
+  "regulation_ref": "25.853(c) | 121.312(a)(2)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "853",
+      "paragraph": "(c)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.312(a)(2)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "C4A68AD80EB16A48862578370078D159.0001",
+  "kind": "elos",
+  "number": "ST10131SE-T-ES-1",
+  "title": "Israel Aerospace Industries Ltd. (IAI) 737-400 Special Freighter for Inadvertent Detection of Smoke in Aft Lower Lobe Class C Cargo Compartment",
+  "stage": "final",
+  "published_on": "2010-12-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C4A68AD80EB16A48862578370078D159.0001",
+  "applicant": "Israel Aerospace Industries Ltd. (IAI)",
+  "make": "Israel Aerospace Industries Ltd. (IAI)",
+  "model": "737-400",
+  "regulation_ref": "Sec. 21.16 | Sec. 25.855",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "855"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.16",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

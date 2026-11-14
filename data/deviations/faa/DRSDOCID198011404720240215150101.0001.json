@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID198011404720240215150101.0001",
+  "kind": "elos",
+  "number": "TC8700AT-T-C-1 Rev. 2",
+  "title": "Equivalent Level of Safety (ELOS) Finding on Emergency Exits for the Gulfstream Models",
+  "stage": "final",
+  "published_on": "2024-02-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID198011404720240215150101.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVI | GVIII-1 | GVIII-2",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

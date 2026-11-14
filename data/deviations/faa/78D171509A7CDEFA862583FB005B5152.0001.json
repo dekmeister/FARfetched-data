@@ -1,0 +1,44 @@
+{
+  "issuer": "FAA",
+  "record_id": "78D171509A7CDEFA862583FB005B5152.0001",
+  "kind": "elos",
+  "number": "TXTAV-014180-SM-04",
+  "title": "Cabin Pressurization High Elevation Takeoff and Landing Operations",
+  "stage": "final",
+  "published_on": "2019-01-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/78D171509A7CDEFA862583FB005B5152.0001",
+  "applicant": "Textron Aviation Inc",
+  "make": "Textron Aviation Inc.",
+  "model": "700",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841 | Sec. 25.1447 | Sec. 91.211 | Sec. 121.329 | Sec. 135.89",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 91.211",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.329",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 135.89",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

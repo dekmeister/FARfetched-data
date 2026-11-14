@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX4733.0001",
+  "kind": "exemption",
+  "number": "4733",
+  "title": null,
+  "stage": "final",
+  "published_on": "1986-12-01",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX4733.0001",
+  "applicant": "American Trans Air, Inc.",
+  "model": "Lockheed L-1011-385-1 Tristar",
+  "regulation_ref": "25.812(e) | 121.310",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812",
+      "paragraph": "(e)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.310",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

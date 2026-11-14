@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID180503077120220812144913.0001",
+  "kind": "elos",
+  "number": "ST09730NY-T-F-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Aft Lower Fuselage Finlet Installation on Boeing 737-900/900ER",
+  "stage": "final",
+  "published_on": "2022-08-11",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID180503077120220812144913.0001",
+  "applicant": "Kilroy Aviation LLC",
+  "make": "The Boeing Company",
+  "model": "737-900 Series | 737-900ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

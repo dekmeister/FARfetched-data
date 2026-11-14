@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "E17A58EEA6C8CA2E86257EFF0052DC78.0001",
+  "kind": "elos",
+  "number": "AT00949IB-T-P-19",
+  "title": "Thrust Reverser Testing",
+  "stage": "final",
+  "published_on": "2015-11-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E17A58EEA6C8CA2E86257EFF0052DC78.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "Airbus Single Aisle New Engine Option Model Airplanes",
+  "regulation_ref": "Sec. 25.934 | Sec. 33.97",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "934"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 33.97",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

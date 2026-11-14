@@ -1,0 +1,31 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA000000000000000000000000EX117.0001",
+  "kind": "exemption",
+  "number": "117",
+  "title": null,
+  "stage": "final",
+  "published_on": "1960-09-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA000000000000000000000000EX117.0001",
+  "applicant": "Cross, Edward J.",
+  "regulation_ref": "29.2(d)(1)(ii) | 29.3(d)(1)(ii) | 29.4(d)(1)(ii)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "2",
+      "paragraph": "(d)(1)(ii)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "29.3(d)(1)(ii)",
+      "reason": "section_not_in_document"
+    },
+    {
+      "cited": "29.4(d)(1)(ii)",
+      "reason": "section_not_in_document"
+    }
+  ]
+}

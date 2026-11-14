@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "839801C76ACDEBCD862582BA00693EA7.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-F-13",
+  "title": "Performance Credit for Use of ATTCS during Reduced Thrust Takeoffs",
+  "stage": "final",
+  "published_on": "2018-02-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/839801C76ACDEBCD862582BA00693EA7.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.149 | Sec. 25.904 | Sec. I25.4",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "149"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "904"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

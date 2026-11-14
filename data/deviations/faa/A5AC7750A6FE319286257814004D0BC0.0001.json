@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "A5AC7750A6FE319286257814004D0BC0.0001",
+  "kind": "elos",
+  "number": "PS05-0212-C-1",
+  "title": "Boeing 747-8/8F Visual Indication of Forward and Aft Lower Lobe Cargo Door Locked Condition",
+  "stage": "final",
+  "published_on": "2010-12-22",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A5AC7750A6FE319286257814004D0BC0.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "747-8 Series | 747-8F Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.783",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "783"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "3685C32A649FF19886257F4D00787D37.0001",
+  "kind": "elos",
+  "number": "PS06-0414-P-34",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Fire Safety Requirements for the GEnx-1B Engine Fan Case Compartment and Power Door Opening System (PDOS) on the Boeing Model 787-8, Project No. PS06-0414, 787-9, Project Nos. PS06-0496 and PS06-0497, and 787-10, Project Nos. PS13-0546 and PS14-1031",
+  "stage": "final",
+  "published_on": "2015-11-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/3685C32A649FF19886257F4D00787D37.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787-8 | 787-9 | 787-10",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1181 | Sec. 25.1182 | Sec. 25.1183",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1181"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1182"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1183"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

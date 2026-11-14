@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID134970000720240827161441.0001",
+  "kind": "elos",
+  "number": "AT11666IB-T-25.812-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for \u201cERJ 190- 100 External Emergency Lighting in Aircraft with Cargo Class E Configuration\u201d",
+  "stage": "final",
+  "published_on": "2024-06-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID134970000720240827161441.0001",
+  "applicant": "Embraer S.A.",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-100 IGW",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.812",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

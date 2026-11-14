@@ -1,0 +1,47 @@
+{
+  "issuer": "FAA",
+  "record_id": "A2EFF803A458F6758625840200461C35.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-P-03",
+  "title": "Turbine Tailpipe Fire Detection",
+  "stage": "final",
+  "published_on": "2018-07-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A2EFF803A458F6758625840200461C35.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1181 | Sec. 25.1183 | Sec. 25.1187 | Sec. 25.1193 | Sec. 25.1203",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1181"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1183"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1187"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

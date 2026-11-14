@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID132902890120260402135942.0001",
+  "kind": "elos",
+  "number": "ST20729IB-T-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria",
+  "stage": "final",
+  "published_on": "2025-03-11",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID132902890120260402135942.0001",
+  "applicant": "PMV Engineering",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-100 ECJ | ERJ 190-100 IGW | ERJ 190-100 LR | ERJ 190-100 STD | ERJ 190-200 IGW | ERJ 190-200 LR | ERJ 190-200 STD | ERJ 190-300 | ERJ 190-400",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

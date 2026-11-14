@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX5285.0001",
+  "kind": "exemption",
+  "number": "5285",
+  "title": null,
+  "stage": "final",
+  "published_on": "1991-03-11",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX5285.0001",
+  "applicant": "Corsair, Inc.",
+  "model": "Boeing B-727 | N135CA",
+  "regulation_ref": "36.7(D)(2) | 91.805",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "36",
+      "number": "7"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "91.805",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "9570CD9043DB2418862584A3007A3B27.0001",
+  "kind": "elos",
+  "number": "TC0777IB-T-P-17",
+  "title": "Powerplant instrumentation",
+  "stage": "final",
+  "published_on": "2019-10-24",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/9570CD9043DB2418862584A3007A3B27.0001",
+  "applicant": "Mitsubishi Aircraft Corporation",
+  "make": "Mitsubishi Aircraft Corporation",
+  "model": "MRJ-200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

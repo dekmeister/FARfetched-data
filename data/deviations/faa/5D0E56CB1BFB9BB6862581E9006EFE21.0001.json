@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "5D0E56CB1BFB9BB6862581E9006EFE21.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-9",
+  "title": "Warning Means for Rolls Royce Engine Fuel Filter Contamination",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/5D0E56CB1BFB9BB6862581E9006EFE21.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.997 | Sec. 25.1305",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "997"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1305"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

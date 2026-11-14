@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID123148881520250328134518.0001",
+  "kind": "elos",
+  "number": "ADC-0186-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements for Galileo HDX with GoGo Avance Platforms (Cabin WiFi System)",
+  "stage": "final",
+  "published_on": "2025-03-26",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID123148881520250328134518.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "Gulfstream Aerospace LP",
+  "model": "Galaxy | Gulfstream 200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

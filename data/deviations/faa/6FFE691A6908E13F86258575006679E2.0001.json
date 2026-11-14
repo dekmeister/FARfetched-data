@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "6FFE691A6908E13F86258575006679E2.0001",
+  "kind": "elos",
+  "number": "PS13-1000-P-6",
+  "title": "Fire Safety Requirements for the GE9X Engine Fan Case",
+  "stage": "final",
+  "published_on": "2019-07-17",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/6FFE691A6908E13F86258575006679E2.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "777-8 | 777-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1193",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

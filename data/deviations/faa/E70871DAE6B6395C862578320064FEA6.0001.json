@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "E70871DAE6B6395C862578320064FEA6.0001",
+  "kind": "elos",
+  "number": "TD7075SE-T-C-1",
+  "title": "Finding for the Boeing 767-200/300 Type III Exit Accessibility",
+  "stage": "final",
+  "published_on": "2010-12-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E70871DAE6B6395C862578320064FEA6.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "767-200 Series | 767-300 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.2 | Sec. 25.803 | Sec. 25.807 | Sec. 25.813",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "2"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "803"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

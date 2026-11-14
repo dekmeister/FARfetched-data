@@ -1,0 +1,47 @@
+{
+  "issuer": "FAA",
+  "record_id": "9D88689D66AEB74386257A7200670BA4.0001",
+  "kind": "elos",
+  "number": "TC8700AT-T-P-6",
+  "title": "Turbine Engine Tailpipe Fire Detection",
+  "stage": "final",
+  "published_on": "2011-10-18",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/9D88689D66AEB74386257A7200670BA4.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVI",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1181 | Sec. 25.1183 | Sec. 25.1187 | Sec. 25.1193 | Sec. 25.1203",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1181"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1183"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1187"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

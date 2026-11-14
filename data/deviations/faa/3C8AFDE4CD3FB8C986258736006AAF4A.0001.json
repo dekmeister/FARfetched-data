@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "3C8AFDE4CD3FB8C986258736006AAF4A.0001",
+  "kind": "elos",
+  "number": "STC-Redmond1-0280-SE-1",
+  "title": "Equivalent Level of Safety Finding (ESF) for Position Light System for Maximum Allowable Overlapping Intensity",
+  "stage": "final",
+  "published_on": "2021-08-18",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/3C8AFDE4CD3FB8C986258736006AAF4A.0001",
+  "applicant": "Honeywell International, Inc.",
+  "make": "Boeing Company, The",
+  "model": "777-200 Series | 777-200LR Series | 777-300 Series | 777-300ER Series | 777F Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1391 | Sec. 25.1393 | Sec. 25.1395",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1391"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1393"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1395"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID184876363920240125141410.0001",
+  "kind": "elos",
+  "number": "AT10962IB-T-D-41",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Aisle Width Reduction",
+  "stage": "final",
+  "published_on": "2019-03-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID184876363920240125141410.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Falcon 7X",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.815",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "815"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID151040612120231109142511.0001",
+  "kind": "elos",
+  "number": "ODA-GED-P333-25.773(a)(2)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Test Requirements for Effects on Pilot Compartment View",
+  "stage": "final",
+  "published_on": "2023-11-08",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID151040612120231109142511.0001",
+  "applicant": "ALOFT AeroArchitects",
+  "make": "The Boeing Company",
+  "model": "737-700 Series | 737-700C Series | 737-800 Series | 737-900ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

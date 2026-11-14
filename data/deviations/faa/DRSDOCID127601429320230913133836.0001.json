@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID127601429320230913133836.0001",
+  "kind": "elos",
+  "number": "PS13-1000-C-15",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Thermal/Acoustic Insulation for Burn Through Protection",
+  "stage": "final",
+  "published_on": "2023-09-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID127601429320230913133836.0001",
+  "applicant": "Boeing Commercial Airplane Group",
+  "make": "The Boeing Company",
+  "model": "737-8 | 737-9 | 777-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.856",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "856"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

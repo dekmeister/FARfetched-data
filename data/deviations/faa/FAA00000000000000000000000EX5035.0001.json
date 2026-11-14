@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX5035.0001",
+  "kind": "exemption",
+  "number": "5035",
+  "title": null,
+  "stage": "final",
+  "published_on": "1989-03-27",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX5035.0001",
+  "applicant": "Raleigh Jet Charter",
+  "model": "Gulfstream American G-1159B | N4890P",
+  "regulation_ref": "25.853(c) | 121.312(b) | 135.169(a)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "853",
+      "paragraph": "(c)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.312(b)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "135.169(a)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID122420961720250221144641.0001",
+  "kind": "elos",
+  "number": "ODA-ADC-0189-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements on SpaceX Starlink Aviation System",
+  "stage": "final",
+  "published_on": "2025-02-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID122420961720250221144641.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "Embraer S.A.",
+  "model": "ERJ 170-200 LL | ERJ 170-200 LR | ERJ 170-200 STD | ERJ 170-200 SU",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

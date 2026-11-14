@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "F1B488BEFF276A0E862585A4004C9E46.0001",
+  "kind": "elos",
+  "number": "ST00549MC-T-S-1",
+  "title": "Flight Test Requirements for Effects on Pilot Compartment View (ELOS)",
+  "stage": "final",
+  "published_on": "2020-07-07",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/F1B488BEFF276A0E862585A4004C9E46.0001",
+  "applicant": "Dornier",
+  "make": "Dornier Luftfahrt GmbH",
+  "model": "328-100",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

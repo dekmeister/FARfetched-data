@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "E504F9CCAFC1DB3F8625785A0045A2E9.0001",
+  "kind": "elos",
+  "number": "AT8167SE-T-ES-1",
+  "title": "Finding for the Boeing Model 747-400 Special Freighter for Inadvertent Detection of Smoke in Lower Lobe Class C Cargo Compartment.",
+  "stage": "final",
+  "published_on": "2011-03-17",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E504F9CCAFC1DB3F8625785A0045A2E9.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "747-400 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.855 | Sec. 25.857 | Sec. 25.1309 | Sec. 25.1585",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "855"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "857"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1585"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

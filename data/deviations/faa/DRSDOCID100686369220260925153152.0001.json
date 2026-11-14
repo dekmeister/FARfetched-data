@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID100686369220260925153152.0001",
+  "kind": "elos",
+  "number": "ST-02-2026-0025-S-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria for External Modifications",
+  "stage": "final",
+  "published_on": "2026-09-11",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID100686369220260925153152.0001",
+  "applicant": "Gulfstream Aerospace Limited Partners (GALP)",
+  "make": "Gulfstream Aerospace LP",
+  "model": "Gulfstream G280",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

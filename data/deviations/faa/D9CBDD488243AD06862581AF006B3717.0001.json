@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "D9CBDD488243AD06862581AF006B3717.0001",
+  "kind": "elos",
+  "number": "PS12-0038-C-4",
+  "title": "Escape Slides",
+  "stage": "final",
+  "published_on": "2015-10-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/D9CBDD488243AD06862581AF006B3717.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "737-7 | 737-8 | 737-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.810",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "810"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

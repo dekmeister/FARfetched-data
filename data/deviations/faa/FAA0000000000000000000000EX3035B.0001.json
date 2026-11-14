@@ -1,0 +1,33 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX3035B.0001",
+  "kind": "exemption",
+  "number": "3035B",
+  "title": null,
+  "stage": "final",
+  "published_on": "1986-08-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX3035B.0001",
+  "applicant": "Boeing Commercial Airplane Co.",
+  "regulation_ref": "25.1301(a) | 25.1303(b) | 37.120(A)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301",
+      "paragraph": "(a)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1303",
+      "paragraph": "(b)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "37.120(A)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

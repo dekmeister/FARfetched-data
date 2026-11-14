@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID184891687220241010131437.0001",
+  "kind": "elos",
+  "number": "AT12025IB-T-F-23",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Ka Band Satcom System Installation",
+  "stage": "final",
+  "published_on": "2024-10-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID184891687220241010131437.0001",
+  "applicant": "Airbus SAS",
+  "make": "Airbus SAS",
+  "model": "A350-941 | A350-1041",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

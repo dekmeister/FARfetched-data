@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID170031004520220610153611.0001",
+  "kind": "elos",
+  "number": "ODA-2303-17-S-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Test Requirements for Effects on Pilot Compartment View on a Textron Citation Model 550 and 560 airplane, Project # ODA-2303-17",
+  "stage": "final",
+  "published_on": "2022-05-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID170031004520220610153611.0001",
+  "applicant": "Textron Aviation Inc.",
+  "make": "Textron Aviation Inc.",
+  "model": "550 | 560",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

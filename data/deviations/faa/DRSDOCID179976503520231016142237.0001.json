@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID179976503520231016142237.0001",
+  "kind": "elos",
+  "number": "TC04277RD-R-P-5",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Fire Detection System Electrical Circuit Testability",
+  "stage": "final",
+  "published_on": "2022-11-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID179976503520231016142237.0001",
+  "applicant": "Airbus Helicopters",
+  "make": "Airbus Helicopters",
+  "model": "H160-B",
+  "regulation_ref": "Sec. 21.21 | Sec. 29.1203",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1203"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

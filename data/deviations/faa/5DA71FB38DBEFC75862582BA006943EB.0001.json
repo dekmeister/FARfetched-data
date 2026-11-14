@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "5DA71FB38DBEFC75862582BA006943EB.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-S-24",
+  "title": "Determination of the Minimum Oxygen Flow for the Passenger Oxygen System",
+  "stage": "final",
+  "published_on": "2017-06-27",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/5DA71FB38DBEFC75862582BA006943EB.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1443",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1443"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

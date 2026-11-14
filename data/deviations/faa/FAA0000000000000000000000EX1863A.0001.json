@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX1863A.0001",
+  "kind": "exemption",
+  "number": "1863A",
+  "title": null,
+  "stage": "final",
+  "published_on": "1973-08-29",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX1863A.0001",
+  "applicant": "National Airlines, Inc.",
+  "model": "Boeing B-727",
+  "regulation_ref": "25 | 25.809(j) | 121.310(k)",
+  "disposition": "Amendment",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "809",
+      "paragraph": "(j)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.310(k)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

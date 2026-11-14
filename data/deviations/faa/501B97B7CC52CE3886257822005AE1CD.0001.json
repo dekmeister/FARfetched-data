@@ -1,0 +1,31 @@
+{
+  "issuer": "FAA",
+  "record_id": "501B97B7CC52CE3886257822005AE1CD.0001",
+  "kind": "elos",
+  "number": "TD0794IB-T-CI-6",
+  "title": "Finding for Airbus Model A380 airplane",
+  "stage": "final",
+  "published_on": "2011-01-11",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/501B97B7CC52CE3886257822005AE1CD.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A380-800 | A380-841 | A380-842 | A380-861",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.856 | Sec. 121.312",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "856"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.312",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

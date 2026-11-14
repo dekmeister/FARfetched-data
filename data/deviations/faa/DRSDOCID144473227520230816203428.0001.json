@@ -1,0 +1,44 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID144473227520230816203428.0001",
+  "kind": "elos",
+  "number": "TXTAV-18571-SM-02",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Cabin Pressurization - High Elevation Takeoff and Landing Operations Model 560XL, XLS+",
+  "stage": "final",
+  "published_on": "2023-08-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID144473227520230816203428.0001",
+  "applicant": "Textron Aviation Inc.",
+  "make": "Textron Aviation Inc.",
+  "model": "560XL | 560XLS+",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841 | Sec. 25.1447 | Sec. 91.211 | Sec. 121.329 | Sec. 135.89",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 91.211",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.329",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 135.89",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

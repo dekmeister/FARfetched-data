@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "A05D851F48E1A7848625799000744D18.0001",
+  "kind": "elos",
+  "number": "AT0329IB-T-CI-1",
+  "title": "INFORMATION: Equivalent Level of Safety Finding for emergency exit marking and emergency exits, Gulfstream Aerospace LP (GALP) G250 Type Validation Program (FAA Project Number AT0329IB-T)",
+  "stage": "final",
+  "published_on": "2011-08-31",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A05D851F48E1A7848625799000744D18.0001",
+  "applicant": "Gulfstream Aerospace LP",
+  "make": "Gulfstream Aerospace LP",
+  "model": "G250",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.811 | Sec. 25.812",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

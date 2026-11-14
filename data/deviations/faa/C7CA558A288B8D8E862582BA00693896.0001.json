@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "C7CA558A288B8D8E862582BA00693896.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-S-37",
+  "title": "Combined Aircraft Pressurization Outflow and Positive Pressure Differential Relief Valves",
+  "stage": "final",
+  "published_on": "2017-02-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C7CA558A288B8D8E862582BA00693896.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.365 | Sec. 25.841 | Sec. 25.843 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "365"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "843"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX17186.0001",
+  "kind": "exemption",
+  "number": "17186",
+  "title": null,
+  "stage": "final",
+  "published_on": "2016-12-22",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX17186.0001",
+  "applicant": "Airbus",
+  "model": "Airbus Model A350ae42d933-8006-4d69-b8ab-7922fe60f46212597",
+  "regulation_ref": "25.813(e) | 121.310(f)(5) | 121.310(f)(6)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813",
+      "paragraph": "(e)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.310(f)(5)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "121.310(f)(6)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID164166250920231006163651.0001",
+  "kind": "elos",
+  "number": "TC04277RD-R-SE-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Thunderstorm Lights",
+  "stage": "final",
+  "published_on": "2022-09-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID164166250920231006163651.0001",
+  "applicant": "Airbus Helicopters",
+  "make": "Airbus Helicopters",
+  "model": "H160-B",
+  "regulation_ref": "Sec. 21.21 | Sec. 29.1381",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1381"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

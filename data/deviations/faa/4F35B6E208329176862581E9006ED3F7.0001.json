@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "4F35B6E208329176862581E9006ED3F7.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-7",
+  "title": "Throttle Motion During Reduced Thrust (Flexible) Takeoff or Soft Go-Around",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/4F35B6E208329176862581E9006ED3F7.0001",
+  "applicant": "Airbus",
+  "make": "Airbus SAS",
+  "model": "A350-941 | A350-1041",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.779",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "779"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

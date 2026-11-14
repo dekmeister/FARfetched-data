@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DDEFC4B1438502BA862581EC006CFD2D.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-SA-5",
+  "title": "Cockpit Voice Recorder (CVR) 10-minute Independent Backup Power Requirement",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DDEFC4B1438502BA862581EC006CFD2D.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1457",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1457"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

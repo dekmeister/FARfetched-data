@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID182415875220250328135100.0001",
+  "kind": "elos",
+  "number": "ADC-0193-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements for Dual SpaceX Starlink Aviation Aero Terminals",
+  "stage": "final",
+  "published_on": "2025-03-26",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID182415875220250328135100.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "The Boeing Company",
+  "model": "777-200LR Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

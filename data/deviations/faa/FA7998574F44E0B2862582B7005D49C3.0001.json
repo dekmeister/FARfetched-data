@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FA7998574F44E0B2862582B7005D49C3.0001",
+  "kind": "elos",
+  "number": "TC0777IB-T-S-20",
+  "title": "Combined Aircraft Pressurization Outflow and Positive Pressure Differential Relief Valves",
+  "stage": "final",
+  "published_on": "2018-06-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FA7998574F44E0B2862582B7005D49C3.0001",
+  "applicant": "Mitsubishi Aircraft Corporation",
+  "make": "Mitsubishi Aircraft Corporation",
+  "model": "MRJ-200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841 | Sec. 25.843",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "843"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

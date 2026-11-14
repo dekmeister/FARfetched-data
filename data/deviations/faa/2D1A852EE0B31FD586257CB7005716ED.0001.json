@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "2D1A852EE0B31FD586257CB7005716ED.0001",
+  "kind": "elos",
+  "number": "TC4948NY-T-P-08",
+  "title": "APU Certification Requirements",
+  "stage": "final",
+  "published_on": "2014-03-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/2D1A852EE0B31FD586257CB7005716ED.0001",
+  "applicant": "Bombardier Aerospace",
+  "make": "Bombardier Inc.",
+  "model": "BD-500-1A10 | BD-500-1A11",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1103 | Sec. 25.1105 | Sec. 25.1305",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1103"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1105"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1305"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

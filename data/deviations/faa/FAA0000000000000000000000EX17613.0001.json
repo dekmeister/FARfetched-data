@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX17613.0001",
+  "kind": "exemption",
+  "number": "17613",
+  "title": null,
+  "stage": "final",
+  "published_on": "2017-10-25",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX17613.0001",
+  "applicant": "Boeing",
+  "regulation_ref": "25.903(a)(1) | 34.21 (e)(2)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "903",
+      "paragraph": "(a)(1)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "34.21 (e)(2)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

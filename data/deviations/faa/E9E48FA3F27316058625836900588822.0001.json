@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "E9E48FA3F27316058625836900588822.0001",
+  "kind": "elos",
+  "number": "ST08054NY-T-GA-P-08",
+  "title": "Powerplant fire extinguishing system bottle sharing",
+  "stage": "final",
+  "published_on": "2018-12-07",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E9E48FA3F27316058625836900588822.0001",
+  "applicant": "Bombardier Inc.",
+  "make": "Bombardier Inc.",
+  "model": "BD-700-2A12 | BD-700-2A13",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.851 | Sec. 25.857 | Sec. 25.1195 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "851"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "857"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1195"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

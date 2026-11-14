@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID186162010920220614181042.0001",
+  "kind": "elos",
+  "number": "ST11231IB-T-F-1",
+  "title": "Vibration/Buffeting Compliance Criteria, Ka-Band Satcom",
+  "stage": "final",
+  "published_on": "2022-06-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID186162010920220614181042.0001",
+  "applicant": "EAD Aerospace",
+  "make": "The Boeing Company",
+  "model": "747-400 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

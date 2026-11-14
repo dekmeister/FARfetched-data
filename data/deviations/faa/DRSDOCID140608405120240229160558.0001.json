@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID140608405120240229160558.0001",
+  "kind": "elos",
+  "number": "ADC-0129-F1",
+  "title": "INFORMATION: Equivalent Level of Safety Finding for Vibration/Buffeting Compliance Criteria, LH Wing Tip Low Profile Pylons with LH Pod",
+  "stage": "final",
+  "published_on": "2024-02-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID140608405120240229160558.0001",
+  "applicant": "Aerospace Design and Compliance LLC",
+  "make": "Textron Aviation Inc.",
+  "model": "B300 | B300C | B300C (C-12W) | B300C (MC-12W) | B300C (UC-12W)",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

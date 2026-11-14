@@ -1,0 +1,34 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX3035D.0001",
+  "kind": "exemption",
+  "number": "3035D",
+  "title": null,
+  "stage": "final",
+  "published_on": "1987-06-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX3035D.0001",
+  "applicant": "Boeing Commercial Airplane Co.",
+  "model": "Boeing B-747",
+  "regulation_ref": "21.601 | 25.1301(a) | 25.1303(b)",
+  "disposition": "Amendment",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301",
+      "paragraph": "(a)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1303",
+      "paragraph": "(b)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "21.601",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID185799533820231211140713.0001",
+  "kind": "elos",
+  "number": "TXTAV-18571-SM-03",
+  "title": "Equivalent Level of Safety (ELOS) Finding 14 CFR \u00a725.773(b)(1)(i) Amdt. 25-136, Pilot Compartment View",
+  "stage": "final",
+  "published_on": "2023-12-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID185799533820231211140713.0001",
+  "applicant": "Textron Aviation Inc.",
+  "make": "Textron Aviation Inc.",
+  "model": "560XL | 560XLS+",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773",
+      "paragraph": "(b)(1)(i)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

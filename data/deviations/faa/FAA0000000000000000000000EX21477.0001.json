@@ -1,0 +1,31 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX21477.0001",
+  "kind": "exemption",
+  "number": "21477",
+  "title": null,
+  "stage": "final",
+  "published_on": "2023-11-08",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX21477.0001",
+  "applicant": "The Boeing Company",
+  "regulation_ref": "25.813(e) | 121.310(f)(5) | 121.310(f)(6)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813",
+      "paragraph": "(e)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.310(f)(5)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "121.310(f)(6)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

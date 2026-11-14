@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID108191985720251113172606.0001",
+  "kind": "elos",
+  "number": "AT19460IB-R-29.923 & 29.927",
+  "title": "Equivalent Level of Safety (ELOS) for Rotor drive system and control mechanism tests: Endurance and additional tests by test rig.",
+  "stage": "final",
+  "published_on": "2025-11-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID108191985720251113172606.0001",
+  "applicant": "Leonardo S.p.A.",
+  "make": "Leonardo S.p.A.",
+  "model": "AW189",
+  "regulation_ref": "Sec. 21.21 | Sec. 29.923 | Sec. 29.927",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "923"
+    },
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "927"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID189516237920260824174832.0001",
+  "kind": "elos",
+  "number": "PS17-0010-A-11",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Engine Nacelle Thrust Reverser Inner Wall Bond Panel Compliance with 14 CFR 25.609",
+  "stage": "final",
+  "published_on": "2024-12-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID189516237920260824174832.0001",
+  "applicant": "The Boeing Company",
+  "make": "The Boeing Company",
+  "model": "737-10",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.609 | Sec. 25.1529",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "609"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1529"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

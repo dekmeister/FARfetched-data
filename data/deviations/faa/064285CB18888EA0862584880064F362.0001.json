@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "064285CB18888EA0862584880064F362.0001",
+  "kind": "elos",
+  "number": "ASW-111_2004-12-20_29.1321",
+  "title": "Clutter of information on flightdeck display",
+  "stage": "final",
+  "published_on": "2004-12-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/064285CB18888EA0862584880064F362.0001",
+  "applicant": "Agusta S.p.A.",
+  "make": "Agusta S.p.A.",
+  "model": "AB139",
+  "regulation_ref": "Sec. 21.29 | Sec. 29.1321",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1321"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.29",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

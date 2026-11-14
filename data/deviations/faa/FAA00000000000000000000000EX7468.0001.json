@@ -1,0 +1,33 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX7468.0001",
+  "kind": "exemption",
+  "number": "7468",
+  "title": null,
+  "stage": "final",
+  "published_on": "2001-03-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX7468.0001",
+  "applicant": "Pan American Airways Corp.",
+  "model": "Boeing B-727-200",
+  "regulation_ref": "25.857(c) | 25.858 | 121.314(c)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "857",
+      "paragraph": "(c)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "858"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.314(c)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

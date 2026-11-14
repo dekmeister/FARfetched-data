@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FB665F6D99B44458862581EC006781A4.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-25",
+  "title": "Fire Extinguishing Agent Concentration",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FB665F6D99B44458862581EC006781A4.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1195",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1195"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "A94D6B7350FA908C86257AD90069B5D7.0001",
+  "kind": "elos",
+  "number": "ACE-13-04",
+  "title": "Engine Display Requirements",
+  "stage": "final",
+  "published_on": "2012-12-07",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A94D6B7350FA908C86257AD90069B5D7.0001",
+  "applicant": "HAFEI Aviation Industry Co.",
+  "make": "HAFEI Aviation Industry Co. LTD (HAIC)",
+  "model": "Y12F",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.1305 | Sec. 23.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1305"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

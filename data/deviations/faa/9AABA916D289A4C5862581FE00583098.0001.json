@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "9AABA916D289A4C5862581FE00583098.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-CS-12",
+  "title": "Emergency Exit Marking",
+  "stage": "final",
+  "published_on": "2017-11-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/9AABA916D289A4C5862581FE00583098.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.811",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

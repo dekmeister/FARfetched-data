@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID144950426920240528220517.0001",
+  "kind": "elos",
+  "number": "ODA-2593-01-F-1",
+  "title": "Vibration/Buffeting Compliance Criteria, Intelsat ESA Outside of Aircraft (OAE) System Antennas",
+  "stage": "final",
+  "published_on": "2024-05-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID144950426920240528220517.0001",
+  "applicant": "Delta Engineering Corporation",
+  "make": "Textron Aviation Inc.",
+  "model": "500",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

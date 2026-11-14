@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "A84DF7CED38790F1862581E800526437.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-ES-3",
+  "title": "Improved Passenger Oxygen Mask Deployment",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A84DF7CED38790F1862581E800526437.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1301 | Sec. 25.1309 | Sec. 25.1447",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

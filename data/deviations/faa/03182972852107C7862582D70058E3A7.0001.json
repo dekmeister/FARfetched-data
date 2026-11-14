@@ -1,0 +1,57 @@
+{
+  "issuer": "FAA",
+  "record_id": "03182972852107C7862582D70058E3A7.0001",
+  "kind": "elos",
+  "number": "ST3957SE-T-CS-3",
+  "title": "AEW&C Interior Arrangement Evaluation",
+  "stage": "final",
+  "published_on": "2008-12-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/03182972852107C7862582D70058E3A7.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "737-700 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.601 | Sec. 25.791 | Sec. 25.811 | Sec. 25.812 | Sec. 25.813 | Sec. 25.815 | Sec. 25.1411",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "601"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "791"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "815"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1411"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

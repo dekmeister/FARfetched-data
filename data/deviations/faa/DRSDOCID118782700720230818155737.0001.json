@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID118782700720230818155737.0001",
+  "kind": "elos",
+  "number": "ST00640MC-A-F-3",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Equivalent Level of Safety (ELOS) Findings for Cockpit Control Knob Shape on a Air Tractor Model AT-802 airplane",
+  "stage": "final",
+  "published_on": "2023-08-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID118782700720230818155737.0001",
+  "applicant": "L3Harris Technologies",
+  "make": "Air Tractor Inc.",
+  "model": "AT-802",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.781",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "781"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

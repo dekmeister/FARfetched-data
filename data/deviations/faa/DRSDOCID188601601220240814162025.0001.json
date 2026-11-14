@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID188601601220240814162025.0001",
+  "kind": "elos",
+  "number": "ST11035CH-T-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Criteria for Externally Mounted Installations",
+  "stage": "final",
+  "published_on": "2024-08-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID188601601220240814162025.0001",
+  "applicant": "West Star Aviation",
+  "make": "Embraer S.A.",
+  "model": "EMB-545",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

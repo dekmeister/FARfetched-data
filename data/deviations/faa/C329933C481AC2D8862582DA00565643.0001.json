@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "C329933C481AC2D8862582DA00565643.0001",
+  "kind": "elos",
+  "number": "TC0777IB-T-S-25",
+  "title": "Acceptable High Temperature Physiological Environment During Failure Conditions",
+  "stage": "final",
+  "published_on": "2018-07-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C329933C481AC2D8862582DA00565643.0001",
+  "applicant": "Mitsubishi Aircraft Corporation",
+  "make": "Mitsubishi Aircraft Corporation",
+  "model": "MRJ-200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.831 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "831"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

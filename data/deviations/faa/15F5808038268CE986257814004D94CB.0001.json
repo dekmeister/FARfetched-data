@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "15F5808038268CE986257814004D94CB.0001",
+  "kind": "elos",
+  "number": "ST3957SE-T-C-2",
+  "title": "Boeing Model 737-700 AEW&C Equipment Standards for Oxygen Dispensing Units",
+  "stage": "final",
+  "published_on": "2011-01-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/15F5808038268CE986257814004D94CB.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "737-700C Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1447",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

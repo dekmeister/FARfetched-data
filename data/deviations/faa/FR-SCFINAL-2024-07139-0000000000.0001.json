@@ -1,0 +1,44 @@
+{
+  "issuer": "FAA",
+  "record_id": "FR-SCFINAL-2024-07139-0000000000.0001",
+  "kind": "special_condition",
+  "number": "25-857-SC",
+  "title": "Special Conditions: Airbus Model A321neo XLR Airplane; Electronic Flight-Control System: Lateral-Directional and Longitudinal Stability, and Low-Energy Awareness",
+  "stage": "final",
+  "published_on": "2024-04-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FR-SCFINAL-2024-07139-0000000000.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A321neo XLR",
+  "regulation_ref": "Sec. 11.19 | Sec. 11.38 | Sec. 21.16 | Sec. 21.101 | Sec. 25.171 | Sec. 25.177",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "171"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "177"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 11.19",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 11.38",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 21.16",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 21.101",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

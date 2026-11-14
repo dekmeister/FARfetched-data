@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "33DEE8C8BA632B1A86257519005F7A3B.0001",
+  "kind": "elos",
+  "number": "TC6918SE-T-ES-19",
+  "title": "Altitude Warning System",
+  "stage": "final",
+  "published_on": "2008-12-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/33DEE8C8BA632B1A86257519005F7A3B.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841 | Sec. 25.1309 | Sec. 25.1447",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

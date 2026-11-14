@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "963FAE2F221F44AA8625840200460A22.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-C-10",
+  "title": "Use of Reduced Vertical Bunsen Burner Flammability Requirements for Interior Materials",
+  "stage": "final",
+  "published_on": "2018-06-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/963FAE2F221F44AA8625840200460A22.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.853 | Sec. 25.855",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "853"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "855"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

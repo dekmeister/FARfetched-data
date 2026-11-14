@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID173042526320230202170844.0001",
+  "kind": "elos",
+  "number": "ODA-GED-P304-F-1-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation on Boeing 737-900ER,",
+  "stage": "final",
+  "published_on": "2023-01-30",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID173042526320230202170844.0001",
+  "applicant": "ALOFT AeroArchitects",
+  "make": "The Boeing Company",
+  "model": "737-900ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

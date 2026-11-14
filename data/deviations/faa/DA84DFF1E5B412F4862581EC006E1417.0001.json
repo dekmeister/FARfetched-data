@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DA84DFF1E5B412F4862581EC006E1417.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-SE-11",
+  "title": "High-Intensity Radiated Fields (HIRF) Equipment Protection Test Levels",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DA84DFF1E5B412F4862581EC006E1417.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1317 | Sec. L25.1",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1317"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

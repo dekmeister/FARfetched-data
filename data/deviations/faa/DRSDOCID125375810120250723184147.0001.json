@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID125375810120250723184147.0001",
+  "kind": "elos",
+  "number": "ODA-2193-09-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2025-07-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID125375810120250723184147.0001",
+  "applicant": "Delta Engineering Corporation",
+  "make": "Airbus SAS",
+  "model": "A330-301 | A330-302 | A330-303 | A330-321 | A330-322 | A330-323 | A330-341 | A330-342 | A330-343",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

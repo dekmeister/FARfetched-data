@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID136643676920250702174849.0001",
+  "kind": "elos",
+  "number": "ST10992CH-T-25-251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements for External Modifications",
+  "stage": "final",
+  "published_on": "2024-08-26",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID136643676920250702174849.0001",
+  "applicant": "West Star Aviation",
+  "make": "Bombardier Inc.",
+  "model": "BD-700-1A10 | BD-700-1A11",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

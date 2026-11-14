@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID129242103920250205174532.0001",
+  "kind": "elos",
+  "number": "SA17624AT-T-C-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Direct View using a Video System on Model 737-700 Airplane",
+  "stage": "final",
+  "published_on": "2025-02-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID129242103920250205174532.0001",
+  "applicant": "Pemco World Air Services Inc.",
+  "make": "The Boeing Company",
+  "model": "737-700 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.785",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "785"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

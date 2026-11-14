@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID198344108520260408170248.0001",
+  "kind": "elos",
+  "number": "ST17720LA-T-A-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Freedom from Widespread Structural Fatigue Damage in the Mammoth 777 Passenger to Freighter Conversion",
+  "stage": "final",
+  "published_on": "2023-12-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID198344108520260408170248.0001",
+  "applicant": "Mammoth Freighters LLC",
+  "make": "The Boeing Company",
+  "model": "777-200LR Series | 777-300ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.571",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "571"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

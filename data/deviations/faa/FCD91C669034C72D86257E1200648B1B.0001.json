@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FCD91C669034C72D86257E1200648B1B.0001",
+  "kind": "elos",
+  "number": "PS09-0863-SE-1",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Forward Position and Anticollision Lights on a Boeing Model 767-2C Airplane, Project # PS09-0863",
+  "stage": "final",
+  "published_on": "2015-03-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FCD91C669034C72D86257E1200648B1B.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "767-2C",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1387 | Sec. 25.1401",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1387"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1401"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

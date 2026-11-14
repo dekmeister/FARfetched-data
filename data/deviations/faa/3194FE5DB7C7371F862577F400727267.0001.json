@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "3194FE5DB7C7371F862577F400727267.0001",
+  "kind": "elos",
+  "number": "TD5046SE-T-SE-1",
+  "title": "Finding for the Aviation Partners Boeing Winglet-Equipped Model 737-800 Airplane for Forward Position Light Intensity",
+  "stage": "final",
+  "published_on": "2010-12-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/3194FE5DB7C7371F862577F400727267.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "737-800 Series",
+  "regulation_ref": "Sec. 21.16 | Sec. 25.1389 | Sec. 25.1391 | Sec. 25.1393",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1389"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1391"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1393"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.16",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

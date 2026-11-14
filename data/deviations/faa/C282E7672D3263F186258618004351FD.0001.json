@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "C282E7672D3263F186258618004351FD.0001",
+  "kind": "elos",
+  "number": "TC00952IB-T-SE-17",
+  "title": "Cabin Pressurization - High Elevation Takeoff and Landing Operations",
+  "stage": "final",
+  "published_on": "2020-08-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C282E7672D3263F186258618004351FD.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Falcon 6X",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

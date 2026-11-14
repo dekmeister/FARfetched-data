@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FB7F7E4A8E28A83386257076006288F4.0001",
+  "kind": "elos",
+  "number": "TC6918SE-T-CS-12",
+  "title": "No Smoking placards",
+  "stage": "final",
+  "published_on": "2005-08-30",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FB7F7E4A8E28A83386257076006288F4.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.791",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "791"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

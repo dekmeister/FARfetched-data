@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "CE73F89C329F94A2862581EC006D3ABC.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-SA-23",
+  "title": "Pitot Heat Indication System",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/CE73F89C329F94A2862581EC006D3ABC.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1301 | Sec. 25.1302 | Sec. 25.1309 | Sec. 25.1326",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1302"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1326"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

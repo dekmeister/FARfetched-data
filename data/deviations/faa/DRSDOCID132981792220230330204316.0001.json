@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID132981792220230330204316.0001",
+  "kind": "elos",
+  "number": "ADC-0137-F-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation",
+  "stage": "final",
+  "published_on": "2023-03-29",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID132981792220230330204316.0001",
+  "applicant": "Aerospace Design and Compliance LLC",
+  "make": "Airbus SAS",
+  "model": "A330-201 | A330-202 | A330-203 | A330-223 | A330-223F",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

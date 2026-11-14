@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "951BE18FCCFA653886257E1300629F48.0001",
+  "kind": "elos",
+  "number": "ST05968WI-T-SM-1",
+  "title": "3S Certification s Crew Determination of Oxygen Quantity and Determination of Minimum Oxygen flow for the Lavatory Oxygen System",
+  "stage": "final",
+  "published_on": "2015-03-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/951BE18FCCFA653886257E1300629F48.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A319-111 | A319-112 | A319-113 | A319-114 | A319-115 | A319-131 | A319-132 | A319-133 | A320-111 | A320-211 | A320-212 | A320-214 | A320-231 | A320-232 | A320-233 | A321-111 | A321-112 | A321-131 | A321-211 | A321-212 | A321-213 | A321-231 | A321-232",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1441 | Sec. 25.1443",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1441"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1443"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID150803964120241204144703.0001",
+  "kind": "elos",
+  "number": "ST18598CH-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2024-11-27",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID150803964120241204144703.0001",
+  "applicant": "StandardAero",
+  "make": "Bombardier Inc.",
+  "model": "CL-600-1A11 (CL-600) | CL-600-2A12 (CL-601) | CL-600-2B16 (601-3A Variant) | CL-600-2B16 (601-3R Variant) | CL-600-2B16 (604 Variant)",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

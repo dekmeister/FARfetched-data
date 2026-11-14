@@ -1,0 +1,36 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA000000000000000000000000EX422.0001",
+  "kind": "exemption",
+  "number": "422",
+  "title": null,
+  "stage": "final",
+  "published_on": "1965-06-17",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA000000000000000000000000EX422.0001",
+  "applicant": "Lear Jet Corp.",
+  "model": "LR-23",
+  "regulation_ref": "3.0 | 3.74(a)(2) | 3.74(a)(3) | 23.1 | 23.25",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "25"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "3.74(a)(2)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "3.74(a)(3)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

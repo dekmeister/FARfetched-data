@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID169820416020230925145904.0001",
+  "kind": "elos",
+  "number": "AT10637IB-T-CS-4 Revision",
+  "title": "Increased Passenger Credit for Type III Over-Wing Exits",
+  "stage": "final",
+  "published_on": "2023-09-22",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID169820416020230925145904.0001",
+  "applicant": "Airbus SAS",
+  "make": "Airbus SAS",
+  "model": "A321-251NX | A321-252NX | A321-253NX | A321-271NX | A321-272NX",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "2F57CFA6A05EA1DE8625781D004DC5B4.0001",
+  "kind": "elos",
+  "number": "TC6918SE-T-CS-14",
+  "title": "Boeing Model 787 Series Aircraft Fuselage Associated to Post-Crash Fire Survivability",
+  "stage": "final",
+  "published_on": "2011-01-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/2F57CFA6A05EA1DE8625781D004DC5B4.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.853 | Sec. 25.856",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "853"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "856"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

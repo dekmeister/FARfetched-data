@@ -1,0 +1,31 @@
+{
+  "issuer": "FAA",
+  "record_id": "BD2F1AAFBD8BAD31862583FC00356EB7.0001",
+  "kind": "elos",
+  "number": "TD0609IB-T-CI-5",
+  "title": "Fuselage Burnthrough Substantiation for Aft pressure Bulkhead",
+  "stage": "final",
+  "published_on": "2018-09-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/BD2F1AAFBD8BAD31862583FC00356EB7.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A330-200 Series | A330-300 Series | A330-841 | A330-941 | A340-200 Series | A340-300 Series | A340-500 Series | A340-600 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.856 | Sec. 121.312",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "856"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.312",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

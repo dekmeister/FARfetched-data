@@ -1,0 +1,52 @@
+{
+  "issuer": "FAA",
+  "record_id": "12F0604CC874F35E862581E8006E39CD.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-F-16",
+  "title": "Use of a Digital-Only Presentation of Engine Fan Speed (N1), Intermediate Pressure Rotor Speed (N2) and High Pressure Rotor Speed (N3)",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/12F0604CC874F35E862581E8006E39CD.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.901 | Sec. 25.1305 | Sec. 25.1309 | Sec. 25.1321 | Sec. 25.1322 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "901"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1305"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1321"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1322"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

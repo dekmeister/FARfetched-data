@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "7F5557C96449F1F4862581EC006745CD.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-24",
+  "title": "Pressure Fueling System Shut-off Operation Check",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/7F5557C96449F1F4862581EC006745CD.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.979",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "979"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

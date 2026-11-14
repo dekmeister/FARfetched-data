@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX6710.0001",
+  "kind": "exemption",
+  "number": "6710",
+  "title": null,
+  "stage": "final",
+  "published_on": "1997-12-18",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX6710.0001",
+  "applicant": "Schwartz Engineering Co.",
+  "model": "Boeing B-757-200",
+  "regulation_ref": "21.183(f) | 25.2(b)",
+  "disposition": "Partial Grant",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "2",
+      "paragraph": "(b)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "21.183(f)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

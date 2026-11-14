@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX8601.0001",
+  "kind": "exemption",
+  "number": "8601",
+  "title": null,
+  "stage": "final",
+  "published_on": "2005-08-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX8601.0001",
+  "applicant": "Lifeport, Inc.",
+  "regulation_ref": "Part 25.526 | Part 25.785(b)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "785",
+      "paragraph": "(b)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Part 25.526",
+      "reason": "section_not_in_document"
+    }
+  ]
+}

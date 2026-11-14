@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID174839545320240517183023.0001",
+  "kind": "elos",
+  "number": "P1674-25.251(b)-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria for External Modification",
+  "stage": "final",
+  "published_on": "2024-05-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID174839545320240517183023.0001",
+  "applicant": "Peregrine",
+  "make": "Fokker Aircraft B.V.",
+  "model": "F27 Mark 050",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

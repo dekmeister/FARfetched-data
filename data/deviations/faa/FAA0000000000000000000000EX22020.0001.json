@@ -1,0 +1,23 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX22020.0001",
+  "kind": "exemption",
+  "number": "22020",
+  "title": null,
+  "stage": "final",
+  "published_on": "2024-03-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX22020.0001",
+  "applicant": "Spirit Airlines",
+  "regulation_ref": "25.761(a) | 121.317(a)",
+  "disposition": "Granted",
+  "citation_gaps": [
+    {
+      "cited": "25.761(a)",
+      "reason": "section_not_in_document"
+    },
+    {
+      "cited": "121.317(a)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

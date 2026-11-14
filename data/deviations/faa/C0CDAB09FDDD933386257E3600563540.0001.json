@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "C0CDAB09FDDD933386257E3600563540.0001",
+  "kind": "elos",
+  "number": "PS09-0863-C-2",
+  "title": "Other Exits in the Cargo Compartment",
+  "stage": "final",
+  "published_on": "2015-04-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C0CDAB09FDDD933386257E3600563540.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "767-2C",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

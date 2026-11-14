@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "5C8F2D73AC9EC51686257CF3004C31C2.0001",
+  "kind": "elos",
+  "number": "TC6918SE-T-A-10",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) for Design Airspeeds on Boeing Models 787-8/-9 (Project Nos. TC6918SE-T, PS06-0496 and PS06-0497)",
+  "stage": "final",
+  "published_on": "2014-05-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/5C8F2D73AC9EC51686257CF3004C31C2.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787-8 | 787-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.335",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "335"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

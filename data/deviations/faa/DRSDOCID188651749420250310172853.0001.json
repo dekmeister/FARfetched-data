@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID188651749420250310172853.0001",
+  "kind": "elos",
+  "number": "TC8700AT-T-P-3",
+  "title": "Equivalent Level of Safety (ELOS) Finding for the Auxiliary Power Unit (APU) Installation",
+  "stage": "final",
+  "published_on": "2025-03-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID188651749420250310172853.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVI | GVIII-G800",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.901 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "901"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

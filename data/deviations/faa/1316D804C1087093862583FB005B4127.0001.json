@@ -1,0 +1,62 @@
+{
+  "issuer": "FAA",
+  "record_id": "1316D804C1087093862583FB005B4127.0001",
+  "kind": "elos",
+  "number": "TXTAV-014180-P-15",
+  "title": "Turbine Tailpipe Fire Detection",
+  "stage": "final",
+  "published_on": "2017-05-31",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/1316D804C1087093862583FB005B4127.0001",
+  "applicant": "Textron Aviation Inc",
+  "make": "Textron Aviation Inc.",
+  "model": "700",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1181 | Sec. 25.1187 | Sec. 25.1193 | Sec. 25.1203 | Sec. 25.1703 | Sec. 25.1707 | Sec. 25.1713 | Sec. 25.1731",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1181"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1187"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1703"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1707"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1713"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1731"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

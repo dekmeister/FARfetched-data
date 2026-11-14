@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID112926137020220315140524.0001",
+  "kind": "elos",
+  "number": "AT-01-2015-0016-F-14-GVII",
+  "title": "Use of All-Engine Operating Landing Distance for Steep Approach Destination Planning",
+  "stage": "final",
+  "published_on": "2021-04-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID112926137020220315140524.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVIII-1 | GVIII-2",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.125",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "125"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

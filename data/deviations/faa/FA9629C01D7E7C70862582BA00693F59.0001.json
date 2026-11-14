@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FA9629C01D7E7C70862582BA00693F59.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-P-4",
+  "title": "Engine Fire Protection",
+  "stage": "final",
+  "published_on": "2017-08-25",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FA9629C01D7E7C70862582BA00693F59.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1191 | Sec. 25.1193",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1191"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1193"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

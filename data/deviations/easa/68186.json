@@ -1,0 +1,34 @@
+{
+  "issuer": "EASA",
+  "record_id": "68186",
+  "kind": "elos",
+  "number": null,
+  "title": "Equivalent Safety Finding on CS 25.807(g) at Amdt 17, JAR 25.807(d) at Ch 15, CS 25.813(a)(b) at Amdt 17, JAR 25.813(a)(b) at Ch 15",
+  "stage": "final",
+  "published_on": "2019-05-10",
+  "source_url": "https://www.easa.europa.eu/en/document-library/product-certification-consultations/equivalent-safety-finding-cs-25807g-amdt-17",
+  "citations": [
+    {
+      "issuer": "EASA",
+      "document": "cs-25",
+      "number": "807",
+      "paragraph": "(g)"
+    },
+    {
+      "issuer": "EASA",
+      "document": "cs-25",
+      "number": "813",
+      "paragraph": "(a)(b)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "JAR 25.807(d)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "JAR 25.813(a)(b)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

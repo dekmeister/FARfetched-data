@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID165098994620241115145444.0001",
+  "kind": "elos",
+  "number": "ODA-GED-P360-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation",
+  "stage": "final",
+  "published_on": "2024-11-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID165098994620241115145444.0001",
+  "applicant": "ALOFT AeroArchitects",
+  "make": "Airbus SAS",
+  "model": "A330-301 | A330-302 | A330-303 | A330-321 | A330-322 | A330-323 | A330-341 | A330-342 | A330-343",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

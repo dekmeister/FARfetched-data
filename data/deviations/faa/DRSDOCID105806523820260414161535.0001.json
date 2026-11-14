@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID105806523820260414161535.0001",
+  "kind": "elos",
+  "number": "AT-01-2010-0026-P-24",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Thrust Reverser Testing",
+  "stage": "final",
+  "published_on": "2026-03-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID105806523820260414161535.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G400",
+  "regulation_ref": "Sec. 25.934 | Sec. 33.97",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "934"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 33.97",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

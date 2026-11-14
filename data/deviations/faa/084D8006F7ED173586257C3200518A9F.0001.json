@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "084D8006F7ED173586257C3200518A9F.0001",
+  "kind": "elos",
+  "number": "TC4948NY-T-P-41",
+  "title": "Engine Ignition Switches",
+  "stage": "final",
+  "published_on": "2013-11-27",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/084D8006F7ED173586257C3200518A9F.0001",
+  "applicant": "Bombardier Aerospace Inc.",
+  "make": "Bombardier Aerospace Inc",
+  "model": "BD-500-1A10 | BD-500-1A11",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1145",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1145"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

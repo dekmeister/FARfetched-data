@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "AEEC81FF6BF820EC862581EC006C3653.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-S-2",
+  "title": "Use of Aviation Rulemaking Advisory Committee (ARAC) Recommended Revision to 14 CFR 25.1301 and 25.1309",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/AEEC81FF6BF820EC862581EC006C3653.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1301 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

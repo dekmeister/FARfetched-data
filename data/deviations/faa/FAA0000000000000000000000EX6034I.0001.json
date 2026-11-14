@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX6034I.0001",
+  "kind": "exemption",
+  "number": "6034I",
+  "title": null,
+  "stage": "final",
+  "published_on": "2012-12-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX6034I.0001",
+  "applicant": "Delta Air Lines, Inc.",
+  "model": "McDonnell Douglas MD-90",
+  "regulation_ref": "25.791(a) | 121.317(a)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "791",
+      "paragraph": "(a)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.317(a)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

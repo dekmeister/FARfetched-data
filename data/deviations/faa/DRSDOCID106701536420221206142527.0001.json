@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID106701536420221206142527.0001",
+  "kind": "elos",
+  "number": "ST06810WI-T-S-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Kansas Modification Center, LLC Use of Draft AC 25.1309-Arsenal on a Boeing Model 777-300ER airplane",
+  "stage": "final",
+  "published_on": "2022-12-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID106701536420221206142527.0001",
+  "applicant": "Kansas Modification Center LLC",
+  "make": "The Boeing Company",
+  "model": "777-300ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1301 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1301"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

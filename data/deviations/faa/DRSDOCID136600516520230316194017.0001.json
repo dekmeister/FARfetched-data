@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID136600516520230316194017.0001",
+  "kind": "elos",
+  "number": "ADC-0121-F-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation",
+  "stage": "final",
+  "published_on": "2023-03-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID136600516520230316194017.0001",
+  "applicant": "Aerospace Design and Compliance LLC",
+  "make": "Embraer S.A.",
+  "model": "EMB-135ER | EMB-135LR",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

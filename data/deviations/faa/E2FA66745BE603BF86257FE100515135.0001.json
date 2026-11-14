@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "E2FA66745BE603BF86257FE100515135.0001",
+  "kind": "elos",
+  "number": "AT7180NY-T-CL-SM-02",
+  "title": "Flight Control System Failure Criteria",
+  "stage": "final",
+  "published_on": "2016-06-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E2FA66745BE603BF86257FE100515135.0001",
+  "applicant": "Bombardier Inc.",
+  "make": "Bombardier Inc.",
+  "model": "BD-700-2A12 | BD-700-2A13",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.671 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "671"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

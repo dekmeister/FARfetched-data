@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "EEF99FF3ED5FF648862582AC0065F0B3.0001",
+  "kind": "elos",
+  "number": "AT10621IB-T-CS-2",
+  "title": "Increase of the Maximum Passenger Capacity",
+  "stage": "final",
+  "published_on": "2018-06-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/EEF99FF3ED5FF648862582AC0065F0B3.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A320-211 | A320-212 | A320-214 | A320-216 | A320-231 | A320-232 | A320-233",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

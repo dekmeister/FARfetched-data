@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID110673152920240531134346.0001",
+  "kind": "elos",
+  "number": "ST11731IB-A-C-6",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flammability of stretcher mattress on a HeliMods cabin configuration",
+  "stage": "final",
+  "published_on": "2024-05-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID110673152920240531134346.0001",
+  "applicant": "HeliMods Pty Ltd",
+  "make": "Textron Aviation Inc.",
+  "model": "B300C",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.853",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "853"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

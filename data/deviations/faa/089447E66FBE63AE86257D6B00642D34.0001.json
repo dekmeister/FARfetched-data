@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "089447E66FBE63AE86257D6B00642D34.0001",
+  "kind": "elos",
+  "number": "TC0717IB-T-S-3",
+  "title": "INFORMATION: Equivalent Safety Finding for Flight Control System Failure Criteria on Embraer Model EMB-550 Program, FAA Project # TC0717IB-T",
+  "stage": "final",
+  "published_on": "2012-10-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/089447E66FBE63AE86257D6B00642D34.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "EMB-545 | EMB-550",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.671 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "671"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

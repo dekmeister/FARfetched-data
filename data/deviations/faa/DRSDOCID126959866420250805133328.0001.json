@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID126959866420250805133328.0001",
+  "kind": "elos",
+  "number": "TC11070IB-T-CRI-F-43",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Landing Light Single Switch",
+  "stage": "final",
+  "published_on": "2025-06-18",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID126959866420250805133328.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Falcon 10X",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1383",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1383"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

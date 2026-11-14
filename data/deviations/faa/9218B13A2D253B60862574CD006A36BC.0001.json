@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "9218B13A2D253B60862574CD006A36BC.0001",
+  "kind": "elos",
+  "number": "CP-101-S-27",
+  "title": "Cabin Pressurization Control System (CPCS)",
+  "stage": "final",
+  "published_on": "2006-12-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/9218B13A2D253B60862574CD006A36BC.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A380-800",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

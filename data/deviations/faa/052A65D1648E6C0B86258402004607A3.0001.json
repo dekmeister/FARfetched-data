@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "052A65D1648E6C0B86258402004607A3.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-A-5",
+  "title": "Structural Integrity of Fuel Tanks for Emergency Landing Conditions and Landing Gear",
+  "stage": "final",
+  "published_on": "2018-06-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/052A65D1648E6C0B86258402004607A3.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.561 | Sec. 25.721 | Sec. 25.963 | Sec. 25.994",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "561"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "721"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "963"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "994"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

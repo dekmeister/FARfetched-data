@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "11CA50F81DAAEE12862581FE0059E9B7.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-CS-14",
+  "title": "Auxiliary Power Unit (APU) Access Doors",
+  "stage": "final",
+  "published_on": "2017-11-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/11CA50F81DAAEE12862581FE0059E9B7.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.783",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "783"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

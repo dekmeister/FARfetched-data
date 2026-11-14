@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX8015.0001",
+  "kind": "exemption",
+  "number": "8015",
+  "title": null,
+  "stage": "final",
+  "published_on": "2003-04-07",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX8015.0001",
+  "applicant": "AIRTRAN AIRWAYS",
+  "model": "DC-9 aircraft",
+  "regulation_ref": "25.795 | 121.313(j)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "795"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.313(j)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

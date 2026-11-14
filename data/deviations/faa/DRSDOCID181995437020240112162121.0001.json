@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID181995437020240112162121.0001",
+  "kind": "elos",
+  "number": "ADC-0150-F1",
+  "title": "Equivalent Level of Safety Finding for Vibration/Buffeting Compliance Criteria, Lower Fuselage Radome",
+  "stage": "final",
+  "published_on": "2024-01-11",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID181995437020240112162121.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "Textron Aviation Inc.",
+  "model": "B300 | B300C",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

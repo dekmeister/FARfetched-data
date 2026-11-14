@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX6034C.0001",
+  "kind": "exemption",
+  "number": "6034C",
+  "title": null,
+  "stage": "final",
+  "published_on": "2001-02-27",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX6034C.0001",
+  "applicant": "Delta Air Lines, Inc.",
+  "regulation_ref": "121.317(a) | Part 25.791(a)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "791",
+      "paragraph": "(a)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.317(a)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

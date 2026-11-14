@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID170118104320250312133655.0001",
+  "kind": "elos",
+  "number": "SA11997IB-A-23.1549",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Digital-Only Indications of Engine Oil Pressure and Oil Temperature",
+  "stage": "final",
+  "published_on": "2025-02-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID170118104320250312133655.0001",
+  "applicant": "Aerocorp Avionic Solutions Inc.",
+  "make": "Bombardier Inc.",
+  "model": "DHC-6-400",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

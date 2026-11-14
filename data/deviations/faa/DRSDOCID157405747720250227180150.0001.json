@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID157405747720250227180150.0001",
+  "kind": "elos",
+  "number": "ST17976LA-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria for Externally Mounted Installations",
+  "stage": "final",
+  "published_on": "2025-02-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID157405747720250227180150.0001",
+  "applicant": "IKHANA Group LLC",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "G-IV",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "issuer": "FAA",
+  "record_id": "A4BB79D7935B3B2586257D6B0063A75F.0001",
+  "kind": "elos",
+  "number": "TC0717IB-T-P-3",
+  "title": "INFORMATION: Equivalent Safety Finding for Digital-Only Display of Turbine Engine High Pressure Rotor Speed (N2), Oil Pressure, Oil Temperature, and Fuel Flow on the Embraer Model EMB-550 Program, FAA Project # TC0717IB-T",
+  "stage": "final",
+  "published_on": "2012-12-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A4BB79D7935B3B2586257D6B0063A75F.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "EMB-545 | EMB-550",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.901 | Sec. 25.903 | Sec. 25.1305 | Sec. 25.1309 | Sec. 25.1321 | Sec. 25.1322 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "901"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "903"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1305"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1321"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1322"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

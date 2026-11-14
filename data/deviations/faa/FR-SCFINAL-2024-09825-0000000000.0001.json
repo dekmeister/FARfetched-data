@@ -1,0 +1,41 @@
+{
+  "issuer": "FAA",
+  "record_id": "FR-SCFINAL-2024-09825-0000000000.0001",
+  "kind": "special_condition",
+  "number": "29-055-SC",
+  "title": "Special Conditions: Airbus Helicopters Model H160-B Helicopter; Extended Duration of Flight After Loss of Main Gearbox Lubrication",
+  "stage": "final",
+  "published_on": "2024-06-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FR-SCFINAL-2024-09825-0000000000.0001",
+  "applicant": "Airbus Helicopters",
+  "make": "Airbus Helicopters",
+  "model": "H160-B",
+  "regulation_ref": "Sec. 21.16 | Sec. 21.101 | Sec. 29.917 | Sec. 29.927 | Sec. 29.1585",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "917"
+    },
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "927"
+    },
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1585"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.16",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 21.101",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

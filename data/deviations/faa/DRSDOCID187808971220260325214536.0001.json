@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID187808971220260325214536.0001",
+  "kind": "elos",
+  "number": "ODA- GED-P278-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation",
+  "stage": "final",
+  "published_on": "2026-03-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID187808971220260325214536.0001",
+  "applicant": "ALOFT AeroArchitects",
+  "make": "Airbus SAS",
+  "model": "A320-111 | A320-211 | A320-212 | A320-214 | A320-216 | A320-231 | A320-232 | A320-233 | A320-251N | A320-252N | A320-253N | A320-271N | A320-272N | A320-273N | A321 Model -131",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

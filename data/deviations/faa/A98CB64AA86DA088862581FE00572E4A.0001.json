@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "A98CB64AA86DA088862581FE00572E4A.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-CS-1",
+  "title": "Use of Symbolic Exit Signs",
+  "stage": "final",
+  "published_on": "2017-11-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/A98CB64AA86DA088862581FE00572E4A.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.811 | Sec. 25.812",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

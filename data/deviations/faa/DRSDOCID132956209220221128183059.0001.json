@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID132956209220221128183059.0001",
+  "kind": "elos",
+  "number": "ADC-0122-F-1-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation",
+  "stage": "final",
+  "published_on": "2022-11-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID132956209220221128183059.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "Embraer S.A.",
+  "model": "EMB-145LR | EMB-145MP | EMB-145MR | EMB-145XR",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

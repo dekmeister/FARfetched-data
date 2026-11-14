@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "8E9343E3759799DD862577650059DF57.0001",
+  "kind": "elos",
+  "number": "AT2587NY-T-P-2",
+  "title": "Thrust Reverser System",
+  "stage": "final",
+  "published_on": "2010-07-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/8E9343E3759799DD862577650059DF57.0001",
+  "applicant": "Bombardier Aerospace",
+  "make": "Bombardier Aerospace Inc",
+  "model": "CL-600-2D24 (Regional Jet Series 900)",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.933 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "933"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

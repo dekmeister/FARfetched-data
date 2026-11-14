@@ -1,0 +1,40 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID159964486520220511162317.0001",
+  "kind": "elos",
+  "number": "ODA-2366-03-CS-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Symbolic Exit Signs on a Model Bombardier CL-600-2D24 airplane, FAA Project ODA- 2556-01",
+  "stage": "final",
+  "published_on": "2022-05-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID159964486520220511162317.0001",
+  "applicant": "Delta Engineering",
+  "make": "Bombardier Inc.",
+  "model": "CL-600-2D24 (Regional Jet Series 900)",
+  "regulation_ref": "Sec. 25.811 | Sec. 25.812 | Sec. 91.1035 | Sec. 121.571 | Sec. 135.117",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 91.1035",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.571",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 135.117",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID171898659120231031161905.0001",
+  "kind": "elos",
+  "number": "AT13911SE-A-P-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for 14 CFR 23.1143(g) Engine Power Control and 23.1147(b) Mixture Control",
+  "stage": "final",
+  "published_on": "2023-10-29",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID171898659120231031161905.0001",
+  "applicant": "Cub Crafters Inc.",
+  "make": "Cub Crafters Inc.",
+  "model": "CC19-180 | CC19-215",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.1143 | Sec. 23.1147",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1143"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1147"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1143",
+      "paragraph": "(g)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1147",
+      "paragraph": "(b)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

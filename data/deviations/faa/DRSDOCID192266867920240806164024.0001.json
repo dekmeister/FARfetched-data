@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID192266867920240806164024.0001",
+  "kind": "elos",
+  "number": "SA16776AT-T-C-3",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Ditching Dam",
+  "stage": "final",
+  "published_on": "2024-08-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID192266867920240806164024.0001",
+  "applicant": "Pemco World Air Services Inc.",
+  "make": "The Boeing Company",
+  "model": "737-700 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

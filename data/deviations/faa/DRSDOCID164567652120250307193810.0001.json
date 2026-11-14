@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID164567652120250307193810.0001",
+  "kind": "elos",
+  "number": "TC00952IB-T-G-5-P-7",
+  "title": "Equivalent Level of Safety Finding for Flight Critical Thrust Reverser",
+  "stage": "final",
+  "published_on": "2022-02-22",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID164567652120250307193810.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Falcon 6X",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.933 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "933"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

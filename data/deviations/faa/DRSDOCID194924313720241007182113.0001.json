@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID194924313720241007182113.0001",
+  "kind": "elos",
+  "number": "ST11135CH-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2024-10-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID194924313720241007182113.0001",
+  "applicant": "StandardAero Business Aviation Services LLC",
+  "make": "Dassault Aviation",
+  "model": "Mystere-Falcon 50",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

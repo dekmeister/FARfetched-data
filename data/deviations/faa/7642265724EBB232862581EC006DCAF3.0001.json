@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "7642265724EBB232862581EC006DCAF3.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-SE-5",
+  "title": "Single Landing Light Switch",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/7642265724EBB232862581EC006DCAF3.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1309 | Sec. 25.1383",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1383"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

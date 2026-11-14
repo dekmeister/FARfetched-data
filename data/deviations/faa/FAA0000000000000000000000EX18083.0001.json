@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX18083.0001",
+  "kind": "exemption",
+  "number": "18083",
+  "title": null,
+  "stage": "final",
+  "published_on": "2018-12-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX18083.0001",
+  "applicant": "U.S. Department of Energy",
+  "regulation_ref": "27.865(c)(2) | 133.43(a)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "27",
+      "number": "865",
+      "paragraph": "(c)(2)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "133.43(a)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

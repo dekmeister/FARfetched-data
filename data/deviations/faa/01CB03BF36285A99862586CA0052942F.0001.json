@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "01CB03BF36285A99862586CA0052942F.0001",
+  "kind": "elos",
+  "number": "ST06562WI-T-A-1",
+  "title": "Emergency Exit Marker and Locator Signs on Dassault Mystere-Falcon 900 airplane S/N 55",
+  "stage": "final",
+  "published_on": "2019-12-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/01CB03BF36285A99862586CA0052942F.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Mystere-Falcon 900",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.811 | Sec. 25.812",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

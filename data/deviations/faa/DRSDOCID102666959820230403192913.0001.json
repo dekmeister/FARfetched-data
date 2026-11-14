@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID102666959820230403192913.0001",
+  "kind": "elos",
+  "number": "ODA-GED-P292-F-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Aerodynamic Drag Reduction Modifications",
+  "stage": "final",
+  "published_on": "2023-04-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID102666959820230403192913.0001",
+  "applicant": "ALOFT AeroArchitects",
+  "make": "The Boeing Company",
+  "model": "737-800 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

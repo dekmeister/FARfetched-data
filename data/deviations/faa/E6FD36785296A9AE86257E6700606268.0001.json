@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "E6FD36785296A9AE86257E6700606268.0001",
+  "kind": "elos",
+  "number": "TC2548WI-T-AG-2",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Doors Separating the Cabin on Cessna Model 680 and Model 680A Airplanes, FAA Project Numbers TC2548WI-T and Cessna-072100",
+  "stage": "final",
+  "published_on": "2015-05-29",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E6FD36785296A9AE86257E6700606268.0001",
+  "applicant": "Cessna",
+  "make": "Cessna Aircraft Company",
+  "model": "680 | 680A",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.813",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

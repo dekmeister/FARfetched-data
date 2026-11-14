@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID199248329820230407130420.0001",
+  "kind": "elos",
+  "number": "PS19-0580-C-44",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Moveable Privacy Dividers between Adjacent Mini-suites",
+  "stage": "final",
+  "published_on": "2023-04-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID199248329820230407130420.0001",
+  "applicant": "The Boeing Company",
+  "make": "777-9 | The Boeing Company",
+  "model": "747-8 Series | 777-300ER Series | 787-8 | 787-9 | 787-10",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.813",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

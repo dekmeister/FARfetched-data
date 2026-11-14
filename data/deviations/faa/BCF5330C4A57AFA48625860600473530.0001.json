@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "BCF5330C4A57AFA48625860600473530.0001",
+  "kind": "elos",
+  "number": "ST00544MC-T-SE-2",
+  "title": "Flight Test Requirements for Effects on Pilot Compartment View",
+  "stage": "final",
+  "published_on": "2020-10-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/BCF5330C4A57AFA48625860600473530.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "757-200 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

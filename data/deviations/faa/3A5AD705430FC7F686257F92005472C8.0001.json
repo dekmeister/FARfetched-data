@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "3A5AD705430FC7F686257F92005472C8.0001",
+  "kind": "elos",
+  "number": "TC00952IB-T-CI-03",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Graphical Exit Signs on the Dassault Aviation Model Falcon 5X, FAA Project #TC00952IB-T",
+  "stage": "final",
+  "published_on": "2016-04-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/3A5AD705430FC7F686257F92005472C8.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Falcon 5X",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

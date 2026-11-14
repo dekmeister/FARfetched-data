@@ -1,0 +1,42 @@
+{
+  "issuer": "FAA",
+  "record_id": "7DEF002FE463C9FB862583FB0061452D.0001",
+  "kind": "elos",
+  "number": "AT10316IB-T-SE-14",
+  "title": "Position Lighting System Maximum Overlapping Intensity and Minimum Intensity Deviations",
+  "stage": "final",
+  "published_on": "2019-03-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/7DEF002FE463C9FB862583FB0061452D.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-400",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1389 | Sec. 25.1391 | Sec. 25.1393 | Sec. 25.1395",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1389"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1391"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1393"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1395"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

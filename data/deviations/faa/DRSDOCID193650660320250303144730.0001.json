@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID193650660320250303144730.0001",
+  "kind": "elos",
+  "number": "ST00640MC-A-P-2",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Induction System Icing Protection",
+  "stage": "final",
+  "published_on": "2025-02-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID193650660320250303144730.0001",
+  "applicant": "L3Harris Technologies Integrated Systems L.P.",
+  "make": "Air Tractor Inc.",
+  "model": "AT-802",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.1093",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1093"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

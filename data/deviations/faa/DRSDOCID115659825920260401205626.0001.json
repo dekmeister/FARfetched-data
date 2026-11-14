@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID115659825920260401205626.0001",
+  "kind": "elos",
+  "number": "ST19206IB-T -25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation",
+  "stage": "final",
+  "published_on": "2025-07-29",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID115659825920260401205626.0001",
+  "applicant": "EADS Airbus GmbH",
+  "make": "Airbus SAS",
+  "model": "A350-941 | A350-1041",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

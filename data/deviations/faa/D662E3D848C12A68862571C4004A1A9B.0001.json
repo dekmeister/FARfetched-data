@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "D662E3D848C12A68862571C4004A1A9B.0001",
+  "kind": "elos",
+  "number": "AT4267WI-T-P-1",
+  "title": "Engine installation as a limitation",
+  "stage": "final",
+  "published_on": "2006-07-31",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/D662E3D848C12A68862571C4004A1A9B.0001",
+  "applicant": "Cessna",
+  "make": "Cessna Aircraft Company",
+  "model": "560",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FB77ECA95361FB6886258278005648F3.0001",
+  "kind": "elos",
+  "number": "AT10637IB-T-CS-3",
+  "title": "Passageway Displacement for Type III Exits",
+  "stage": "final",
+  "published_on": "2018-02-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FB77ECA95361FB6886258278005648F3.0001",
+  "applicant": "Airbus",
+  "make": "Airbus SAS",
+  "model": "A321-251NX | A321-252NX | A321-253NX | A321-271NX | A321-272NX",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807 | Sec. 25.813",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

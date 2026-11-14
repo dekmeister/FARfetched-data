@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "AC5BA719C6D3110C862575F90058107C.0001",
+  "kind": "elos",
+  "number": "ST0757AK-T-S-1",
+  "title": "FlightLogic System",
+  "stage": "final",
+  "published_on": "2009-07-17",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/AC5BA719C6D3110C862575F90058107C.0001",
+  "applicant": "Chelton",
+  "make": "Cessna Aircraft Company",
+  "model": "500 | 550 | 551 | 560 | 560XL | S550",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1321",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1321"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "1E7F6B58FBB396FF86257ED10058BDCB.0001",
+  "kind": "elos",
+  "number": "AT0328SE-T-C-3",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Emergency Exit Locator and Marking Signs on Models 737-600, 737-700, and 737-800 airplanes, FAA Project No. AT0328SE-T",
+  "stage": "final",
+  "published_on": "2015-09-24",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/1E7F6B58FBB396FF86257ED10058BDCB.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "737-600 Series | 737-700 Series | 737-800 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.812",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

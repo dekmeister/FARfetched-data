@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "86BAA5F744F3DC9B862583FC00570281.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-S-36",
+  "title": "Pneumatic Systems Harmonized",
+  "stage": "final",
+  "published_on": "2019-03-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/86BAA5F744F3DC9B862583FC00570281.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300 | ERJ 190-400",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1438",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1438"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

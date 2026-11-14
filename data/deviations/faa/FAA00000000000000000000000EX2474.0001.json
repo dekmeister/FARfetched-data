@@ -1,0 +1,31 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX2474.0001",
+  "kind": "exemption",
+  "number": "2474",
+  "title": null,
+  "stage": "final",
+  "published_on": "1977-11-01",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX2474.0001",
+  "applicant": "Executive Air Fleet Corp.",
+  "model": "Dassault DA-20 | Gulfstream American G-1159",
+  "regulation_ref": "25.1415 | 121.161(b) | 135.2",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1415"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.161(b)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "135.2",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

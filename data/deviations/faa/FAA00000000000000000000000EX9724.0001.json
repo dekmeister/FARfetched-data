@@ -1,0 +1,39 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX9724.0001",
+  "kind": "exemption",
+  "number": "9724",
+  "title": null,
+  "stage": "final",
+  "published_on": "2008-07-14",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX9724.0001",
+  "applicant": "Wagner Aeronautical, Inc.",
+  "regulation_ref": "Part 21.183(f) | Part 25.2(b) | Part 25.785(d) | Part 25.813(e)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "2",
+      "paragraph": "(b)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "785",
+      "paragraph": "(d)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813",
+      "paragraph": "(e)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Part 21.183(f)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

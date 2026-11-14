@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID172258226920260128195751.0001",
+  "kind": "elos",
+  "number": "ENV25053-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2026-01-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID172258226920260128195751.0001",
+  "applicant": "Envoy Aerospace LLC",
+  "make": "The Boeing Company",
+  "model": "777-300ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

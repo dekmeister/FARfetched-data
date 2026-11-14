@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID160480048120251001171223.0001",
+  "kind": "elos",
+  "number": "ST19358IB-T-PCRI-0000492",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/buffeting compliance criteria for large external antenna installation",
+  "stage": "final",
+  "published_on": "2025-07-31",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID160480048120251001171223.0001",
+  "applicant": "Jet Aviation AG",
+  "make": "The Boeing Company",
+  "model": "737-8",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

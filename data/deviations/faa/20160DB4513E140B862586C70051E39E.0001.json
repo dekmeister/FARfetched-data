@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "20160DB4513E140B862586C70051E39E.0001",
+  "kind": "elos",
+  "number": "ST09373NY-R-S-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Markings for the G500H TXi Integrated Flight Display System Airspeed Indicator on a Model Bell 212 Helicopter",
+  "stage": "final",
+  "published_on": "2020-12-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/20160DB4513E140B862586C70051E39E.0001",
+  "applicant": "Garmin International, Inc.",
+  "make": "Bell Textron, Inc.",
+  "model": "212",
+  "regulation_ref": "Sec. 21.21 | Sec. 29.1323 | Sec. 29.1545",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1323"
+    },
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "1545"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

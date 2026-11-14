@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID107775968220251212140954.0001",
+  "kind": "elos",
+  "number": "AT20368IB-T-SE-101",
+  "title": "Equivalent Level of Safety (ELOS) Finding for High Elevation Airport Operations",
+  "stage": "final",
+  "published_on": "2025-11-25",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID107775968220251212140954.0001",
+  "applicant": "ATR \u2013 GIE Avions de Transport R\u00e9gional",
+  "make": "ATR \u2013 GIE Avions de Transport R\u00e9gional",
+  "model": "ATR42-200 | ATR42-300 | ATR42-320 | ATR42-500 | ATR72-101 | ATR72-102 | ATR72-201 | ATR72-202 | ATR72-211 | ATR72-212 | ATR72-212A",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

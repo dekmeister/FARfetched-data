@@ -1,0 +1,25 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID802947427220220106194841.0001",
+  "kind": "elos",
+  "number": "TC00952IB-T-CRI-F-50",
+  "title": "Determination of the Minimum Oxygen Flow",
+  "stage": "final",
+  "published_on": "2022-01-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID802947427220220106194841.0001",
+  "applicant": "Dassault Aviation",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1443",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1443"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

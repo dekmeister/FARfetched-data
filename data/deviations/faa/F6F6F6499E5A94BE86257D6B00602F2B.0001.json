@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "F6F6F6499E5A94BE86257D6B00602F2B.0001",
+  "kind": "elos",
+  "number": "TC0717IB-T-P-26",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for Engine Fuel Shutoff Valve Indication on a Model EMB-550 airplane, FAA Project # TC0717IB-T",
+  "stage": "final",
+  "published_on": "2013-12-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/F6F6F6499E5A94BE86257D6B00602F2B.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "EMB-550",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1141",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1141"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

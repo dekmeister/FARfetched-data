@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "5398AFEFB128F0408625879E006E7EE4.0001",
+  "kind": "elos",
+  "number": "AT10750IB-T-CS-7",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Increase of the Maximum Passenger Capacity on Airbus Model A319-111, -112, -113, -114, -115, -131, -132, -133, -151N, -153N. and -171N Airplanes Installed with Modifications 159533 (Issues 1 through 2) and 159535.",
+  "stage": "final",
+  "published_on": "2021-11-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/5398AFEFB128F0408625879E006E7EE4.0001",
+  "applicant": "Airbus",
+  "make": "Airbus SAS",
+  "model": "A319-111 | A319-112 | A319-113 | A319-114 | A319-115 | A319-131 | A319-132 | A319-133 | A319-151N | A319-153N | A319-171N",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

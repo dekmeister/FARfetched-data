@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID143805858620260202225002.0001",
+  "kind": "elos",
+  "number": "AMI-PRG-0410-01-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Starlink Aero Terminal Installation",
+  "stage": "final",
+  "published_on": "2026-02-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID143805858620260202225002.0001",
+  "applicant": "AeroMech Incorporated",
+  "make": "Airbus SAS",
+  "model": "A321-251N | A321-251NX | A321-252N | A321-252NX | A321-253N | A321-253NX | A321-253NY | A321-271N | A321-271NX | A321-271NY | A321-272N | A321-272NX",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

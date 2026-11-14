@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "728A55D6762E282186257A5900609137.0001",
+  "kind": "elos",
+  "number": "AT0329IB-T-P-6",
+  "title": "Turbine engine tailpipe fire protection",
+  "stage": "final",
+  "published_on": "2011-10-31",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/728A55D6762E282186257A5900609137.0001",
+  "applicant": "Gulfstream Aerospace LP",
+  "make": "Gulfstream Aerospace LP",
+  "model": "G280 series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1203",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "49ED979C99A32043862583FB005B39AB.0001",
+  "kind": "elos",
+  "number": "TXTAV-014180-P-05",
+  "title": "Powerplant Valve Indication",
+  "stage": "final",
+  "published_on": "2017-08-03",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/49ED979C99A32043862583FB005B39AB.0001",
+  "applicant": "Textron Aviation Inc",
+  "make": "Textron Aviation Inc.",
+  "model": "700",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1141",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1141"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

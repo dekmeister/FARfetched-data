@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "C7412AC43FE4CC7B86257A7200686766.0001",
+  "kind": "elos",
+  "number": "TC8700AT-T-S-23",
+  "title": "Cabin Altitude Warning System for Operations into High Altitude Airports",
+  "stage": "final",
+  "published_on": "2011-06-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C7412AC43FE4CC7B86257A7200686766.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVI",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841 | Sec. 25.1447",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1447"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

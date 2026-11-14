@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID157476355120240403132255.0001",
+  "kind": "elos",
+  "number": "ENV24004-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Criteria for Externally Mounted Installations",
+  "stage": "final",
+  "published_on": "2024-04-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID157476355120240403132255.0001",
+  "applicant": "Nextant Aerospace LLC",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GV",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

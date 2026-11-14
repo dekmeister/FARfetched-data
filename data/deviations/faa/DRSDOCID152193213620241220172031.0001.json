@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID152193213620241220172031.0001",
+  "kind": "elos",
+  "number": "AT11847IB-A-P-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Powerplant Instruments \u2013 Normal Operating Range Color",
+  "stage": "final",
+  "published_on": "2024-05-17",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID152193213620241220172031.0001",
+  "applicant": "ANAC",
+  "make": "Embraer S.A.",
+  "model": "EMB-500",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

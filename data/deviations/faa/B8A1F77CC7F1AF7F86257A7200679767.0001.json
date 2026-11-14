@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "B8A1F77CC7F1AF7F86257A7200679767.0001",
+  "kind": "elos",
+  "number": "TC8700AT-T- P-8",
+  "title": "Oil Fire Detection System",
+  "stage": "final",
+  "published_on": "2011-10-24",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/B8A1F77CC7F1AF7F86257A7200679767.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVI",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1203",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

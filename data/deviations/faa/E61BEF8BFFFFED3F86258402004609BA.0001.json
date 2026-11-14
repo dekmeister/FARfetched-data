@@ -1,0 +1,37 @@
+{
+  "issuer": "FAA",
+  "record_id": "E61BEF8BFFFFED3F86258402004609BA.0001",
+  "kind": "elos",
+  "number": "TC-01-2010-0024-C-7-GVI",
+  "title": "Encroachment into Emergency Exits due to Seats and Interior Furnishings",
+  "stage": "final",
+  "published_on": "2018-06-28",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E61BEF8BFFFFED3F86258402004609BA.0001",
+  "applicant": "Gulfstream Aerospace",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVII-G500 | GVII-G600",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807 | Sec. 25.809 | Sec. 25.813",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "809"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

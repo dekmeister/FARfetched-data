@@ -1,0 +1,47 @@
+{
+  "issuer": "FAA",
+  "record_id": "32DD8A59799BB818862579F8005548DD.0001",
+  "kind": "elos",
+  "number": "SA7096SC-T-C-1",
+  "title": "Lavatory Door Installation",
+  "stage": "final",
+  "published_on": "2012-05-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/32DD8A59799BB818862579F8005548DD.0001",
+  "applicant": "Gulfstream Aerospace LP",
+  "make": "Gulfstream Aerospace LP",
+  "model": "Gulfstream G200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.561 | Sec. 25.783 | Sec. 25.813 | Sec. 25.815 | Sec. 25.1557",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "561"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "783"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "815"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1557"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "issuer": "FAA",
+  "record_id": "3EFF859164DD7300862585EB0043A9E6.0001",
+  "kind": "elos",
+  "number": "TD0609IB-T-CI-6",
+  "title": "Fuselage Burnthrough Substantiation in Bilge Area",
+  "stage": "final",
+  "published_on": "2020-09-22",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/3EFF859164DD7300862585EB0043A9E6.0001",
+  "applicant": "Airbus",
+  "make": "Airbus SAS",
+  "model": "A330-201 | A330-202 | A330-203 | A330-223 | A330-243 | A330-301 | A330-302 | A330-303 | A330-321 | A330-322 | A330-323 | A330-341 | A330-342 | A330-343 | A330-841 | A330-941 | A340-211 | A340-212 | A340-213 | A340-311 | A340-312 | A340-313 | A340-541 | A340-642 | A350-941 | A380-841",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.856 | Sec. 121.312",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "856"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.312",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

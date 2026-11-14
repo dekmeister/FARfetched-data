@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "E03AEB043F9C1609862581FE005761E4.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-CS-5",
+  "title": "Post-Crash Survivability",
+  "stage": "final",
+  "published_on": "2017-11-13",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/E03AEB043F9C1609862581FE005761E4.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.853 | Sec. 25.856",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "853"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "856"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

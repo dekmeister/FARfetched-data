@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "6B8D4997E556125986257F4E0057FE3C.0001",
+  "kind": "elos",
+  "number": "TC6918SE-T-CS-14",
+  "title": "INFORMATION: Equivalent Level of Safety Finding for Aircraft Fuselage Associated to Post-Crash Fire Survivability for the Boeing Model 787-8/-9/-10 (Project Nos. TC6918SE-T, PS06-0496, PS06-0497, PS13-0546 and PS14-1031)",
+  "stage": "final",
+  "published_on": "2015-11-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/6B8D4997E556125986257F4E0057FE3C.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "787-8 | 787-9 | 787-10",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.853 | Sec. 25.856",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "853"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "856"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

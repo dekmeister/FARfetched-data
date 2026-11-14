@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID184112129120220411203853.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-P-7",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Throttle Motion During Reduced Thrust (Flexible) Takeoff or Soft Go-Around on Airbus Model A350-900, A350-1000 and A330-841, A330-941 (New Engine Option) airplanes, FAA Project Numbers TC0544IB-T, AT10383IB-T and AT10413IB-T",
+  "stage": "final",
+  "published_on": "2022-04-04",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID184112129120220411203853.0001",
+  "applicant": "Airbus SAS",
+  "make": "Airbus SAS",
+  "model": "A330-841 | A330-941",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.779",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "779"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

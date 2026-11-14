@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "21B80BC8129952AB862581E8006841EB.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-ES-7",
+  "title": "Crew Determination of Quantity of Passenger Gaseous Oxygen System Distributed Cylinders",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/21B80BC8129952AB862581E8006841EB.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1441",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1441"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

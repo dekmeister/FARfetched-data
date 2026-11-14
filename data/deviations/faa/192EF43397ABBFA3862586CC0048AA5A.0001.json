@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "192EF43397ABBFA3862586CC0048AA5A.0001",
+  "kind": "elos",
+  "number": "ODA-2518-01-C-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Boeing Model 737-700C Direct View",
+  "stage": "final",
+  "published_on": "2021-04-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/192EF43397ABBFA3862586CC0048AA5A.0001",
+  "applicant": "Delta Engineering",
+  "make": "Boeing Company, The",
+  "model": "737-700C Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.785",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "785"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

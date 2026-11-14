@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID177382130320230927195718.0001",
+  "kind": "elos",
+  "number": "ODA-GED-P341-25.251(b)",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration/Buffeting Compliance Criteria, Large Antenna Installation",
+  "stage": "final",
+  "published_on": "2023-09-20",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID177382130320230927195718.0001",
+  "applicant": "ALOFT AeroArchitects",
+  "make": "The Boeing Company",
+  "model": "717-200",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

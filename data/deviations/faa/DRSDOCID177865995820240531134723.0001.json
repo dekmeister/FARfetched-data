@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID177865995820240531134723.0001",
+  "kind": "elos",
+  "number": "ST11731IB-A-C-7",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flammability pediatric occupant restraints on a HeliMods cabin configuration",
+  "stage": "final",
+  "published_on": "2024-05-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID177865995820240531134723.0001",
+  "applicant": "HeliMods Pty Ltd",
+  "make": "Textron Aviation Inc.",
+  "model": "B300C",
+  "regulation_ref": "Sec. 21.21 | Sec. 23.853",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "23",
+      "number": "853"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

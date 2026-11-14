@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "2C8C8F5F8C6474F2862577F8006B973D.0001",
+  "kind": "elos",
+  "number": "AT3908SE-T-SE-25",
+  "title": "Boeing Model 777-300ER Airplane Position Light Overlapping Intensities",
+  "stage": "final",
+  "published_on": "2010-12-09",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/2C8C8F5F8C6474F2862577F8006B973D.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "777-300ER Series",
+  "regulation_ref": "Sec. 21.16 | Sec. 25.1389 | Sec. 25.1395",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1389"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1395"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.16",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA000000000000000000000000EX537.0001",
+  "kind": "exemption",
+  "number": "537",
+  "title": null,
+  "stage": "final",
+  "published_on": "1966-06-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA000000000000000000000000EX537.0001",
+  "applicant": "United Airlines, Inc.",
+  "model": "Vickers Viscount 745D",
+  "regulation_ref": "25.1459(b) | 121.343(d)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1459",
+      "paragraph": "(b)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.343(d)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "issuer": "FAA",
+  "record_id": "471A6C36C2F245F68625852300400B7F.0001",
+  "kind": "elos",
+  "number": "ODA-2366-03-CS-1",
+  "title": "Symbolic Exit Signs",
+  "stage": "final",
+  "published_on": "2020-02-10",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/471A6C36C2F245F68625852300400B7F.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "767-400ER Series",
+  "regulation_ref": "Sec. 25.811 | Sec. 25.812 | Sec. 91.1035 | Sec. 121.571 | Sec. 135.117",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 91.1035",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.571",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 135.117",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

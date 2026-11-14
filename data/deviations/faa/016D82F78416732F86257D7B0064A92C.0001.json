@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "016D82F78416732F86257D7B0064A92C.0001",
+  "kind": "elos",
+  "number": "AT2251SE-T-C-2",
+  "title": "INFORMATION: Equivalent Level of Safety Finding for Escape Slide Inflation Times on Boeing Model 767-400ER and 767-2C Airplanes, FAA Project Numbers AT2251SE-T and PS09-0863",
+  "stage": "final",
+  "published_on": "2014-10-06",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/016D82F78416732F86257D7B0064A92C.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "767-2C | 767-400ER Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.810",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "810"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

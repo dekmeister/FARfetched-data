@@ -1,0 +1,117 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX19552.0001",
+  "kind": "exemption",
+  "number": "19552",
+  "title": null,
+  "stage": "final",
+  "published_on": "2022-12-30",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX19552.0001",
+  "applicant": "UAS California Institute of Technology",
+  "regulation_ref": "21.191(a) | 27 Subpart: B | 27.25 | 27.337 | 27.341 | 27.865 | 61.23(a) | 61.23(c) | 61.101(e)(4) | 61.101(e)(5) | 61.113(a) | 61.315(a) | 91.7(a) | 91.109 | 91.119(c) | 91.121 | 91.151 | 91.203(a) | 91.203(b) | 91.405(a) | 91.407(a)(1) | 91.409(a)(1) | 91.409(a)(2) | 91.417(a) | 91.417(b)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "27",
+      "number": "25"
+    },
+    {
+      "issuer": "FAA",
+      "document": "27",
+      "number": "337"
+    },
+    {
+      "issuer": "FAA",
+      "document": "27",
+      "number": "341"
+    },
+    {
+      "issuer": "FAA",
+      "document": "27",
+      "number": "865"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "21.191(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "61.23(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "61.23(c)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "61.101(e)(4)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "61.101(e)(5)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "61.113(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "61.315(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.7(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.109",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.119(c)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.121",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.151",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.203(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.203(b)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.405(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.407(a)(1)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.409(a)(1)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.409(a)(2)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.417(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "91.417(b)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "C1782D2535FDA002862586A300627C03.0001",
+  "kind": "elos",
+  "number": "AT11151IB-T-C-5",
+  "title": "Emergency Exits",
+  "stage": "final",
+  "published_on": "2021-03-19",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/C1782D2535FDA002862586A300627C03.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A318-111 | A318-112 | A318-121 | A318-122 | A319-111 | A319-112 | A319-113 | A319-114 | A319-115 | A319-131 | A319-132 | A319-133 | A320 -216 | A320-111 | A320-211 | A320-212 | A320-214 | A320-216 | A320-231 | A320-232 | A320-233 | A320-251N | A320-271n | A321-111 | A321-112 | A321-131 | A321-211 | A321-212 | A321-213 | A321-231 | A321-232 | A321-251N | A321-253N | A321-271N | A321-272N",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.811",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

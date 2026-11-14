@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX2345.0001",
+  "kind": "exemption",
+  "number": "2345",
+  "title": null,
+  "stage": "final",
+  "published_on": "1977-02-01",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX2345.0001",
+  "applicant": "Systron-Donner Corp.",
+  "regulation_ref": "25.1203(b)(2) | 25.1203(b)(3)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203",
+      "paragraph": "(b)(2)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1203",
+      "paragraph": "(b)(3)"
+    }
+  ]
+}

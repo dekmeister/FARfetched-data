@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "FF042FD30189870D862586A8005068F5.0001",
+  "kind": "elos",
+  "number": "PS13-1000-C-27",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Boeing Model 777-9 Access Doors, Project Number PS13-1000",
+  "stage": "final",
+  "published_on": "2021-02-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FF042FD30189870D862586A8005068F5.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "777-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.783",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "783"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

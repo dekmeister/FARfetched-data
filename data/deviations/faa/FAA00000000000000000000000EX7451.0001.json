@@ -1,0 +1,33 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX7451.0001",
+  "kind": "exemption",
+  "number": "7451",
+  "title": null,
+  "stage": "final",
+  "published_on": "2001-03-02",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX7451.0001",
+  "applicant": "Ryan International Airlines, Inc.",
+  "model": "Airbus A320-200 | G-BVYA | G-BVYC | G-BXKA | G-BXKB | G-BXKC | G-BXKD",
+  "regulation_ref": "25.857(c) | 25.858 | 121.314(c)",
+  "disposition": "Denied",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "857",
+      "paragraph": "(c)"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "858"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.314(c)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

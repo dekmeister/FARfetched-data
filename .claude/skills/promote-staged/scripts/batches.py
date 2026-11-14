@@ -25,6 +25,17 @@ What is read:
 Cost: each item gets an estimate (BASE[mode] + payload chars / 4 tokens), each
 batch READER_OVERHEAD on top. Calibrated on the 2026-11-13 run: 23 readers,
 ~2.23M tokens, ~97k per batch of 8 whole-TCDS items (~9k payload tokens).
+Recalibrated on the 2026-11-14 run (CAR text diffs): 13 readers, ~886k tokens
+against an estimate of ~691k (+28%). Diff batches of 12 items ran ~66k each
+(estimated ~55k); the one field batch of 20 items (mostly cite flags that
+needed page images) ran 96k (estimated 40k). BASE["diff"] and BASE["field"]
+were raised to match.
+Recalibrated again on the 2026-11-14 fifth run (13 items, 3 readers): ~167k
+against an estimate of ~109k (+53%). The diff batch (10 items) ran 59k, as
+estimated; the 1-item field batch ran 52k (est. 24k) and the 2-item full
+batch 55k (est. 26k). Small batches cost far more than the fixed overhead
+assumed: READER_OVERHEAD went 20k -> 40k, BASE["full-doc"] 3k -> 8k and
+BASE["diff"] 3.4k -> 2k, so big diff batches stay near actual.
 Batches are packed per mode, by source, up to --batch-tokens. If the total
 is over --budget, the optional samples shrink step by step (DOWNSCALE). If
 the must-read alone is over --hard-stop, nothing is written and the exit
@@ -62,14 +73,14 @@ from items import (  # noqa: E402
 )
 from sample import round_robin  # noqa: E402
 
-READER_OVERHEAD = 20_000
+READER_OVERHEAD = 40_000
 # full-tcds: a whole basis against the PDF; full-doc: one new provision
 # full-dev: one deviation record against its listing entry
 BASE = {
-    "field": 600,
-    "diff": 2_500,
+    "field": 3_000,
+    "diff": 2_000,
     "full-tcds": 8_000,
-    "full-doc": 3_000,
+    "full-doc": 8_000,
     "full-dev": 1_500,
 }
 MAX_ITEMS = {"field": 30, "diff": 12, "full": 6}

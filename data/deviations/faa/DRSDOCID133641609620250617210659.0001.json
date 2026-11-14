@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID133641609620250617210659.0001",
+  "kind": "elos",
+  "number": "PS25-0108-P-26",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Fire Requirements on Fire Safety Requirements for the GE90-110/-115B Engine Fan Case",
+  "stage": "final",
+  "published_on": "2025-06-16",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID133641609620250617210659.0001",
+  "applicant": "Boeing Commercial Airplane Group",
+  "make": "The Boeing Company",
+  "model": "777-200LR Series | 777-300ER Series | 777F Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.1181 | Sec. 25.1182",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1181"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1182"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

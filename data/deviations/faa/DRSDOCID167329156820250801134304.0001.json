@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID167329156820250801134304.0001",
+  "kind": "elos",
+  "number": "ENV25023-T-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements",
+  "stage": "final",
+  "published_on": "2025-07-30",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID167329156820250801134304.0001",
+  "applicant": "Nextant Aerospace",
+  "make": "Embraer S.A.",
+  "model": "550",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

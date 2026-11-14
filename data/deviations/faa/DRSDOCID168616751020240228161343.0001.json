@@ -1,0 +1,52 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID168616751020240228161343.0001",
+  "kind": "elos",
+  "number": "AT-01-2015-0016-P-3 R1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Digital-Only Display of Engine Parameters",
+  "stage": "final",
+  "published_on": "2024-02-26",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID168616751020240228161343.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GVIII-G700 | GVIII-G800",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.903 | Sec. 25.1305 | Sec. 25.1309 | Sec. 25.1321 | Sec. 25.1322 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "903"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1305"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1321"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1322"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

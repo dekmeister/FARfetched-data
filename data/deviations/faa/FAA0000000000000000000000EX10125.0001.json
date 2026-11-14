@@ -1,0 +1,23 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX10125.0001",
+  "kind": "exemption",
+  "number": "10125",
+  "title": null,
+  "stage": "final",
+  "published_on": null,
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX10125.0001",
+  "applicant": "Future Flight",
+  "regulation_ref": "21.190(a) | 21.191",
+  "disposition": "Denied",
+  "citation_gaps": [
+    {
+      "cited": "21.190(a)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "21.191",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

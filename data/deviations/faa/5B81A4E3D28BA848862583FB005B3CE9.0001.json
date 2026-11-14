@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "5B81A4E3D28BA848862583FB005B3CE9.0001",
+  "kind": "elos",
+  "number": "TXTAV-014180-P-10",
+  "title": "APU Certification Requirements",
+  "stage": "final",
+  "published_on": "2018-05-01",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/5B81A4E3D28BA848862583FB005B3CE9.0001",
+  "applicant": "Textron Aviation Inc",
+  "make": "Textron Aviation Inc.",
+  "model": "700",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.901 | Sec. E25.1 | Sec. F25.1 | Sec. G25.1",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "901"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

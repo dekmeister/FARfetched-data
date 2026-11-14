@@ -1,0 +1,41 @@
+{
+  "issuer": "FAA",
+  "record_id": "B7A2B860027E4D93862581E8006F517D.0001",
+  "kind": "elos",
+  "number": "TC0544IB-T-G-5",
+  "title": "Instructions for Continued Airworthiness for Structural Inspection Tasks Derived from the Damage Tolerance Evaluation Required for Compliance with 25.571",
+  "stage": "final",
+  "published_on": "2017-11-15",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/B7A2B860027E4D93862581E8006F517D.0001",
+  "applicant": "Airbus",
+  "make": "Airbus",
+  "model": "A350-900 | A350-1000",
+  "regulation_ref": "Sec. 21.21 | Sec. 21.50 | Sec. 25.571 | Sec. 25.1529 | Sec. 26.11 | Sec. H25.1 | Sec. H25.2 | Sec. H25.3 | Sec. H25.4 | Sec. H25.5",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "571"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1529"
+    },
+    {
+      "issuer": "FAA",
+      "document": "26",
+      "number": "11"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 21.50",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

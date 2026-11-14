@@ -1,0 +1,57 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID100311821220250226223356.0001",
+  "kind": "elos",
+  "number": "AT11057IB-T-P-3",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Digital- Only Display of Turbine Engine Oil Pressure, Oil Temperature, Low- Pressure Spool Speed and Fuel Flow Parameters and Lack of Green Arc or Green Line for Normal Operations",
+  "stage": "final",
+  "published_on": "2020-06-24",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID100311821220250226223356.0001",
+  "applicant": "Airbus Defense and Space",
+  "make": "EADS CASA",
+  "model": "C-295",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.901 | Sec. 25.903 | Sec. 25.1305 | Sec. 25.1309 | Sec. 25.1321 | Sec. 25.1322 | Sec. 25.1549",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "901"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "903"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1305"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1321"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1322"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1549"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

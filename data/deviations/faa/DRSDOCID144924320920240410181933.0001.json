@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID144924320920240410181933.0001",
+  "kind": "elos",
+  "number": "ODA-ADC-0137-SE-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Test Requirements for Effects on Pilot Compartment View",
+  "stage": "final",
+  "published_on": "2024-04-05",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID144924320920240410181933.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "Airbus SAS",
+  "model": "A330-201 | A330-202 | A330-203 | A330-223 | A330-243",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

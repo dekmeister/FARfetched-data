@@ -1,0 +1,35 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA00000000000000000000000EX3469.0001",
+  "kind": "exemption",
+  "number": "3469",
+  "title": null,
+  "stage": "final",
+  "published_on": "1982-02-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA00000000000000000000000EX3469.0001",
+  "applicant": "SAAB-SCANIA",
+  "regulation_ref": "25.571(e)(2) | 121.311(a)(1) | 121.311(b) | 121.311(c)(1)",
+  "disposition": "Granted",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "571",
+      "paragraph": "(e)(2)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.311(a)(1)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "121.311(b)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "121.311(c)(1)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

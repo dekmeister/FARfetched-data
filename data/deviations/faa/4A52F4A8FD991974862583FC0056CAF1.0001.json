@@ -1,0 +1,44 @@
+{
+  "issuer": "FAA",
+  "record_id": "4A52F4A8FD991974862583FC0056CAF1.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-C-8",
+  "title": "Exit Signs with Graphical Symbols",
+  "stage": "final",
+  "published_on": "2019-03-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/4A52F4A8FD991974862583FC0056CAF1.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300 | ERJ 190-400",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.811 | Sec. 25.812 | Sec. 91.1035 | Sec. 121.571 | Sec. 135.117",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "811"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "812"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 91.1035",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 121.571",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 135.117",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

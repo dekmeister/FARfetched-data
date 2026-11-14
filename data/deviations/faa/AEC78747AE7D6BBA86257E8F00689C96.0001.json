@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "AEC78747AE7D6BBA86257E8F00689C96.0001",
+  "kind": "elos",
+  "number": "AT10266IB-T-SE-13",
+  "title": "INFORMATION: Equivalent Level of Safety (ELOS) Finding for High Altitude Takeoff and Landing Operation for the Dassault Aviation Model Falcon7X, FAA Project #AT10266IB-T",
+  "stage": "final",
+  "published_on": "2015-07-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/AEC78747AE7D6BBA86257E8F00689C96.0001",
+  "applicant": "Dassault Aviation",
+  "make": "Dassault Aviation",
+  "model": "Falcon 7X",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.841",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "841"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID145301641220240827161935.0001",
+  "kind": "elos",
+  "number": "AT11666IB-T-25.855-1",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Inadvertent Detection of Smoke in Class C Cargo Compartment or E-Bays caused by Smoke in Class E Cargo Compartment",
+  "stage": "final",
+  "published_on": "2024-08-01",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID145301641220240827161935.0001",
+  "applicant": "Embraer S.A.",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-100 IGW",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.855 | Sec. 25.857",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "855"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "857"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

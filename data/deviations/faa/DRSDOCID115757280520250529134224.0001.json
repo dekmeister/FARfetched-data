@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID115757280520250529134224.0001",
+  "kind": "elos",
+  "number": "ADC-0207-25.251",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Vibration and Buffeting Requirements for the SpaceX Starlink Aviation System",
+  "stage": "final",
+  "published_on": "2025-05-23",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID115757280520250529134224.0001",
+  "applicant": "Aerospace Design & Compliance LLC",
+  "make": "Embraer S.A.",
+  "model": "EMB-145XR",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.251",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "251"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

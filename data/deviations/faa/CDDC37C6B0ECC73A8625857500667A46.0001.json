@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "CDDC37C6B0ECC73A8625857500667A46.0001",
+  "kind": "elos",
+  "number": "PS13-1000-F-5",
+  "title": "Enhanced Stall Protection (ESP)",
+  "stage": "final",
+  "published_on": "2020-03-24",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/CDDC37C6B0ECC73A8625857500667A46.0001",
+  "applicant": "Boeing",
+  "make": "Boeing Company, The",
+  "model": "777-8 | 777-9",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.103 | Sec. 25.207",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "103"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "207"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

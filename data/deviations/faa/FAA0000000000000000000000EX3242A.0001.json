@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "FAA0000000000000000000000EX3242A.0001",
+  "kind": "exemption",
+  "number": "3242A",
+  "title": null,
+  "stage": "final",
+  "published_on": "1982-03-07",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FAA0000000000000000000000EX3242A.0001",
+  "applicant": "United Airlines, Inc.",
+  "model": "Boeing B-727-100 | Douglas DC8-61",
+  "regulation_ref": "25.785(h) | 121.311(f) | 121.391(d)",
+  "disposition": "Grant of Reconsideration",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "785",
+      "paragraph": "(h)"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "121.311(f)",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "121.391(d)",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

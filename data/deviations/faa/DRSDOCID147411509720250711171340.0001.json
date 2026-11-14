@@ -1,0 +1,47 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID147411509720250711171340.0001",
+  "kind": "elos",
+  "number": "PS-05-0211-P-25",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Ignition Prevention for Horizontal Stabilizer Fuel Tank System",
+  "stage": "final",
+  "published_on": "2011-11-30",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID147411509720250711171340.0001",
+  "applicant": "The Boeing Company",
+  "make": "The Boeing Company",
+  "model": "747-8 Series",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.899 | Sec. 25.901 | Sec. 25.954 | Sec. 25.981 | Sec. 25.1309",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "899"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "901"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "954"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "981"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "1309"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID182952194620251121182348.0001",
+  "kind": "elos",
+  "number": "SA00767MC-T-S-1-GV-SP",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Flight Test Requirements for effects on Pilot compartment view",
+  "stage": "final",
+  "published_on": "2025-11-21",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID182952194620251121182348.0001",
+  "applicant": "Gulfstream Aerospace Corporation",
+  "make": "Gulfstream Aerospace Corporation",
+  "model": "GV-SP",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.773",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "773"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

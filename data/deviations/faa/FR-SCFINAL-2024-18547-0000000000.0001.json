@@ -1,0 +1,36 @@
+{
+  "issuer": "FAA",
+  "record_id": "FR-SCFINAL-2024-18547-0000000000.0001",
+  "kind": "special_condition",
+  "number": "29-057-SC",
+  "title": "Special Conditions: Bell Textron Inc. (Bell) Model 525 Helicopter; Static Longitudinal Stability Compliance",
+  "stage": "final",
+  "published_on": "2024-08-22",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/FR-SCFINAL-2024-18547-0000000000.0001",
+  "applicant": "Bell Textron Inc.",
+  "make": "Bell Textron Inc.",
+  "model": "525 helicopter",
+  "regulation_ref": "Sec. 11.19 | Sec. 21.17 | Sec. 29.173 | Sec. 29.175",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "173"
+    },
+    {
+      "issuer": "FAA",
+      "document": "29",
+      "number": "175"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 11.19",
+      "reason": "doc_not_in_dataset"
+    },
+    {
+      "cited": "Sec. 21.17",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "issuer": "FAA",
+  "record_id": "F987249A9DEBB240862583FC0056D138.0001",
+  "kind": "elos",
+  "number": "AT10219IB-T-C-13",
+  "title": "Minor Obstruction to Type III Exit",
+  "stage": "final",
+  "published_on": "2019-03-12",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/F987249A9DEBB240862583FC0056D138.0001",
+  "applicant": "Embraer",
+  "make": "Embraer S.A.",
+  "model": "ERJ 190-300 | ERJ 190-400",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807 | Sec. 25.813",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    },
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "813"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}

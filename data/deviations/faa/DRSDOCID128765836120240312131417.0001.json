@@ -1,0 +1,27 @@
+{
+  "issuer": "FAA",
+  "record_id": "DRSDOCID128765836120240312131417.0001",
+  "kind": "elos",
+  "number": "PS17-0010-C-11",
+  "title": "Equivalent Level of Safety (ELOS) Finding for Passenger Limit on Boeing Model",
+  "stage": "final",
+  "published_on": "2024-03-11",
+  "source_url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID128765836120240312131417.0001",
+  "applicant": "The Boeing Company",
+  "make": "The Boeing Company",
+  "model": "737-10",
+  "regulation_ref": "Sec. 21.21 | Sec. 25.807",
+  "citations": [
+    {
+      "issuer": "FAA",
+      "document": "25",
+      "number": "807"
+    }
+  ],
+  "citation_gaps": [
+    {
+      "cited": "Sec. 21.21",
+      "reason": "doc_not_in_dataset"
+    }
+  ]
+}
