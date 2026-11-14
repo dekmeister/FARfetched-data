@@ -177,6 +177,11 @@ reviews. Published data is probably good, but it has bugs.
 - A rebuild that matches `data/` can be the same bug twice. It proves nothing
   about accuracy, and neither do a clean build, passing tests or `identical` from
   `compare_stages` or `compare_builds`.
+- **"From source" means the local pipeline, never a re-download.** It is
+  `input/` (our local source copies) plus `tools/overrides/`, run through the
+  stages offline (`python -m tools.s03_promote.rebuild`). Don't refetch
+  upstream to check or rebuild anything: EASA replaces files in place, so
+  `input/` can't be regenerated. Fetch only when the developer asks.
 - When a rebuild and `data/` differ, read the source to decide which is right.
   Never change the pipeline just to match `data/`.
 - If the source shows a test or baseline encodes an error, change it, with the
