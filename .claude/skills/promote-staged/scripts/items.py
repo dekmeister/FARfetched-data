@@ -314,7 +314,7 @@ def deviation_item(row: dict[str, Any], staged: Path) -> dict[str, Any] | None:
     rel = row["relpath"]
     record = _load(staged / rel) or {}
     issuer = record.get("issuer", "")
-    label, text = listing_source(issuer, record.get("key", ""))
+    label, text = listing_source(issuer, record.get("record_id", ""))
     return {
         "mode": "full",
         "reason": "deviation-new",

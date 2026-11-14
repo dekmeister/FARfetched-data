@@ -172,7 +172,7 @@ DRS_ENTRY = listing.Entry(
 )
 FAA_REC = {
     "issuer": "FAA",
-    "key": "K1",
+    "record_id": "K1",
     "kind": "special_condition",
     "number": "25-02-08-SC",
     "title": "Special Conditions: Boeing Model 777-200; Overhead Crew Rest Compartments",
@@ -215,7 +215,7 @@ def test_listed_faa_matches_labels_dates_and_absences() -> None:
 
 
 def test_derived_deviation_rules(tmp_path: Path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
-    final = {**FAA_REC, "key": "K2", "stage": "final"}
+    final = {**FAA_REC, "record_id": "K2", "stage": "final"}
     (tmp_path / "deviations/faa").mkdir(parents=True)
     (tmp_path / "deviations/faa/K2.json").write_text(
         __import__("json").dumps(final), encoding="utf-8"

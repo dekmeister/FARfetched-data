@@ -63,7 +63,7 @@ def test_record_and_citations_are_inserted(tmp_path: Path) -> None:
     )
     with sqlite3.connect(db) as conn:
         rows = conn.execute(
-            "SELECT key, kind, number, stage FROM deviations ORDER BY key"
+            "SELECT record_id, kind, number, stage FROM deviations ORDER BY record_id"
         ).fetchall()
         cited = conn.execute(
             "SELECT p.number, c.paragraph FROM deviation_citations c "
@@ -108,7 +108,7 @@ def test_gap_must_be_printed(tmp_path: Path) -> None:
     assert "is not in the title, number or regulation_ref" in err
 
 
-def test_path_must_match_key(tmp_path: Path) -> None:
+def test_path_must_match_record_id(tmp_path: Path) -> None:
     data = _stage(tmp_path)
     path = data / "deviations" / "easa" / "wrong.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -151,15 +151,15 @@ def test_deviation_doc_kinds_are_gone(tmp_path: Path) -> None:
     assert any("doc_kind" in e or "'elos'" in e for e in check(data))
 
 
-def _faa(key: str, **extra: Any) -> dict[str, Any]:
-    """An FAA DRS record: the DRS document id is the key."""
+def _faa(record_id: str, **extra: Any) -> dict[str, Any]:
+    """An FAA DRS record: the DRS document id is the record_id."""
     fields: dict[str, Any] = {
         "issuer": "FAA",
         "number": "25-18-04-SC",
         "title": "Special Conditions: Gulfstream Model GVII; Flight Controls",
-        "source_url": f"https://drs.faa.gov/browse/excelExternalWindow/{key}",
+        "source_url": f"https://drs.faa.gov/browse/excelExternalWindow/{record_id}",
     }
-    return fx.deviation(key, **{**fields, **extra})
+    return fx.deviation(record_id, **{**fields, **extra})
 
 
 def test_listing_fields_and_untitled_exemption(tmp_path: Path) -> None:
@@ -185,8 +185,8 @@ def test_listing_fields_and_untitled_exemption(tmp_path: Path) -> None:
     db = _build(tmp_path, exemption, elos)
     with sqlite3.connect(db) as conn:
         rows = conn.execute(
-            "SELECT key, title, applicant, make, model, regulation_ref, disposition "
-            "FROM deviations ORDER BY key"
+            "SELECT record_id, title, applicant, make, model, regulation_ref, disposition "
+            "FROM deviations ORDER BY record_id"
         ).fetchall()
         gaps = conn.execute("SELECT cited FROM deviation_citation_gaps").fetchall()
     assert rows == [
@@ -220,7 +220,7 @@ def test_proposed_links_its_final(tmp_path: Path) -> None:
     )
     with sqlite3.connect(db) as conn:
         pair = conn.execute(
-            "SELECT p.key, f.key FROM deviations p JOIN deviations f "
+            "SELECT p.record_id, f.record_id FROM deviations p JOIN deviations f "
             "ON f.id = p.final_id"
         ).fetchall()
     assert pair == [("NOTICE.0001", "FINAL.0001")]

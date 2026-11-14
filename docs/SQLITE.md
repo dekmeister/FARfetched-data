@@ -171,7 +171,7 @@ lists them ([Deviation file](DATA_FORMAT.md#deviation-file-datadeviationseasa120
 Link-only: there is no text column, and the page to read is `source_url`. No
 TCDS line links to a record yet.
 
-`deviations` — one row per record: `issuer_id`, `key` (unique per issuer),
+`deviations` — one row per record: `issuer_id`, `record_id` (unique per issuer),
 `kind` (`special_condition`, `elos`, `exemption`, `deviation`,
 `means_of_compliance`), `number` (as printed, NULL when none, not unique;
 indexed), `title` (NULL when the listing prints none: FAA exemptions), `stage`

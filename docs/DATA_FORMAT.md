@@ -20,7 +20,7 @@ Contents: [File paths](#file-paths) · [Document file](#document-file-datadocume
 data/documents/{issuer}/{document}/_document.json
 data/documents/{issuer}/{document}/{key}.json
 data/aircraft/{manufacturer-slug}/{model-slug}.json
-data/deviations/{issuer}/{key}.json
+data/deviations/{issuer}/{record_id}.json
 ```
 
 Document file paths are flat by design: issuer + document + provision key
@@ -639,7 +639,7 @@ and proposed) and certification-relevant exemptions from DRS.
 | Field | Nullable | Purpose |
 |---|---|---|
 | `issuer` | no | Must match the directory. |
-| `key` | no | Identity within the issuer; the file name. EASA: the publication page's node id. FAA: the DRS document id (`40667CC5D05D267C8625761E005A49E6.0001`), because DRS numbers repeat. Never shown as a citation. |
+| `record_id` | no | Identity within the issuer; the file name. EASA: the publication page's node id. FAA: the DRS document id (`40667CC5D05D267C8625761E005A49E6.0001`), because DRS numbers repeat. Never shown as a citation. |
 | `kind` | no | `special_condition`, `elos` (EASA's Equivalent Safety Finding), `exemption`, `deviation`, `means_of_compliance` (EASA's interpretative material or MoC to an SC or ESF). |
 | `number` | yes | The identifier as printed (`SC-E25.904-01`, older `ESF F-69`), or null when the listing prints none. EASA: from the title, the listing's Reference line or a file label; a list in the Reference stays whole, and a newer page may have only a document number (`M-TS-0000358`). Not unique: a project label like `SC D-01` recurs. |
 | `title` | yes | As listed, verbatim. Null when the listing prints none: DRS lists no subject for exemptions. |
@@ -650,7 +650,7 @@ and proposed) and certification-relevant exemptions from DRS.
 | `make`, `model` | — | Optional. As listed, verbatim; several models are joined with ` \| `. |
 | `regulation_ref` | — | Optional. The listing's regulation field, verbatim, like `raw_reference`: FAA DRS's CFR Section Reference (ELOS, SC) or Regulation/Title 14 CFR Reference (exemptions), values joined with ` \| ` (`Sec. 21.21 \| Sec. 25.1191`). |
 | `disposition` | — | Optional. Exemptions: `Granted`, `Denied`, … as listed. A denied exemption is still a record. |
-| `final` | — | Optional, only on a `proposed` record: the `key` of the final record it became, same issuer and kind. FAA: computed from the shared docket number and agreeing titles. |
+| `final` | — | Optional, only on a `proposed` record: the `record_id` of the final record it became, same issuer and kind. FAA: computed from the shared docket number and agreeing titles. |
 | `citations` | — | Optional. Sections the title, identifier or `regulation_ref` names, same fields as a [TCDS citation](#citations) without `at`: the number is read at the latest revision. The identifier counts as naming a section (`SC-E25.904-01` → CS 25.904). Never a statement that the deviation applies to that section. |
 | `citation_gaps` | — | Optional. As on a TCDS line; `cited` must be a slice of the title, the number or `regulation_ref`. |
 

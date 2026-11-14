@@ -234,7 +234,7 @@ def derived(value: Any, ctx: Ctx, check: Check) -> Result:
 def listed(value: Any, ctx: Ctx, check: Check) -> Result:
     rec = ctx.record
     name = ctx.extra["field"].removeprefix("deviation.")
-    status, note, ex = listing.listed(rec["issuer"], rec["key"], name, value)
+    status, note, ex = listing.listed(rec["issuer"], rec["record_id"], name, value)
     return Result(status, note, ex)
 
 
@@ -265,7 +265,7 @@ def _ctx(row: dict[str, Any], fch: dict[str, Any], staged: Path, groups: dict) -
     ctx = Ctx(record, extra={"field": fch["field"], "groups": groups, "roots": roots})
     kind, _, ident = fch["where"].partition(" ")
     if row["kind"] == "deviation":
-        label, _ = listing.source(record.get("issuer", ""), record.get("key", ""))
+        label, _ = listing.source(record.get("issuer", ""), record.get("record_id", ""))
         ctx.extra["source_label"] = label
     elif kind == "tcb":
         for tcb in record.get("tcb", []):

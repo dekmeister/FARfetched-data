@@ -300,7 +300,7 @@ def _line(line: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-DEVIATION_IDENTITY = {"issuer", "key"}
+DEVIATION_IDENTITY = {"issuer", "key", "record_id"}  # `key` until v16 is promoted
 
 
 def deviation_delta(old: dict[str, Any] | None, new: dict[str, Any]) -> dict[str, Any]:

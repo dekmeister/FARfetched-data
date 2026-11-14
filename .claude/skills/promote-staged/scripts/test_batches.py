@@ -177,7 +177,13 @@ def test_downscale_shrinks_samples_first() -> None:
 
 def test_deviation_records_are_sampled_and_fields_pooled(tmp_path: Path) -> None:
     rel = "deviations/easa/1.json"
-    rec = {"issuer": "EASA", "key": "1", "kind": "elos", "stage": "final", "title": "T"}
+    rec = {
+        "issuer": "EASA",
+        "record_id": "1",
+        "kind": "elos",
+        "stage": "final",
+        "title": "T",
+    }
     (tmp_path / rel).parent.mkdir(parents=True)
     (tmp_path / rel).write_text(json.dumps(rec), encoding="utf-8")
     row = {"relpath": rel, "kind": "deviation", "status": "new", "class": ["new-file"]}

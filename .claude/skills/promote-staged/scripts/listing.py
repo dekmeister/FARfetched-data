@@ -1,6 +1,6 @@
 """Deviation records against their regulator listings: sources and verifiers.
 
-A deviation record (data/deviations/{issuer}/{key}.json) is link-only: every
+A deviation record (data/deviations/{issuer}/{record_id}.json) is link-only: every
 field is something the regulator's listing prints, or a rule applied to it.
 So the whole record can be checked field by field against our cached copy of
 the listing, without reading the PDF behind it:
@@ -272,10 +272,10 @@ def _final(record: dict[str, Any], value: Any, roots: list[Path]) -> tuple[str, 
         return "flag", f"no record {value}"
     if target.get("stage") != "final" or target.get("kind") != record.get("kind"):
         return "flag", f"{value} is {target.get('stage')} {target.get('kind')}"
-    if issuer == "FAA" and _docket(record["key"]) != _docket(value):
+    if issuer == "FAA" and _docket(record["record_id"]) != _docket(value):
         return (
             "flag",
-            f"dockets differ: {_docket(record['key'])!r} vs {_docket(value)!r}",
+            f"dockets differ: {_docket(record['record_id'])!r} vs {_docket(value)!r}",
         )
     return "ok", "same docket; title agreement not checked" if issuer == "FAA" else ""
 
@@ -308,7 +308,7 @@ def derived(
     name: str, record: dict[str, Any], value: Any, roots: list[Path]
 ) -> tuple[str, str]:
     """(status, note) for a derived deviation field."""
-    issuer, key = record["issuer"], record["key"]
+    issuer, key = record["issuer"], record["record_id"]
     entry = drs_index().get(key) if issuer == "FAA" else None
     text = page_text(EASA_DETAIL / f"{key}.html") if issuer == "EASA" else ""
     if issuer == "FAA" and entry is None or issuer == "EASA" and not text:

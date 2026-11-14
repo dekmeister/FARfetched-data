@@ -72,7 +72,7 @@ scalar `fields` changes and a `residual` flag (anything else changed).
 | deviation `new-file` | is the record what its listing says? | `fields.py`, every field (and every field the listing prints that the record leaves out); readers get a sample of whole records plus field samples |
 | deviation `fields-only` | is each changed field (citations included) right? | `fields.py`, as above |
 
-**Deviation records** (`data/deviations/{issuer}/{key}.json`) are link-only
+**Deviation records** (`data/deviations/{issuer}/{record_id}.json`) are link-only
 metadata from the regulator's listing (docs/DATA_FORMAT.md §Deviation file),
 so every change to one is a field change, named `deviation.<key>`. The source
 is the cached listing, not the PDF: for FAA the DRS listing entry

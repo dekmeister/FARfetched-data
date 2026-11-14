@@ -2,12 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/DEK-DEBIAN/FARfetched-data/schemas/deviation.schema.json",
   "title": "Deviation",
-  "description": "One special condition, ELOS/ESF, exemption or deviation as its regulator lists it. Link-only: the text stays at source_url. Lives at deviations/{issuer}/{key}.json.",
+  "description": "One special condition, ELOS/ESF, exemption or deviation as its regulator lists it. Link-only: the text stays at source_url. Lives at deviations/{issuer}/{record_id}.json.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "issuer",
-    "key",
+    "record_id",
     "kind",
     "number",
     "title",
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "issuer": { "$ref": "common.schema.json#/$defs/issuer" },
-    "key": {
+    "record_id": {
       "description": "Stable identity within the issuer; the file name. EASA: the publication page's node id. FAA: the DRS document id.",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
@@ -56,7 +56,7 @@
     },
     "disposition": { "$ref": "#/$defs/listed", "description": "Exemptions: Granted, Denied, ... as listed." },
     "final": {
-      "description": "On a proposed record: the key of the final record it became (same issuer and kind).",
+      "description": "On a proposed record: the record_id of the final record it became (same issuer and kind).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
     },

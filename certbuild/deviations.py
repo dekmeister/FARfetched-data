@@ -22,10 +22,10 @@ from certbuild.text.paragraphs import paragraph_ref_paths
 
 
 def check_deviation_paths(deviations: list[Source]) -> list[str]:
-    """A record lives at deviations/{issuer}/{key}.json."""
+    """A record lives at deviations/{issuer}/{record_id}.json."""
     errors: list[str] = []
     for s in deviations:
-        want = f"{s.doc['issuer'].lower()}/{s.doc['key']}"
+        want = f"{s.doc['issuer'].lower()}/{s.doc['record_id']}"
         got = f"{s.path.parent.name}/{s.path.stem}"
         if got != want:
             errors.append(f"{s.path}: expected at deviations/{want}.json")
@@ -99,7 +99,7 @@ def _insert_gaps(
 
 
 _COLUMNS = (
-    "key",
+    "record_id",
     "kind",
     "number",
     "title",
@@ -123,13 +123,13 @@ def _link_finals(
 ) -> list[str]:
     """A proposed record's `final` names a final record of its issuer and kind."""
     failures: list[str] = []
-    by_key = {(s.doc["issuer"], s.doc["key"]): s.doc for s in deviations}
+    by_id = {(s.doc["issuer"], s.doc["record_id"]): s.doc for s in deviations}
     for s in deviations:
         doc = s.doc
         if "final" not in doc:
             continue
-        label = f"deviation {doc['issuer']}/{doc['key']}"
-        target = by_key.get((doc["issuer"], doc["final"]))
+        label = f"deviation {doc['issuer']}/{doc['record_id']}"
+        target = by_id.get((doc["issuer"], doc["final"]))
         if target is None:
             failures.append(f"{label}: final {doc['final']!r} is not a record")
         elif target["stage"] != "final" or target["kind"] != doc["kind"]:
@@ -139,7 +139,10 @@ def _link_finals(
         else:
             conn.execute(
                 "UPDATE deviations SET final_id = ? WHERE id = ?",
-                (ids[(doc["issuer"], doc["final"])], ids[(doc["issuer"], doc["key"])]),
+                (
+                    ids[(doc["issuer"], doc["final"])],
+                    ids[(doc["issuer"], doc["record_id"])],
+                ),
             )
     return failures
 
@@ -151,7 +154,7 @@ def insert_deviations(conn: sqlite3.Connection, deviations: list[Source]) -> lis
     ids: dict[tuple[str, str], int] = {}
     for s in deviations:
         doc = s.doc
-        label = f"deviation {doc['issuer']}/{doc['key']}"
+        label = f"deviation {doc['issuer']}/{doc['record_id']}"
         with integrity_context(s.path):
             cur = conn.execute(
                 _INSERT,
@@ -159,7 +162,7 @@ def insert_deviations(conn: sqlite3.Connection, deviations: list[Source]) -> lis
             )
             deviation_id = cur.lastrowid
             assert deviation_id is not None
-            ids[(doc["issuer"], doc["key"])] = deviation_id
+            ids[(doc["issuer"], doc["record_id"])] = deviation_id
             failures.extend(_insert_citations(conn, deviation_id, doc, label, indexes))
             failures.extend(_insert_gaps(conn, deviation_id, doc, label))
     failures.extend(_link_finals(conn, ids, deviations))

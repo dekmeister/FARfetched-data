@@ -76,7 +76,7 @@ FARfetched-data/
 ├── data/                       Output of tools/ (never hand-edited)
 │   ├── documents/{issuer}/{document}/{_document,provision}.json
 │   ├── aircraft/{manufacturer-slug}/{model-slug}.json
-│   └── deviations/{issuer}/{key}.json
+│   └── deviations/{issuer}/{record_id}.json
 ├── build.py                    The CLI (argparse + main)
 ├── certbuild/                  The build, one module per concern (Code map)
 ├── scripts/compare_builds.py   Old vs new build code on the same data/

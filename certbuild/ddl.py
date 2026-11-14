@@ -9,7 +9,7 @@ from __future__ import annotations
 
 
 # Bump on every change to the SQLite contract. Consumers require an exact match.
-SCHEMA_VERSION = 15
+SCHEMA_VERSION = 16
 
 
 SCHEMA_SQL = """
@@ -344,11 +344,11 @@ CREATE TABLE cert_basis_citation_gaps (
 ) STRICT, WITHOUT ROWID;
 
 -- Deviation records (docs/SQLITE.md §Deviations): link-only, the text stays
--- at source_url. `number` is as printed and not unique; `key` is the identity.
+-- at source_url. `number` is as printed and not unique; `record_id` is the identity.
 CREATE TABLE deviations (
     id           INTEGER PRIMARY KEY,
     issuer_id    INTEGER NOT NULL REFERENCES issuers(id),
-    key          TEXT NOT NULL,
+    record_id    TEXT NOT NULL,
     kind         TEXT NOT NULL
                  CHECK (kind IN (
                      'special_condition', 'elos', 'exemption', 'deviation',
@@ -367,7 +367,7 @@ CREATE TABLE deviations (
     disposition  TEXT,
     final_id     INTEGER REFERENCES deviations(id),
     CHECK (final_id IS NULL OR stage = 'proposed'),
-    UNIQUE (issuer_id, key)
+    UNIQUE (issuer_id, record_id)
 ) STRICT;
 
 CREATE INDEX idx_deviations_number ON deviations (number);
