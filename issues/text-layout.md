@@ -6,69 +6,81 @@ which paragraph a sentence appears to belong to, plus the format's limits
 for tables and formulas. Rules: [tools/s00_docs/STRUCTURE.md](../tools/s00_docs/STRUCTURE.md).
 
 Counts are report rows in `tools/out/reports/structure_report_*.tsv`
-(excluding `_migration`) on 2026-11-07, an upper bound on affected versions.
-List a kind with e.g.
-`awk -F'\t' '$3 ~ /KIND/ || $5 ~ /KIND/' tools/out/reports/structure_report_faa.tsv`.
+(excluding `_migration`), an upper bound on affected versions. List a kind
+with e.g.
+`awk -F'\t' '$3 ~ /KIND/ || $6 ~ /KIND/' tools/out/reports/structure_report_faa.tsv`.
+The layout is checked against the source with
+`python -m tools.s99_tests.layout_vs_source --source faa|car|easa|dod|nato`
+(paragraph starts from DRS/eCFR blocks, CAR OCR lines and PDF geometry).
 [Index](../ISSUES.md)
 
 ## Heuristic layout to review
 
-### TEXT-1. Trailing unlabelled paragraphs are attached to the last item
-
-`possible-trailing`, 1,024 rows. E.g. §23.1309(b) "Each item … must also …"
-is stored as `(b)(2)`. The main fix candidate, eCFR/DRS `<P>` breaks as
-hints, was deferred because it causes version churn between sources. TEXT-8
-is the same effect from the other direction.
-
-**To close:** revisit the `<P>`-hint approach before the app relies on
-paragraph scope; otherwise review the flagged rows.
-
-### TEXT-2. Real paragraphs may be kept inline
-
-`inline-skip`, 184 rows. If the predecessor label was a stray
-cross-reference, a real paragraph is merged and its path goes missing.
-
-**To close:** review the flagged rows.
-
-### TEXT-3. Splits after `, and` / `, or` and fit-splits
-
-`weak-split` (268) can create false paragraphs mid-sentence; `fit-split`
-(316: a label with no boundary, taken as the next value or after a short
-heading) has the same risk. A sample of 45 read right.
-
-**To close:** review the rest.
-
-### TEXT-4. Ambiguous labels resolved by heuristic
-
-`tie`, 100 rows. A wrong guess nests a paragraph under the wrong parent.
-
-**To close:** review the flagged rows.
-
-### TEXT-5. Label gaps may hide misreads
-
-`gap` rows; build report `label_gaps`. Most are in CS-25.
-
-**To close:** review the gaps.
-
 ### TEXT-6. Flat-failed texts show as one block
 
-`flat-failed`, 171 rows. Paragraph refs to them are unverifiable.
+86 versions on 2026-11-14 (150 before the TEXT-5/6 override rows). Paragraph
+refs to them are unverifiable. By cause:
 
-- FAA: e.g. 23.45@23-21 (DRS dropped a `(`), 23.1147@23-43 (`(a)[(1)`),
-  H36@36-14/24/25/30.
-- EASA: lists without an introducer, flattened tables, appendix sub-sections (helicopter IFR Appendix B now splits by
-  roman headings; CS29-11 is EASA-21).
-  25.773@CS25-27 is flat because the source labels two paragraphs `(ii)` in
-  (b)(3).
-- CAR: see CAR-1. DOD: see DOD-4.
+- **Appendix parts or sections that restart `(a)` with no `Sec.` heading
+  (39).** FAA E25, F25, O25, B36, H36@36-14/24, K36; EASA A23, J23, C25 x4,
+  F25 x9, H25 x8, N25 x3, Q25 x3, S25 x3. No override row can lay these out:
+  the segmenter needs a rule like the `Sec.` heading rule (STRUCTURE.md
+  §Section headings) for part/section headings such as `Part II` or `(II)`.
+- **Owned elsewhere:** DOD-4 (18); TEXT-13, the source repeats a label (9:
+  27.143 x2, 27.175, 36.1, 36.6, H36@36-25/30, 25.773@CS25-27, NATO AppG);
+  EASA-21 (B29@CS29-11); CAR-1 (1@CAR3R-0); CAR-4 (233@CAR3R-0); EASA-26
+  (3 extraction errors).
+- **Faithful to the source, left flat (13):** CS25-0 Subpart J prints only
+  the sub-paragraphs that differ from Subpart E, so lists open at (2)-(5)
+  (A1093, A1181, B951, B955, B961, B977, B1091, B1093). The page itself
+  misprints a label, confirmed on the page image (23.777@CS23-0,
+  25.335@CS25-27, 29.75@CS29-0, 29.1555@CS29-0/-5: `(l)` for 1, `(ci)` for
+  d).
+- **25.1305@25-35:** the DRS text has no "(a) For all airplanes."; restoring
+  it would add words from another source.
 
-**To close:** fix per cause (override rows or structure rules).
+**To close:** the appendix part/section rule; decide 25.1305@25-35. The rest
+closes with its owner.
 
-### TEXT-8. Source line breaks that marked real paragraphs were dropped
+### TEXT-16. Source paragraph breaks still missing from the layout
 
-`dropped-break`, 35 rows. Same effect as TEXT-1, from the other direction.
+TEXT-1/2/3/4/5/8 were closed on 2026-11-14 with reviewed `text.tsv` rows
+(tools a6cc5a0..7a99810). Every judgement-call note was checked against the
+source by `layout_vs_source`; readers decided the rest. What was left:
 
-**To close:** as TEXT-1.
+- **Same-item merges (out of scope by decision).** The source starts a new
+  paragraph but our layout runs it into the item it belongs to anyway, so no
+  path changes: EASA about 600, DOD about 750, NATO 140, plus FAA prose and
+  CAR. Display only.
+- **Formula legends** ("where --", "X = ...", about 960 FAA breaks) run on in
+  their item: TEXT-11.
+- **No evidence.** FAA texts with tables (the checker skips them, 66
+  possible-trailing notes), DRS docs with no breaks (409 versions), CAR
+  sections of one or two OCR lines (fit-split 144, inline-skip 8 unknown).
+- **Reader `unsure`.** 11 placements whose opening words aren't unique in
+  the version (`(See AMC 25.1193(e))` and the like); 5 where our layout
+  merged items so the right parent isn't offered (CS 25.177(c)@CS25-11/-18,
+  O25@CS25-16 `(c) Horizontal extent` and Part II `(a) General.`, CS
+  25.149@CS25-0 (e)(4) with its label lost); 14 CFR 23.1545 `For skiplanes`
+  ((b) or (b)(6)).
+- **Labels glued to the next word** in the extracted text, so they aren't
+  labels: `(iii)Freedom` (K25@CS25-1), CS 25.621/629/1453@CS25-1/-4/-18/-24,
+  CS 25.105 `(c)The`@CS25-0/-3, 516C 5.1.6 `(1).Wind`. Needs an extractor
+  rule or replace_text rows.
+- **CS 29.1457(b)** "The microphone specified in this paragraph": readers put
+  it in (b)(2); the committed FAA rows for 14 CFR 29.1457 put it under (b).
+  CS29-7 p. 95 suggests (b). Read once more and align.
+- **Held rows:** CS 29.853@CS29-0/-11 `(a)(3) may not have` is a
+  cross-reference, but a no_break there needs the OCR `(a)(l)` repaired first.
+- **Notes that overstate the risk:** 19 FAA `tie` notes aren't real choices
+  (the other reading fails later; a one-label lookahead in `_read` would drop
+  them); CAR `dropped-break` counts a break a forced row now keeps (11
+  versions).
+- **Stacked paths** in A36 and K25 (`A36.1(g)(c)(e)(a)...`, `(c)(c)(e)(e)(i)`)
+  point at a structure problem in those appendices.
+
+**To close:** fix or accept each bullet; give one its own item when work
+starts.
 
 ## Format limits and app rules
 

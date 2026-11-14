@@ -19,7 +19,7 @@ scan.
 ### CAR-2. "NOTE: The following interpretation …" paragraphs are editorial
 
 They are not regulation text, but read as part of the paragraph before them
-(see TEXT-8).
+(see TEXT-16).
 
 **To close:** decide whether to mark them (a note boundary) or leave them.
 

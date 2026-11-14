@@ -228,3 +228,15 @@ index drops control characters, so this can't break a snippet, but the words are
 wrong in `text` too. Found while building search (schema v12).
 
 **To close:** correct the text with an override row, against the PDF.
+
+### EASA-26. Text of another section mixed into a provision
+
+Three versions stay `flat-failed` (TEXT-6) because extract put another
+section's words into them, found by the TEXT-5/6 source check (2026-11-14):
+
+- 25.333@CS25-18: 25.331 text read in by column order.
+- 29.1415@CS29-0 and @CS29-5: the next section, "CS 29.1419 lce
+  protection", merged in (the OCR'd `lce` hides the heading).
+
+**To close:** fix the column order and the heading match in extract;
+re-stage and check the three versions against their pages.

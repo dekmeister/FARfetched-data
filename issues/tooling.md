@@ -192,3 +192,17 @@ the baseline with no item of their own yet:
 **To close:** read each class against its source; fix it (override rows or an
 extractor rule) or record it as faithful, and rewrite the baseline in the same
 commit. Give a class its own item when work on it starts.
+
+### PROC-19. layout_vs_source and rebuild gaps found during TEXT-1..6
+
+- `tools/s99_tests/layout_pdf.py` `row_starts`: when a row's leading label
+  didn't align, the start falls back to the row's 2nd token, so the checker
+  reports a false unlabelled break just after a label (22 items: 12 EASA,
+  10 NATO, set aside as `checker-label-shift` in the TEXT-1 work).
+- `s03_promote.rebuild` (via `compare_stages`) runs `faa.regs.emit` once per
+  part and each run rewrites `structure_report_faa.tsv`, so only Part 36's
+  report survives. Part 26 and the `23-amdt64` series aren't in its
+  `FAA_PARTS`, so a rebuild doesn't cover them.
+
+**To close:** fix both; the checker fix needs a fixture with an unaligned
+leading label.
