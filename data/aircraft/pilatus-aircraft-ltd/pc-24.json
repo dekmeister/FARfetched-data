@@ -39,7 +39,17 @@
           "raw_reference": "Additional airplanes with main rechargeable Lithium Batteries (NOTE 7) comply with \u00a723.2010 and \u00a723.2525 at amendment 23-64.",
           "applicability": null,
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2010",
+                "2525"
+              ]
+            }
+          ]
         },
         {
           "display_order": 3,

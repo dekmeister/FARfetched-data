@@ -1528,7 +1528,53 @@
           "raw_reference": "14 CFR Part 23, 23.2010 (a)(b), 23.2500 (a)(1)(2)(b), 23.2510 (a)(b)(c), 23.2600 (a)(b), 23.2605 (a)(b)(c) as amended by Amendment 23-64 effective August 30, 2017;",
           "applicability": "For the PA-46-600TP M600 aircraft equipped with the Normal Use Autothrottle option installed by Piper Drawing 46G00A000-003 and 46F76A020-003 the additional certification basis for installation specific items only is",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2010"
+              ],
+              "paragraph": "(a)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2500"
+              ],
+              "paragraph": "(a)(1)(2)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2510"
+              ],
+              "paragraph": "(a)(b)(c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2600"
+              ],
+              "paragraph": "(a)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2605"
+              ],
+              "paragraph": "(a)(b)(c)"
+            }
+          ]
         },
         {
           "display_order": 30,
@@ -1552,7 +1598,62 @@
           "raw_reference": "23.2010(a)(b), 23.2500(a)(2)(b), 23.2505, 23.2510, 23.2600(b), 23.2605(a)(b)(c), 23.2610(a)(b)(c) as amended through Amendment 23-64, effective August 30, 2017;",
           "applicability": "For the PA-46-600TP M600 aircraft equipped with the Normal Use Autothrottle option installed by Piper Drawing 46G00A000-003 and 46F76A020-003 the additional certification basis for installation specific items only is",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2505",
+                "2510"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2010"
+              ],
+              "paragraph": "(a)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2500"
+              ],
+              "paragraph": "(a)(2)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2600"
+              ],
+              "paragraph": "(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2605"
+              ],
+              "paragraph": "(a)(b)(c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2610"
+              ],
+              "paragraph": "(a)(b)(c)"
+            }
+          ]
         },
         {
           "display_order": 33,

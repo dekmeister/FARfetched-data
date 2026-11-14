@@ -11,10 +11,11 @@
   "make": "Piper Aircraft, Inc.",
   "model": "PA-18-150",
   "regulation_ref": "Sec. 23.2400",
-  "citation_gaps": [
+  "citations": [
     {
-      "cited": "Sec. 23.2400",
-      "reason": "section_not_in_document"
+      "issuer": "FAA",
+      "document": "23-amdt64",
+      "number": "2400"
     }
   ]
 }

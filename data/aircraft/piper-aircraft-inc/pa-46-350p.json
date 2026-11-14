@@ -1053,7 +1053,45 @@
           "raw_reference": "14 CFR 23.2010, 23.2500(b), 23.2505, 23.2510, 23.2600(b), and 23.2605(b)(c) as amended by Amendment 23-64 effective August 30, 2017.",
           "applicability": "PA-46-310P and PA-46-350P; PA-46-350P aircraft equipped with Piper factory installed G1000NXi Integrated Avionics the additional certification basis for installation specific items only is; PA-46-350P aircraft with G1000NXi Integrated Avionics upgraded with software that incorporates a landing gear warning inhibit function and wireless local area network capabilities per Piper Drawing 107990-11, the additional certification basis is",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2010",
+                "2505",
+                "2510"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2500"
+              ],
+              "paragraph": "(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2600"
+              ],
+              "paragraph": "(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2605"
+              ],
+              "paragraph": "(b)(c)"
+            }
+          ]
         },
         {
           "display_order": 25,
@@ -1069,7 +1107,18 @@
           "raw_reference": "14 CFR 23.851, 23.1301, 23.1529 as amended by Amendment. 23-62 Effective January 31, 2012.",
           "applicability": "PA-46-310P and PA-46-350P; PA-46-350P aircraft equipped with Piper factory installed G1000NXi Integrated Avionics the additional certification basis for installation specific items only is; PA-46-350P aircraft equipped with optional non-Halon fire extinguisher additional certification basis for installation specific items only is",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-62",
+              "provisions": [
+                "851",
+                "1301",
+                "1529"
+              ]
+            }
+          ]
         },
         {
           "display_order": 27,

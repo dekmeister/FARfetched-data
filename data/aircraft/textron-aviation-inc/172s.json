@@ -484,7 +484,26 @@
           "raw_reference": "23.1306(a)(b) as amended by Amendment 23-61. 23.2010 and 23.2510 as amended by Amendment 23-64 (see NOTE 6).",
           "applicability": "Additions for the Garmin GI 275 Electronic Flight Instrument Only",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-61",
+              "provisions": [
+                "1306"
+              ],
+              "paragraph": "(a)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2010",
+                "2510"
+              ]
+            }
+          ]
         },
         {
           "display_order": 7,
@@ -508,7 +527,18 @@
           "raw_reference": "14 CFR 23.2000, 23.2005, 23.2010 as amended by Amendment 23-64 (see NOTE 7).",
           "applicability": "Additions for the Garmin GI 275 Electronic Flight Instrument Only",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2000",
+                "2005",
+                "2010"
+              ]
+            }
+          ]
         },
         {
           "display_order": 10,
@@ -524,7 +554,161 @@
           "raw_reference": "14 CFR 23.683, 23.867 as amended by Amendment 23-7. 23.613(a)(b) as amended by Amendment 23-45. 23.301(a), 23.337, 23.561(a)(b)(3)(e), 23.607(a)(b), 23.611 as amended by Amendment 23-48. 23.1329(b), 23.1351(g), 23.1353(h), 23.1359(a)(b), as amended by Amendment 23-49. 23.143(c), 23.1555(e)(2), 23.1581(a)(b)(1)(3)(c)(d)(f), 23.1583(h)(m), 23.1585(j) as amended by Amendment 23-50. 23.1337(b)(c) as amended by Amendment 23-51. 23.2515, 23.2520 as amended by Amendment 23-64 (see NOTE 8).",
           "applicability": "Additions for the Garmin G1000 NXi Integrated Cockpit System Only",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-7",
+              "provisions": [
+                "683",
+                "867"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-45",
+              "provisions": [
+                "613"
+              ],
+              "paragraph": "(a)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-48",
+              "provisions": [
+                "337",
+                "611"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-48",
+              "provisions": [
+                "301"
+              ],
+              "paragraph": "(a)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-48",
+              "provisions": [
+                "561"
+              ],
+              "paragraph": "(a)(b)(3)(e)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-48",
+              "provisions": [
+                "607"
+              ],
+              "paragraph": "(a)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1329"
+              ],
+              "paragraph": "(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1351"
+              ],
+              "paragraph": "(g)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1353"
+              ],
+              "paragraph": "(h)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1359"
+              ],
+              "paragraph": "(a)(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "143"
+              ],
+              "paragraph": "(c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1555"
+              ],
+              "paragraph": "(e)(2)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1581"
+              ],
+              "paragraph": "(a)(b)(1)(3)(c)(d)(f)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1583"
+              ],
+              "paragraph": "(h)(m)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1585"
+              ],
+              "paragraph": "(j)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-51",
+              "provisions": [
+                "1337"
+              ],
+              "paragraph": "(b)(c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2515",
+                "2520"
+              ]
+            }
+          ]
         },
         {
           "display_order": 12,

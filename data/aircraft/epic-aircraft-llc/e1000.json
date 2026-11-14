@@ -39,7 +39,25 @@
           "raw_reference": "For SN K014 and SN K086 and on (E1000AX configuration, see NOTE 7), 14 CFR Part 23 sections 23.2010, 23.2135, 23.2325, 23.2405, 23.2440, 23.2500, 23.2505, 23.2510, 23.2525, and 23.2605 as amended by 23-1 through 23-64.",
           "applicability": null,
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2010",
+                "2135",
+                "2325",
+                "2405",
+                "2440",
+                "2500",
+                "2505",
+                "2510",
+                "2525",
+                "2605"
+              ]
+            }
+          ]
         },
         {
           "display_order": 3,

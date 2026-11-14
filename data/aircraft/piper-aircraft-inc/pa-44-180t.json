@@ -147,7 +147,45 @@
           "raw_reference": "14 CFR Part 23.2010, 23.2505, 23.2510, 23.2605(b)(c) as amended by Amndt. 23 -64 14 CFR Part 23 23.2500(b), 23.2600(b) as amended by Amndt. 23 -65",
           "applicability": "PA\u201044-180 aircraft equipped with Piper factory installed G1000 NXi System upgraded with software that incorporates a landing gear warning inhibit function and/or wireless local area network capabilities, as installed by Piper Drawing Number 107700-004 Rev K or later FAA approved revision, the additional certification basis for installation specific items only is",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2010",
+                "2505",
+                "2510"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2605"
+              ],
+              "paragraph": "(b)(c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-65",
+              "provisions": [
+                "2500"
+              ],
+              "paragraph": "(b)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-65",
+              "provisions": [
+                "2600"
+              ],
+              "paragraph": "(b)"
+            }
+          ]
         },
         {
           "display_order": 8,

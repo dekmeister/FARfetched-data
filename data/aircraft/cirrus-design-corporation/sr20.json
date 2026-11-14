@@ -562,7 +562,17 @@
           "raw_reference": "14 CFR 23.2610 (a)(c) thru Amendment 23-64 effective S/N 9750 and subsequent",
           "applicability": "The aircraft certification basis is amended (effective S/N 9750 and subsequent) to include only",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2610"
+              ],
+              "paragraph": "(a)(c)"
+            }
+          ]
         },
         {
           "display_order": 26,
@@ -589,7 +599,34 @@
           "raw_reference": "For aircraft with a Lithium-ion Battery 14 CFR 23.2505, 23.2510 (a)(b)(c), 23.2525 (a)(b)(c), Amendment 23-64 with MOC per Issue Paper included with cert project.",
           "applicability": "The aircraft certification basis is amended (effective S/N 9750 and subsequent) to include only",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2505"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2510"
+              ],
+              "paragraph": "(a)(b)(c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2525"
+              ],
+              "paragraph": "(a)(b)(c)"
+            }
+          ]
         },
         {
           "display_order": 28,
@@ -597,7 +634,17 @@
           "raw_reference": "23.2325(f) (23-64);",
           "applicability": "For aircraft equipped with A337 Halotron BrX fire extinguisher, the aircraft certification basis, for installation specific items only, is amended to include the following regulation at the amendment levels stated: (Effective S/N 11118 and subsequent)",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23-amdt64",
+              "to": "23-64",
+              "provisions": [
+                "2325"
+              ],
+              "paragraph": "(f)"
+            }
+          ]
         },
         {
           "display_order": 29,

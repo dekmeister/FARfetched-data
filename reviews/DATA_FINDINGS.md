@@ -474,3 +474,122 @@ Staged improves these (split lines merged, junk lines removed, 4000's elect-to-c
 - Source: input/TCDS/EASA/EASA.IM.A.294_Issue4.pdf p.4; EASA.IM.A.172_Issue4.pdf p.5; EASA.IM.A.114_Issue3.pdf p.5-6
 - Suggested area: issues/ EASA TCDS file (not checked against open issues)
 - Promotion: promoted (pre-existing)
+
+
+## 2026-11-14 promote-staged (seventh run today; Airbus Helicopters France, new aircraft, STOPPED)
+
+- **Scope:** the developer scoped this run to Airbus helicopters, then chose Airbus Helicopters (France) first. 25 new files under `aircraft/airbus-helicopters/` (24 read items: TCDS shared between models are one item). The 15 `airbus-helicopters-deutschland-gmbh` files (full read ~450k) were split off for a later run, and C-295 (fixed-wing) was out of scope. Documents and deviations: nothing to promote.
+- **Scripts:** fields.py 0 field changes (new files only). Candidate (data/ + the 40 Airbus helicopter files) built with zero unresolved references (models 327 → 367). checks.py/scan_data.py: 120 `regulation-no-refs` hits plus 2 scan hits on the Airbus files (`basis-footer` AS 332 L2, `basis-list-header` AS 355 NP).
+- **Reading:** 24 / 24 new-file items read in full, 12 batches, 1 wave. No samples.
+- **Cost:** estimated ~692,800 tokens; actual ~773,000 (12 Sonnet readers, 59k-74k each), 1.12× the estimate, within tolerance. Readers judged against the pipeline's pdftotext copies, not the PDF images.
+- **Result:** 2 blocker, 54 major, 24 minor findings; all 24 items had at least one issue and 21 had a major or blocker.
+- **Promoted:** nothing. **Held back:** all 25 files (F-20261114g-01..06). Decision: systemic, the same extractor causes across nearly every file, so this is a pipeline bug for another session. Orphans left for the user: none in the step-1 dry runs (aircraft 0, documents 0, deviations 0).
+- **Pre-existing seen:** `references: []` on `Amdt N` lines (already open, see the earlier check-candidate line); `Amd.` spelling variant of it (EC 175 B).
+- **Check candidates:** `raw_reference` containing `as above (2.` with null applicability, or ending `])` / with more `)` than `(` (merged 2.1/2.2); `other` line matching `see TCDSN \S+ n/a` (merged 7.1/7.2); basis line that is only a parenthesised id like `(C-02).` or `(EC 155 B F-01)`; page header `Issue: N Date:` kept as a basis line; `raw_reference` containing `parts P/N / MPN` (left-column label leak); `special_condition` or `exemption` line starting `(` under 40 chars; EASA TCDS whose source has an ESF/DEV section but yields no `elos` entries.
+
+### F-20261114g-01 · blocker · tcds-lines · aircraft/airbus-helicopters/as-355-n.json (EASA.R.146 rev 8)
+
+One runaway basis line swallows 2.1 (FAR 27 Amdt 20 "as modified by CTC 27"), the Amdt 21 paragraph list, the Performance/FAR 29 note and the 2.2 EFS text, with `references: []`. Similar runaways: AS 355 NP line 2, AS 332 L2 and EC 225 LP deviations section (several `-` and `•` bullets in one line), H160-B special conditions #4/#5 (five SCs B-03, E-01, F-01, F-13, F-35 concatenated, IDs dropped).
+- Source: input/TCDS/EASA/EASA.R.146_Issue8.pdf p.18 (tcds_text/EASA/EASA.R.146_Issue8.txt)
+- Suggested area: issues/ EASA TCDS file (two-column layout)
+- Promotion: held back
+
+### F-20261114g-02 · major · tcds-lines · 20 of 25 files (EASA.R.008, R.125, R.146, R.508, R.516 families: AS 350 B/B1/B2/B3/BA/BB, AS 355 E/F/F1/F2/N/NP, EC 120 B, EC 130 B4/T2, EC 155 B1 …)
+
+Source sub-items 2.1 and 2.2 (and 2.3 on EC 130 T2/EC 155 B1) are merged into one regulation line, and the applicability from the left column ("For a/c equipped with Emergency Floatation System (EFS)", "For H/C incorporating MOD 07.63C88 …", mods OP-3369/OP-4305/OP-4605/07.20034 on AS 350 B3) is lost: `applicability` is null. The EFS-only CS 27 Amdt 10 27.1587-b3 requirement then reads as applying to every aircraft. `raw_reference` is not verbatim: left-column text (`parts P/N / MPN:`) is moved in and a stray `)` ends the line.
+- Source: input/TCDS/EASA/EASA.R.008_Issue19.pdf (AS 350 B/B1/B2/B3/BA/BB/D), EASA.R.146_Issue8.pdf p.18 (AS 355), EASA.R.508, EASA.R.516
+- Suggested area: issues/ EASA TCDS file (two-column layout)
+- Promotion: held back
+
+### F-20261114g-03 · major · tcds-lines · aircraft/airbus-helicopters/h160-b.json (EASA.R.516)
+
+All 15 ESFs (D-15, D-16, D-19, D-22, E-07, E-28, E-29, E-35, F-03, F-04, F-05, FCD-01, G-03, G-05, G-06) and both deviations (DEV D-21, D-23) are missing from the staged basis. EC 120's ELOS lines were captured, so this looks like a parser gap on the `ESF x -` / `DEV x -` row format. Also: qualifiers "except for the following" and "for external loads" split across lines 1-3.
+- Source: input/TCDS/EASA/EASA.R.516 (tcds_text)
+- Suggested area: issues/ EASA TCDS file
+- Promotion: held back
+
+### F-20261114g-04 · major · tcds-lines · as-332-l2.json, ec-225-lp.json (EASA.R.002 Issue 18), ec-155-b1.json, ec-175-b.json
+
+Wrapped lines split into two basis lines: a bare `(C-02).` / `(E-01).` / `(B-03).` / `(EC 155 B F-01)` entry inheriting the type above; EC 155 B1 "Loss of Oil from Gearboxes … (EC 155 B1 E-06)" split across #8/#9; EC 175 B #7/#8 and #10/#11 (line ends `Amd.` or `99A05290-`). Page header `Issue: 18 Date: 07 October 2025` kept as a basis line (AS 332 L2 and EC 225 LP). On AS 332 L2, first bullet `- Flight Endurance` becomes the applicability of the following bullets and is lost as a line. EC 130 B4: `(E-01)` plus the `(*) : see Note 2` footnote is typed as an exemption.
+- Source: input/TCDS/EASA/EASA.R.002_Issue18.pdf, EASA.R.155, EASA.R.175
+- Suggested area: issues/ EASA TCDS file
+- Promotion: held back
+
+### F-20261114g-05 · major · tcds-references · many of the 25 files (AS 350 BB, EC 120 B, AS 355 F/F1/F2/N, EC 175 B …)
+
+Regulation lines with `references: []` though FAR 27 Amdts 1 to 10, FAR 29 Part 29-45 to 29-79, CS 27 Amdt 10 (27.1587-b3) or `CS29.1555(d)(2) Amd. 11` are parseable. Mostly the known `Amdt N` pattern; the `Amd.` spelling is a variant the existing check would miss. EC 155 B and B1: `JAR 631` (bird strike, missing `29.` prefix) gets neither a citation nor a gap.
+- Suggested area: already ISSUES TCDS-12 for the `Amdt` pattern (not checked for the `Amd.` and `JAR 631` variants)
+- Promotion: held back
+
+### F-20261114g-06 · minor · tcds-lines · 22 of 25 files (every EASA multi-model TCDS)
+
+Source 7.1 Noise ("see TCDSN EASA.R.xxx") and 7.2 Emission ("n/a") (6.1/6.2 or 8.1/8.2 on some) are merged into one `other` basis line, `see TCDSN EASA.R.008 n/a`, labels dropped. Also AS 350 B2: the HIRF/Lightning special condition (F-01, F-02) applies only to aircraft with the VEMD major modification, but `applicability` is null (major, medium confidence); AS 350 B3 #16 `(2 370 kg weight extension)` is an orphan fragment typed `special_condition`; AS 350 B3 ELOS #20 applicability stays inside `raw_reference`.
+- Suggested area: issues/ EASA TCDS file
+- Promotion: held back
+
+## 2026-11-14 promote-staged (eighth run today; Airbus Helicopters Deutschland aircraft only)
+
+- **Scope:** `airbus-helicopters-deutschland-gmbh` only (15 new aircraft files). Airbus Helicopters France is another session's.
+- **Delta:** 15 `new-file`; no field changes (fields.py: 0 checks). Candidate build passes (models 327 → 341, unresolved refs unchanged, paragraph_refs_verified 451 → 455).
+- **Reading:** 13 items (15 files, one TCDS item shared by several models) in 8 full-mode batches, all read, none sampled; 0 changed files not read. Estimate ~440k tokens (over the 400k target by 10%, under the 800k hard stop; downscale could not reduce it, all items are must-read).
+- **Cost:** actual 525k subagent tokens (estimate 440k, +19%, within a third); 8 readers, 1 wave. Read against the pdftotext copies (`tools/out/derived/tcds_text/EASA/`), not the PDF page images.
+- **Result:** 1 blocker, 20+ major, ~14 minor (one blocker, rest the known EASA parser patterns).
+- **Automated (new hits):** regulation-no-refs 74, split-basis-line 1, all in this scope (JAR 27/29 and CS-27 lines have no document in data/; the FAR 29 `Amdt N for ...` ones are the known TCDS-12 pattern).
+- **Promoted (14):** bo105-a, bo105-d, bo105-ls-a-3, bo105-lsa-1, ec635-p2, ec635-t1, mbb-bk117-a-1, a-3, a-4, b-1, b-2, c-1, d-3, d-3m. Build passes after promotion.
+- **Held back (1):** ec635-t2 (F-20261114h-01). It is still `NEW` in the dry run.
+- **Orphans:** none relevant to this scope (orphan list from the partial approved tree is meaningless; the step-1 dry run listed 0).
+- **Pre-existing seen:** empty `references` on `FAR 29 Amdt N for ...` / JAR lines about 74 (already ISSUES TCDS-12 and F-20261114g-05); runaway merged lines (already F-20261114g-01/02); merged 6.1/6.2 Noise + Emission (already F-20261114g-06); `See TCDSN ... n/a` merge (known).
+- **Check candidates:** `special_condition` line holding two or more `No. SC \d`; `regulation` line whose `raw_reference` contains `For CAT A Certification:` or `For IFR Certification:` or `Applicable paragraphs, selected from`; `other` line matching `See (EASA )?TCDSN \S+ .*Fuel venting` (6.1/6.2 merge whose second half is not `n/a`); basis line starting `- Note:` that ends with a different requirement (ESF note glued to the next ELOS line); special_condition whose `applicability` is a sibling bullet text; citations paragraph `(a)(c)` where source has `(a), (c)`.
+
+### F-20261114h-01 · blocker · tcds-lines · aircraft/airbus-helicopters-deutschland-gmbh/ec635-t2.json (EASA.R.009 rev 21, section 15)
+
+The parent line "JAA Interim HIRF Policy (INT/POL/278.29-1, dated 1 June 1997) applies for:" is dropped. Its two `--` sub-bullets (Dual Pilot IFR with 3-axis SAS, Pitch-Damper, ...) are glued onto the CAT A line, so they read as part of the CAT A certification. In ec635-p2 and ec635-t1 the same text survives, but inside the merged line #18 (major, not held).
+- Source: input/TCDS/EASA/EASA.R.009 Issue 21 (tcds_text/EASA/EASA.R.009_Issue21.txt lines 239-240 and the equivalent for section 15); checked by grep: "HIRF" absent from the staged ec635-t2.json.
+- Suggested area: issues/easa-tcds.md (two-column layout / bullet boundaries)
+- Promotion: held back
+
+### F-20261114h-02 · major · tcds-lines · ec635-p2, ec635-t1, ec635-t2 (EASA.R.009), mbb-bk117-d-3, d-3m (EASA.R.010)
+
+Special conditions are merged two per line (EC635: SC1+SC2, SC3+SC4; BK117 D-3/D-3m: four SCs in one line). SC 2's "applies only for VFR and IFR..." qualifier stays in `raw_reference` with `applicability` null. EC635 line #1 is a runaway (JAR 27 Issue 1, IFR App B, Cat A engine isolation, "Applicable paragraphs" heading and the first 29.861(a) row in one line).
+- Source: EASA.R.009_Issue21.txt lines 2905-2957, EASA.R.010_Issue22.txt
+- Suggested area: issues/easa-tcds.md
+- Promotion: promoted (new content, nothing in data/ to regress from)
+
+### F-20261114h-03 · major · tcds-lines · mbb-bk117-d-3.json, mbb-bk117-d-3m.json (EASA.R.010 rev 22)
+
+D-3: the "For significantly affected areas with respect to MBB-BK117 D-2" heading is lost from line 1, and "For the remaining areas" is merged into line 2 as a prefix instead of qualifying lines 3-6. The ESF note about Major Change E-8194 (belongs to the CVR ESF, 29.1457) is glued to the start of the 29.1555 ELOS line. D-3m additionally: the "Rechargeable Lithium Battery Installations" special condition has no line of its own. Its text sits in `applicability` of #8 and #9, and #8 now reads "Non-rechargeable".
+- Source: input/TCDS/EASA/EASA.R.010 Issue 22 (tcds_text)
+- Suggested area: issues/easa-tcds.md
+- Promotion: promoted (judged major, not blocker by the reader; the user may prefer to hold D-3m)
+
+### F-20261114h-04 · minor · tcds-references · bk117 D-3m #15, #16, #9; EC635 ELOS; bo105-d #1
+
+D-3m #15 paragraph `(a)(c)` for source `(a), (c)`; #16 cites 29.1555 only as FAA (no cs-29 citation); #9 cites 29.1319 but not A29.5. EC635 JAR 27 App B Para IV(c) ELOS has neither citation nor gap entry. bo105-d line #1 (FAR 27 ... Amdts 27-1 to 27-3) has `references: []` and also merges the ARB Special Condition and JAR 27 App C note. mbb-bk117-a-1: the "LBA Special Conditions ... consisting of" intro is stored as `applicability` on each of SC 1-5. D-3 Collins hoist deviation typed `other` (low confidence).
+- Suggested area: issues/easa-tcds.md
+- Promotion: promoted
+
+## 2026-11-15 promote-staged (everything but the helicopters)
+
+- **Delta:** 89 files would change: 73 aircraft new-file (all helicopters, deliberately not promoted this run), 1 aircraft basis-lines (C-295), 13 aircraft references (Part 23 → `23-amdt64`), 2 deviation fields-only. Documents: nothing to promote.
+- **Scripts:** fields.py 4 field changes, 4 distinct checks, all ok (`deviation.citations`, `deviation.citation_gaps`). Candidate build (data/ + the 16 non-helicopter files) passed; base build passed; unresolved unchanged. checks.py/scan_data.py hits for the 16 files: C-295 only (runaway-line 5, regulation-no-refs 10, already known).
+- **Reading:** 16 items read / 16 available (basis-lines 1, references 13, field-sample 2); no samples downscaled. 4 Sonnet readers, 1 wave. Readers checked against derived tcds_text and the cached listing, not the PDF pages.
+- **Cost:** estimated ~217k tokens, actual ~268k (readers 54.7k + 63.7k + 67.8k + 82.2k), +23%, within a third; constants unchanged.
+- **Promoted:** 13 aircraft (cirrus sr20/sr22/sr22t, epic e1000, pilatus pc-12-47g/pc-24, piper pa-44-180t/pa-46-350p/pa-46-600tp, textron 172s/525/525b/t206h) and 2 deviations (`faa/67B9477A212F95E1862581280060A30C.0001`, `faa/FR-SCPROPOSED-2026-20350-0000000.0001`). Post-promote build passes.
+- **Held back:** `aircraft/airbus-defence-and-space-s-a/c-295.json` (F-20261115-01). The 73 helicopter new files are untouched in staged, by the user's instruction.
+- **Orphans:** none relevant (step-1 dry runs listed 0).
+- **Pre-existing seen:** C-295 runaway lines of 5k-10k chars in both data/ and staged (already F-20261114g-01/02); empty `references` on other lines (already ISSUES TCDS-12).
+- **Check candidates:** EASA `regulation` line whose `raw_reference` holds two or more `\b9\.\d+ For modifications? ` or `\b4\.\d Certification basis` headings; `applicability` of "• For HIRF" or "• Plus for ..." on a line whose `raw_reference` starts `^\d+\.\d+ `.
+
+### F-20261115-01 · major · tcds-lines · aircraft/airbus-defence-and-space-s-a/c-295.json (EASA.A.186 rev 8, section 9)
+
+The re-split removes stray page-end "." tokens (an improvement) but regresses structure against data/. The `- CS 25, Amendment 17` line lost its reference `[cs-25 to CS25-17]` and is merged into a runaway with `references: []`. Staged #42 is a 5177-char runaway holding data/'s lines 39-44, including the whole 9.13 block, which was separate in data/, under the applicability "Plus for Safety". Staged #34 is the "9.11 For modification ..." block (5418 chars) with the wrong applicability "• For HIRF".
+- Source: tools/out/derived/tcds_text/EASA/EASA.A.186_Issue8.txt (around line 2896 for the furniture fix); reader excerpts in the run's `findings/batch_02_diff.jsonl`.
+- Suggested area: issues/easa-tcds.md (runaway/merged lines; see F-20261114g-01/02)
+- Promotion: held back
+
+### F-20261115-02 · minor · tcds-lines · aircraft/textron-aviation-inc/525b.json (A1WI Rev 34 basis d)
+
+The last changed line's `raw_reference` has the "Cybersecurity" row label between 23.2505 and 23.2510. The label is a table group heading, not part of 23.2510. The new references are right. Low confidence; `raw_reference` itself was unchanged.
+- Source: tools/out/derived/tcds_text/A1WI_Rev34.txt lines ~380-385
+- Suggested area: issues/faa-tcds.md
+- Promotion: promoted (pre-existing)
