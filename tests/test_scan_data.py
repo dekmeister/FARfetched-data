@@ -206,6 +206,34 @@ CASES = [
         "Plus the following CS 25 paragraphs applicable at Amdt 13",
         "CS 25.301 at Amdt 13",
     ),
+    (
+        "basis-column-leak",
+        "basis",
+        "EASA",
+        "FAR 27 Amdt. 20 parts P/N / MPN: [223244-0 / 704A42690057])",
+        "as above (2.1) with CS 27, Amdt. 10: 27.1587-b3",
+    ),
+    (
+        "basis-bare-id",
+        "basis",
+        "EASA",
+        "(EC 155 B F-01)",
+        "- HIRF (High Intensity Radiated Fields) (EC 155 B F-01)",
+    ),
+    (
+        "basis-noise-emission",
+        "basis",
+        "EASA",
+        "see TCDSN EASA.R.008 n/a",
+        "See TCDSN EASA.R.008",
+    ),
+    (
+        "basis-unbalanced",
+        "basis",
+        "EASA",
+        "27.1587-b3 / MPN: [223244-0 / 704A42690057])",
+        "CS 27.561 (c) Amdt. 3 (C-03).",
+    ),
 ]
 
 

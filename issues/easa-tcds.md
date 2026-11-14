@@ -168,6 +168,40 @@ text.
 **To close:** read the general section's category field. The rows for those
 TCDS then become stale (fatal) and are deleted in the same change.
 
+### ETCDS-23. Leftovers of the two-column layout fix
+
+The 2026-11-15 fix (word-box column gaps, label-column sub-items, hanging
+indents; F-20261114g-01..06) leaves these, found by the whole-tree checks
+(`scan_data` `basis-*`, audit-data `checks.py`) on the staged tree:
+
+- EASA.R.146 AS 355 NP prints its sub-items as one-column text across the
+  page, so they are not read as sub-items: "2.1 FAR 27 Amdt. 20 … FAR 29 :"
+  plus its paragraph lists is one 1529-character line, and "2.2 For a/c
+  equipped with Emergency Flotation System (EFS) (removable parts P/N / MPN:
+  …): as above (2.1) with …" keeps its scope inside `raw_reference`
+  (`basis-column-leak`, `as-above-unscoped`).
+- EASA.R.105 EC 155 B / B1 exemption "- JAR 631 Bird Strike …" (the TCDS
+  drops the `29.`) has neither a citation nor a gap: tokens must look like
+  sections, and a gap reason for a malformed number would be a contract
+  change (schema enum and DDL CHECK). Citation overrides only `withhold` or
+  `allow`.
+- EASA.R.516 H160-B prints a bullet glyph over some codes; pdftotext gives
+  it as a leading `-` ("-SC F-01 - …", "-ESF D-15 - …"), kept verbatim in
+  `raw_reference`.
+- An ESF note row ("- Note: this Equivalent Safety Finding is not applicable
+  for aircraft modified with Major Change E- 8194 …", EASA.R.010 BK117 D-3)
+  is now its own `elos` line instead of being glued to the next ESF; it is
+  a caveat on the line after it, not an ESF.
+- Not checked by script: AS 350 B2's HIRF / lightning SC (F-01, F-02)
+  applies only with the VEMD major modification, printed in the value text,
+  so `applicability` stays null; AS 350 B3 ELOS "Powerplant Instrument
+  Markings (G-01 (X1)) for a/c incorporating MOD OP-4305 …" keeps its scope
+  inside `raw_reference` (F-20261114g-06).
+
+**To close:** read one-column sub-items (`N.M` at the label column with the
+text running on, AS 355 NP) as scopes; decide on a gap reason for
+unreadable section numbers; type ESF note rows as notes on the next line.
+
 ## Decisions needed
 
 ### ETCDS-18. "As defined in CRI A-01, latest Issue, and below" is a regulation entry
@@ -218,6 +252,16 @@ judged from `raw_reference` only, not read against the PDFs:
 
 Same cause, not caught (same level as the headline): EASA.A.637 P2012 "CS-23
 Amdt.4 § 783(d)(e)" and its neighbours each carry a whole-CS-23 reference.
+
+Since the two-column fix (2026-11-15) EASA.A.186 C-295 is refused the same
+way: its `−` (U+2212) list rows are read as rows, so "- CS 25, Amendment 15,
+dated 23 July 2014" and "- CS 25 Amendment 16 …" stand alone as the headers
+of the paragraph lists under "4.3 Certification basis revised for major
+significant modifications …" and "9.N For modification … elect to comply:",
+each read as all of CS-25 (headlines CS25-15 and CS25-16). Before, a longer
+line absorbed them and they had no references. `data/aircraft/
+airbus-defence-and-space-s-a/c-295.json` is now an orphan of the staged
+tree; keep it until this is fixed and the C-295 is staged again.
 
 **To close:** attach a "the following paragraphs" header to its list, read a
 section or appendix named on the line as the scope, re-check the TCDS above

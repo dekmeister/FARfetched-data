@@ -453,6 +453,54 @@ def basis_list_header(f: Field, _: Context) -> Iterable[Hit]:
             yield h
 
 
+# The left (label) column of an EASA TCDS run into a value: a sub-item's
+# part-number scope (F-20261114g-02, EASA.R.146).
+_COLUMN_LEAK_RE = re.compile(r"\bP/N\s*/\s*MPN\b")
+
+
+def basis_column_leak(f: Field, _: Context) -> Iterable[Hit]:
+    """Label-column text (`parts P/N / MPN:`) inside a basis line."""
+    return finditer(_COLUMN_LEAK_RE, f.value)
+
+
+# A wrapped tail read as a line of its own: "(C-02).", "(EC 155 B F-01)"
+# (F-20261114g-04).
+_BARE_ID_RE = re.compile(
+    r"^\((?=[^()]*\b(?!CS-|JAR-|FAR-)[A-Z]{1,3}-\d{1,3}\b)[^()]{1,30}\)\.?$"
+)
+
+
+def basis_bare_id(f: Field, _: Context) -> Iterable[Hit]:
+    """A basis line that is only a parenthesised CRI / ESF id."""
+    return finditer(_BARE_ID_RE, f.value)
+
+
+# 7.1 Noise "see TCDSN EASA.R.008" and 7.2 Emission "n/a" as one line
+# (F-20261114g-06).
+_NOISE_EMISSION_RE = re.compile(r"(?i)\bsee\s+(?:EASA\s+)?TCDSN\b.*\bn/?a\.?$")
+
+
+def basis_noise_emission(f: Field, _: Context) -> Iterable[Hit]:
+    """The noise and emission sub-items of a TCDS merged into one line."""
+    return finditer(_NOISE_EMISSION_RE, f.value)
+
+
+# A list label's closing parenthesis: "a)", "23.841b) 6)", "*)".
+_LABEL_CLOSE_RE = re.compile(r"(?:(?<=^)|(?<=[\s,;(\d]))(?:[a-z0-9]{1,4}|\*)\)")
+
+
+def basis_unbalanced(f: Field, _: Context) -> Iterable[Hit]:
+    """More ')' than '(' in a basis line, list labels aside, or one ending
+    '])': a stray piece of the label column or of the next sub-item
+    (F-20261114g-02)."""
+    v = f.value
+    bare = _LABEL_CLOSE_RE.sub("", v)
+    if bare.count(")") > bare.count("(") or v.endswith("])"):
+        m = re.search(r".{0,60}$", v)
+        assert m is not None
+        yield hit(v, m)
+
+
 TEXT = frozenset({"text"})
 TEXT_TITLE = frozenset({"text", "title"})
 ALL = frozenset({"text", "title", "basis"})
@@ -565,5 +613,33 @@ CHECKS: tuple[Check, ...] = (
         "ETCDS-16",
         "a 'the following paragraphs' header",
         basis_list_header,
+    ),
+    Check(
+        "basis-column-leak",
+        BASIS,
+        "F-20261114g-02",
+        "label-column text (P/N / MPN) in a line",
+        basis_column_leak,
+    ),
+    Check(
+        "basis-bare-id",
+        BASIS,
+        "F-20261114g-04",
+        "a line that is only a (CRI/ESF id)",
+        basis_bare_id,
+    ),
+    Check(
+        "basis-noise-emission",
+        BASIS,
+        "F-20261114g-06",
+        "noise and emission sub-items on one line",
+        basis_noise_emission,
+    ),
+    Check(
+        "basis-unbalanced",
+        BASIS,
+        "F-20261114g-02",
+        "more ')' than '(' or a line ending '])'",
+        basis_unbalanced,
     ),
 )

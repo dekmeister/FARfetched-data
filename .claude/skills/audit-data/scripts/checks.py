@@ -56,6 +56,12 @@ CHECKS = {
     "split-basis-line": "basis line opening as a continuation, or the line before "
     "ending in ',', 'and', 'or' or an open '('",
     "no-categories": "TCDS with no categories",
+    "as-above-unscoped": "'as above (N.' line with no applicability (merged "
+    "sub-items, F-20261114g-02)",
+    "short-paren-line": "special_condition/exemption line under 40 chars "
+    "starting '(' (a wrapped tail, F-20261114g-04)",
+    "esf-source-unread": "EASA TCDS whose pdftotext copy has an ESF / deviation "
+    "list but no elos line in the tree (F-20261114g-03)",
 }
 
 RESERVED_RE = re.compile(r"reserved|removed|deleted", re.I)
@@ -193,9 +199,59 @@ def _ref_strings(refs: list[dict[str, Any]]) -> tuple[set[str], set[str]]:
     return revs, provs
 
 
+AS_ABOVE_RE = re.compile(r"\bas above \(\d", re.I)
+# The pipeline's pdftotext copies of the EASA TCDS (the reader's source).
+TCDS_TEXT = Path("tools/out/derived/tcds_text/EASA")
+# An ESF / deviation row or a filled ESF field in a TCDS text: "ESF D-15 -",
+# "DEV D-21 -", "6. Equivalent Safety Findings   Powerplant …".
+ESF_SOURCE_RE = re.compile(
+    r"^[ \t]*-?(?:ESF|ELOS)[ \t]+[A-Z]{1,3}-?\d"
+    r"|^[ \t]*\d{1,2}\.[ \t]+Equivalent[ \t]+Safety[ \t]+Findings?[ \t]{2,}"
+    r"(?!none\b|n/?a\b|reserved\b|-[ \t]*$|\.{3})\S",
+    re.I | re.M,
+)
+
+
+def _shape_hits(rel: str, loc: str, line: dict[str, Any]) -> Iterator[Hit]:
+    raw = line.get("raw_reference") or ""
+    if AS_ABOVE_RE.search(raw) and not line.get("applicability"):
+        yield Hit("as-above-unscoped", rel, loc, raw[:160])
+    if (
+        line.get("entry_type") in ("special_condition", "exemption")
+        and raw.startswith("(")
+        and len(raw) < 40
+    ):
+        yield Hit("short-paren-line", rel, loc, raw)
+
+
+def esf_hits(root: Path, docs: dict[str, dict[str, Any]]) -> Iterator[Hit]:
+    """EASA TCDS whose source text lists ESFs while no model of it in the
+    tree has an elos line. Needs the pdftotext copies (skipped without)."""
+    elos: dict[tuple[str, str], bool] = {}
+    where: dict[tuple[str, str], str] = {}
+    for rel, doc in docs.items():
+        for tcb in doc.get("tcb", []):
+            t = tcb.get("tcds", {})
+            if t.get("issuer") != "EASA":
+                continue
+            key = (t.get("tcds_number") or "", str(t.get("revision") or ""))
+            where.setdefault(key, rel)
+            elos[key] = elos.get(key, False) or any(
+                e.get("entry_type") == "elos" for e in tcb["certification_basis"]
+            )
+    for (code, rev), has in sorted(elos.items()):
+        src = TCDS_TEXT / f"{code}_Issue{rev}.txt"
+        if has or not src.exists():
+            continue
+        m = ESF_SOURCE_RE.search(src.read_text(encoding="utf-8"))
+        if m:
+            yield Hit("esf-source-unread", where[(code, rev)], code, m.group(0)[:120])
+
+
 def _line_hits(rel: str, loc: str, line: dict[str, Any]) -> Iterator[Hit]:
     raw = line.get("raw_reference") or ""
     refs = line.get("references") or []
+    yield from _shape_hits(rel, loc, line)
     if len(raw) > 1500:
         yield Hit("runaway-line", rel, loc, f"{len(raw)} chars")
     if SPLIT_AMDT_RE.search(raw):
@@ -248,6 +304,7 @@ def aircraft_hits(rel: str, doc: dict[str, Any]) -> Iterator[Hit]:
 
 def scan(root: Path, only: set[str] | None) -> list[Hit]:
     hits: list[Hit] = []
+    aircraft: dict[str, dict[str, Any]] = {}
     for sub, fn in (("documents", provision_hits), ("aircraft", aircraft_hits)):
         base = root / sub
         if not base.is_dir():
@@ -256,7 +313,11 @@ def scan(root: Path, only: set[str] | None) -> list[Hit]:
             rel = path.relative_to(root).as_posix()
             if path.name.startswith("_") or (only is not None and rel not in only):
                 continue
-            hits.extend(fn(rel, json.loads(path.read_text(encoding="utf-8"))))
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            if sub == "aircraft":
+                aircraft[rel] = doc
+            hits.extend(fn(rel, doc))
+    hits.extend(esf_hits(root, aircraft))
     return hits
 
 
