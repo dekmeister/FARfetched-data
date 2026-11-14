@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DEK-DEBIAN/FARfetched-data/schemas/relation.schema.json",
+  "title": "Relation source",
+  "description": "One published table that relates provisions of one document revision to those of another, as its issuer printed it (e.g. the FAA's former-to-new cross-reference for Part 23 Amendment 23-64). Lives at relations/{issuer}/{slug}.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer",
+    "slug",
+    "kind",
+    "title",
+    "publication_cite",
+    "published_on",
+    "source_url",
+    "from",
+    "to",
+    "rows"
+  ],
+  "properties": {
+    "issuer": {
+      "$ref": "common.schema.json#/$defs/issuer",
+      "description": "Who published the table."
+    },
+    "slug": { "$ref": "common.schema.json#/$defs/slug" },
+    "kind": {
+      "description": "succession: a row says the former provision's requirement became the listed new provision(s).",
+      "enum": ["succession"]
+    },
+    "title": { "$ref": "#/$defs/printed" },
+    "published_in": {
+      "$ref": "#/$defs/printed",
+      "description": "The publication the table is part of."
+    },
+    "publication_cite": { "$ref": "#/$defs/printed" },
+    "published_on": { "$ref": "common.schema.json#/$defs/date" },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^\\s/]+\\S*$"
+    },
+    "note": {
+      "$ref": "#/$defs/printed",
+      "description": "The table's own caveat, verbatim."
+    },
+    "from": { "$ref": "#/$defs/side" },
+    "to": { "$ref": "#/$defs/side" },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/row" }
+    }
+  },
+  "$defs": {
+    "printed": { "type": "string", "pattern": "^\\S(.*\\S)?$" },
+    "side": {
+      "description": "The document and revision one side of every row is read at.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issuer", "document", "at"],
+      "properties": {
+        "issuer": { "$ref": "common.schema.json#/$defs/issuer" },
+        "document": { "$ref": "common.schema.json#/$defs/slug" },
+        "at": { "$ref": "common.schema.json#/$defs/designator" }
+      }
+    },
+    "endpoint": {
+      "description": "A provision by its printed number at the side's revision, with any paragraphs as a run of (x) tokens.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number"],
+      "properties": {
+        "number": { "type": "string", "minLength": 1 },
+        "paragraph": { "type": "string", "pattern": "^(\\([A-Za-z0-9]+\\))+$" }
+      }
+    },
+    "gap": {
+      "description": "Something the new cell or title names that is not a provision we hold. `cited` is a slice of the new cell or the new title.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cited", "reason"],
+      "properties": {
+        "cited": { "type": "string", "minLength": 1 },
+        "reason": { "enum": ["doc_not_in_dataset", "section_not_in_document"] }
+      }
+    },
+    "row": {
+      "description": "One printed row. The four cells are verbatim (wrapped lines joined, dot leaders removed); from/to/to_gaps are read from them by the tools.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "former", "former_title", "new", "new_title"],
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "former": { "type": "string" },
+        "former_title": { "type": "string" },
+        "new": { "type": "string" },
+        "new_title": { "type": "string" },
+        "from": { "$ref": "#/$defs/endpoint" },
+        "to": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/endpoint" }
+        },
+        "to_gaps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/gap" }
+        }
+      },
+      "anyOf": [
+        { "required": ["from"] },
+        { "required": ["to"] },
+        { "required": ["to_gaps"] }
+      ]
+    }
+  }
+}

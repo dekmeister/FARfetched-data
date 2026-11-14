@@ -16,6 +16,7 @@ from certbuild.aircraft import ParagraphRefStats
 from certbuild.citations import CitationStats, citation_report
 from certbuild.ddl import SCHEMA_VERSION
 from certbuild.provisions import TextStats
+from certbuild.relations import RelationStats, relation_report
 from certbuild.search import search_report
 from certbuild.similarity import similarity_report
 
@@ -169,6 +170,7 @@ class BuildReport(TypedDict):
     search: dict[str, int]
     coverage: Coverage
     citations: dict[str, Any]
+    relations: dict[str, Any]
     promotion: dict[str, Any]
     source_checks: dict[str, Any]
     git_dirty: bool | None
@@ -208,6 +210,7 @@ def build_report(
     text_stats: TextStats,
     para_stats: ParagraphRefStats,
     citation_stats: CitationStats,
+    relation_stats: RelationStats,
     dirty_paths: list[str] | None,
     promotion: dict[str, Any],
     source_checks: dict[str, Any],
@@ -251,6 +254,7 @@ def build_report(
         "search": search_report(conn),
         "coverage": coverage_report(conn),
         "citations": citation_report(conn, citation_stats),
+        "relations": relation_report(conn, relation_stats),
         "promotion": promotion,
         # Null for a document no upstream check covers.
         "source_checks": {**dict.fromkeys(documents), **source_checks},

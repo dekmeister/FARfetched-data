@@ -54,6 +54,13 @@ class TestRealDataBuild:
             "cert_basis_ref_skips",
             "cert_basis_resolved",
             "provision_similarity",
+            "deviations",
+            "deviation_citations",
+            "deviation_citation_gaps",
+            "relation_sources",
+            "relation_rows",
+            "relation_targets",
+            "relation_target_gaps",
             "search_text",
             "search_current",
             "search_aircraft",
@@ -211,3 +218,26 @@ class TestDA40Trace:
             (7, "regulation", 1),
         }
         assert len(rows) > len(with_refs)
+
+
+def test_part23_amdt64_cross_reference(real_db: Path) -> None:
+    """The FAA's former-to-new table (81 FR 96675): 23.301(a) became
+    23.2230, and every former section in force at 23-63 has a row."""
+    with sqlite3.connect(real_db) as conn:
+        became = conn.execute(
+            "SELECT n.number FROM relation_rows r "
+            "JOIN relation_sources s ON s.id = r.source_id "
+            "JOIN provisions f ON f.id = r.from_provision_id "
+            "JOIN relation_targets t ON t.row_id = r.id "
+            "JOIN provisions n ON n.id = t.to_provision_id "
+            "WHERE s.slug = 'part23-amdt64' AND f.number = '301' "
+            "AND r.from_paragraph = '(a)'"
+        ).fetchall()
+        unlisted = conn.execute(
+            "SELECT count(*) FROM latest_versions v "
+            "JOIN documents d ON d.id = v.document_id "
+            "WHERE d.slug = '23' AND v.deleted = 0 AND NOT EXISTS "
+            "(SELECT 1 FROM relation_rows r WHERE r.from_provision_id = v.provision_id)"
+        ).fetchone()[0]
+    assert became == [("2230",)]
+    assert unlisted == 0

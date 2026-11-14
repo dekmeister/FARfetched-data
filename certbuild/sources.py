@@ -98,6 +98,7 @@ class DataFiles:
     provisions: list[Source]
     aircraft: list[Source]
     deviations: list[Source] = field(default_factory=list)
+    relations: list[Source] = field(default_factory=list)
 
 
 def read_data_dir(data_dir: Path) -> tuple[DataFiles, list[ValidationError]]:
@@ -126,6 +127,12 @@ def read_data_dir(data_dir: Path) -> tuple[DataFiles, list[ValidationError]]:
         for p in sorted(deviations_dir.rglob("*.json")):
             data, errs = _read(p, "deviation")
             files.deviations.append(Source(p, data))
+            errors.extend(errs)
+    relations_dir = data_dir / "relations"
+    if relations_dir.is_dir():
+        for p in sorted(relations_dir.rglob("*.json")):
+            data, errs = _read(p, "relation")
+            files.relations.append(Source(p, data))
             errors.extend(errs)
     return files, errors
 

@@ -1,11 +1,18 @@
 # Prompt: set up the database for confirmed section relations
 
-**Status (2026-11-14): not started.** A task prompt, kept here until a session
-runs it; tracked as ROADMAP-4 in `issues/roadmap.md`. One fact below has
-changed: Part 23 from Amdt 23-64 is now staged and promoted as its own
-document `faa/23-amdt64` (FAA-29; joining it to Part 23 is still open), so the
-§23.2xxx side of source 1 may now resolve. Check that first. Current contract
-version is 15, not 11. Delete this file when the work lands.
+**Status (2026-11-15): source 1 (FAA half) done; the rest open.** Schema v17
+built the store this prompt asks for (`relation_sources`, `relation_rows`,
+`relation_targets`, `relation_target_gaps`; docs/DATA_FORMAT.md §Relation
+file, docs/SQLITE.md §Relations), the tools path is `faa/xref`
+(tools/s00_docs/FAA_XREF.md), and the FAA's Part 23 Amdt 23-64 table is loaded
+(549 rows, every former section in force at 23-63 and every new section
+covered). The app shows it on view S. Still open below: the CS-23 Amdt 5
+table, the SSD lists (a new `kind`, never `succession`), the 1965
+recodification, and the ROADMAP-4 sources. Design points already decided by
+v17, so don't redesign them: a source names one revision per side; rows keep
+the printed cells; dangling targets are `to_gaps`, not rows; an endpoint
+deleted before its side's revision is counted. Delete this file when the
+remaining sources land or move to ISSUES.
 
 Paste this into a new session started in
 `/mnt/server/Projects/2026/FARfetched-data`.

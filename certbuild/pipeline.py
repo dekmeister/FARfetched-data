@@ -19,6 +19,11 @@ from certbuild.ddl import SCHEMA_SQL, SCHEMA_VERSION
 from certbuild.deviations import check_deviation_paths, insert_deviations
 from certbuild.errors import BuildError
 from certbuild.lookups import seed_lookups
+from certbuild.relations import (
+    RelationStats,
+    check_relation_paths,
+    insert_relations,
+)
 from certbuild.provisions import (
     insert_documents,
     insert_provisions,
@@ -84,6 +89,7 @@ class Sources:
     aircraft: list[Source]
     texts: dict[str, ParsedText]  # every version text, parsed
     deviations: list[Source]
+    relations: list[Source]
 
 
 def load_checked(data_dir: Path) -> Sources:
@@ -99,11 +105,17 @@ def load_checked(data_dir: Path) -> Sources:
     _raise_if(
         check_paths(files.documents, files.provisions)
         + check_deviation_paths(files.deviations)
+        + check_relation_paths(files.relations)
         + text_errors
         + check_groupings(files.provisions)
     )
     return Sources(
-        files.documents, files.provisions, files.aircraft, texts, files.deviations
+        files.documents,
+        files.provisions,
+        files.aircraft,
+        texts,
+        files.deviations,
+        files.relations,
     )
 
 
@@ -138,6 +150,8 @@ def _fill(conn: sqlite3.Connection, src: Sources, data_dir: Path) -> BuildReport
     citation_stats = CitationStats()
     _raise_if(insert_aircraft(conn, src.aircraft, para_stats, citation_stats))
     _raise_if(insert_deviations(conn, src.deviations))
+    relation_stats = RelationStats()
+    _raise_if(insert_relations(conn, src.relations, relation_stats))
     insert_search(conn)
     _raise_if(_future_dates(conn, date.today().isoformat()))
     _raise_if(
@@ -153,6 +167,7 @@ def _fill(conn: sqlite3.Connection, src: Sources, data_dir: Path) -> BuildReport
         text_stats,
         para_stats,
         citation_stats,
+        relation_stats,
         git_dirty_paths(data_dir),
         read_state(data_dir / "promotion.json"),
         read_state(data_dir / "source_checks.json"),

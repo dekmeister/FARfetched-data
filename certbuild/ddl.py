@@ -9,7 +9,7 @@ from __future__ import annotations
 
 
 # Bump on every change to the SQLite contract. Consumers require an exact match.
-SCHEMA_VERSION = 16
+SCHEMA_VERSION = 17
 
 
 SCHEMA_SQL = """
@@ -398,6 +398,89 @@ CREATE TABLE deviation_citation_gaps (
                      'withheld_basis_list'
                  )),
     PRIMARY KEY (deviation_id, seq)
+) STRICT, WITHOUT ROWID;
+
+-- Published relations between provisions (docs/SQLITE.md §Relations): tables
+-- an issuer printed, such as the FAA's former-to-new cross-reference for Part
+-- 23 at Amendment 23-64. Confirmed by the issuer, unlike provision_similarity.
+-- Every row's former side is read at (from_document_id, from_revision_id) and
+-- its new side at (to_document_id, to_revision_id).
+CREATE TABLE relation_sources (
+    id               INTEGER PRIMARY KEY,
+    issuer_id        INTEGER NOT NULL REFERENCES issuers(id),
+    slug             TEXT NOT NULL,
+    kind             TEXT NOT NULL CHECK (kind IN ('succession')),
+    title            TEXT NOT NULL,
+    published_in     TEXT,
+    publication_cite TEXT NOT NULL,
+    published_on     TEXT NOT NULL CHECK (date(published_on) IS published_on),
+    source_url       TEXT NOT NULL,
+    note             TEXT,
+    from_document_id INTEGER NOT NULL,
+    from_revision_id INTEGER NOT NULL,
+    to_document_id   INTEGER NOT NULL,
+    to_revision_id   INTEGER NOT NULL,
+    UNIQUE (issuer_id, slug),
+    UNIQUE (id, from_document_id),
+    UNIQUE (id, to_document_id),
+    FOREIGN KEY (from_document_id, from_revision_id)
+        REFERENCES document_revisions (document_id, id),
+    FOREIGN KEY (to_document_id, to_revision_id)
+        REFERENCES document_revisions (document_id, id)
+) STRICT;
+
+-- One printed row, its cells verbatim. from_provision_id is NULL for a row
+-- that lists a new provision with no former one.
+CREATE TABLE relation_rows (
+    id                INTEGER PRIMARY KEY,
+    source_id         INTEGER NOT NULL,
+    seq               INTEGER NOT NULL CHECK (seq >= 0),
+    page              INTEGER NOT NULL CHECK (page >= 1),
+    former            TEXT NOT NULL,
+    former_title      TEXT NOT NULL,
+    new               TEXT NOT NULL,
+    new_title         TEXT NOT NULL,
+    from_document_id  INTEGER NOT NULL,
+    from_provision_id INTEGER,
+    from_paragraph    TEXT,
+    UNIQUE (source_id, seq),
+    UNIQUE (id, source_id),
+    FOREIGN KEY (source_id, from_document_id)
+        REFERENCES relation_sources (id, from_document_id),
+    FOREIGN KEY (from_document_id, from_provision_id)
+        REFERENCES provisions (document_id, id),
+    CHECK (from_paragraph IS NULL OR from_provision_id IS NOT NULL)
+) STRICT;
+
+CREATE INDEX idx_relrows_from ON relation_rows (from_provision_id);
+
+-- The new provisions a row lists, in printed order.
+CREATE TABLE relation_targets (
+    row_id          INTEGER NOT NULL,
+    seq             INTEGER NOT NULL CHECK (seq >= 0),
+    source_id       INTEGER NOT NULL,
+    to_document_id  INTEGER NOT NULL,
+    to_provision_id INTEGER NOT NULL,
+    to_paragraph    TEXT,
+    PRIMARY KEY (row_id, seq),
+    UNIQUE (row_id, to_provision_id),
+    FOREIGN KEY (row_id, source_id) REFERENCES relation_rows (id, source_id),
+    FOREIGN KEY (source_id, to_document_id)
+        REFERENCES relation_sources (id, to_document_id),
+    FOREIGN KEY (to_document_id, to_provision_id)
+        REFERENCES provisions (document_id, id)
+) STRICT, WITHOUT ROWID;
+
+CREATE INDEX idx_reltargets_to ON relation_targets (to_provision_id);
+
+-- What a row names on its new side that isn't a provision we hold.
+CREATE TABLE relation_target_gaps (
+    row_id INTEGER NOT NULL REFERENCES relation_rows(id),
+    seq    INTEGER NOT NULL CHECK (seq >= 0),
+    cited  TEXT NOT NULL,
+    reason TEXT NOT NULL
+           CHECK (reason IN ('doc_not_in_dataset', 'section_not_in_document')),
+    PRIMARY KEY (row_id, seq)
 ) STRICT, WITHOUT ROWID;
 
 -- Full-text search (docs/SQLITE.md §Search). rowid = provision_versions.id; one

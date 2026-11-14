@@ -76,7 +76,8 @@ FARfetched-data/
 ├── data/                       Output of tools/ (never hand-edited)
 │   ├── documents/{issuer}/{document}/{_document,provision}.json
 │   ├── aircraft/{manufacturer-slug}/{model-slug}.json
-│   └── deviations/{issuer}/{record_id}.json
+│   ├── deviations/{issuer}/{record_id}.json
+│   └── relations/{issuer}/{slug}.json
 ├── build.py                    The CLI (argparse + main)
 ├── certbuild/                  The build, one module per concern (Code map)
 ├── scripts/compare_builds.py   Old vs new build code on the same data/
@@ -138,6 +139,7 @@ file. Each module's docstring says what it must not do.
 | Aircraft, TCDS, ref inserts, paragraph-ref checks | `aircraft.py` | SQLITE | `test_resolution.py` |
 | ELOS/SC/exemption citations: resolving, version to link, report counts | `citations.py` | DATA_FORMAT §Citations, SQLITE §Citations | `test_citations.py` |
 | Deviation records (SC, ELOS/ESF, exemptions): loading, citations, gaps | `deviations.py` | DATA_FORMAT §Deviation file, SQLITE §Deviations | `test_deviations.py` |
+| Published relations (cross-reference tables): sides, endpoints, gaps, counts | `relations.py` | DATA_FORMAT §Relation file, SQLITE §Relations | `test_relations.py` |
 | Similarity | `similarity.py` | SQLITE §Similarity | `test_similarity.py` |
 | Full-text search tables | `search.py` | SQLITE §Search | `test_search.py` |
 | Report, git state | `report.py` | SQLITE §Build | `test_build_failures.py` |

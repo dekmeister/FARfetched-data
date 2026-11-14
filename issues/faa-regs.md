@@ -300,3 +300,16 @@ GitHub #19.
 **To close:** read 36-29's FR text for what happened to §36.1100 (a
 `deleted` version at 36-29 if it was replaced), and decide whether the
 placeholders are provisions at all.
+
+### FAA-34. Part 23 cross-reference rows whose title names 23.2615
+
+The FAA's former-to-new table (81 FR 96684–96685, `data/relations/faa/part23-amdt64.json`)
+prints the new title "Flight, navigation, and powerplant instruments" (23.2615)
+beside 23.2610 (instrument markings) for 23.1307, 23.1321 and 23.1337(b), and
+beside 23.2605 for 23.1322. Both readings fit the former sections, so the
+printed numbers stand (tools/s00_docs/FAA_XREF.md §Review). Read by script
+only; no one has read these sections against each other.
+
+**To close:** read the four former sections against 23.2605, 23.2610 and
+23.2615 and either keep the printed numbers or add `new` rows to
+`tools/overrides/faa_xref.tsv` with that reading as evidence.

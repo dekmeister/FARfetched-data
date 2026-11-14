@@ -12,7 +12,8 @@ Contents: [File paths](#file-paths) · [Document file](#document-file-datadocume
 [Grouping labels](#grouping-labels) · [Text format](#text-format) ·
 [Aircraft model file](#aircraft-model-file-dataaircraftmanufacturer-slugmodel-slugjson) ·
 [Resolution rules](#resolution-rules) · [Citations](#citations) ·
-[Deviation file](#deviation-file-datadeviationseasa120960json)
+[Deviation file](#deviation-file-datadeviationseasa120960json) ·
+[Relation file](#relation-file-datarelationsfaapart23-amdt64json)
 
 ## File paths
 
@@ -21,6 +22,7 @@ data/documents/{issuer}/{document}/_document.json
 data/documents/{issuer}/{document}/{key}.json
 data/aircraft/{manufacturer-slug}/{model-slug}.json
 data/deviations/{issuer}/{record_id}.json
+data/relations/{issuer}/{slug}.json
 ```
 
 Document file paths are flat by design: issuer + document + provision key
@@ -667,3 +669,67 @@ A deviation's citations never reach the certification basis. The build fails
 on an unknown document or number, a malformed `paragraph`, a gap that isn't
 printed, or a `final` that isn't a final record of the same kind. Linking a TCDS line to the record it names is not built yet
 (ISSUES ROADMAP-2).
+
+## Relation file (`data/relations/faa/part23-amdt64.json`)
+
+One file per table an issuer **published** relating provisions of one
+document revision to those of another: today the FAA's "Former to New
+Regulations Cross-Reference Table" (Appendix 1 to the preamble of the Part 23
+rewrite, 81 FR 96675–96688). A relation is the issuer's statement, not a
+computed match ([Similarity](SQLITE.md#similarity)), and it never reaches a
+certification basis. It is extracted from the local copy of the source by the
+tools, with reviewed override rows for the table's misprints
+(`tools/overrides/faa_xref.tsv`, tools/s00_docs/FAA_XREF.md).
+
+```json
+{
+  "issuer": "FAA",
+  "slug": "part23-amdt64",
+  "kind": "succession",
+  "title": "Appendix 1 to the Preamble—Former to New Regulations Cross-Reference Table",
+  "published_in": "Revision of Airworthiness Standards for Normal, Utility, Acrobatic, and Commuter Category Airplanes (final rule, Amendment 23-64)",
+  "publication_cite": "81 FR 96572",
+  "published_on": "2016-12-30",
+  "source_url": "https://www.federalregister.gov/d/2016-30246",
+  "note": "If the intent of a former regulation was incorporated into multiple new regulations, only the most pertinent new regulations were listed.",
+  "from": { "issuer": "FAA", "document": "23", "at": "23-63" },
+  "to": { "issuer": "FAA", "document": "23-amdt64", "at": "23-64" },
+  "rows": [
+    {
+      "page": 96681, "former": "23.951 (a), (b) and (c)", "former_title": "Fuel System--General",
+      "new": "23.2400(c)(1), (3) and 23.2430(a)(3).", "new_title": "Powerplant installation, Fuel systems.",
+      "from": { "number": "951", "paragraph": "(a)(b)(c)" },
+      "to": [
+        { "number": "2400", "paragraph": "(c)(1)(3)" },
+        { "number": "2430", "paragraph": "(a)(3)" }
+      ]
+    },
+    {
+      "page": 96681, "former": "(d)", "former_title": "", "new": "", "new_title": "Intent covered under Part 34.",
+      "from": { "number": "951", "paragraph": "(d)" },
+      "to_gaps": [{ "cited": "Part 34", "reason": "doc_not_in_dataset" }]
+    }
+  ]
+}
+```
+
+| Field | Purpose |
+|---|---|
+| `issuer`, `slug` | Who published the table; the file is `relations/{issuer}/{slug}.json`. |
+| `kind` | `succession`: each row says the former provision's requirement became the listed new provision(s). The only kind so far. A list of *differences* (FAA/EASA SSD) would be a new kind, never a succession. |
+| `title`, `published_in`, `publication_cite`, `published_on`, `source_url` | Where the table is printed. Consumers cite them with the row's `page`. |
+| `note` | Optional. The table's own caveat, verbatim. |
+| `from`, `to` | The document and revision every row's former and new side is read at. |
+| `rows[]` | Every printed row in order, except headings (a section printed with no new cell whose paragraph rows follow) and reserved former appendices. |
+| `page` | FR page the row is printed on. |
+| `former`, `former_title`, `new`, `new_title` | The four printed cells verbatim: wrapped lines joined, dot leaders removed. A paragraph row's `former` is just `(a)`; its section is the row above's. Like `raw_reference`, never rewritten: a misprint stays here and is corrected only in `from`/`to`. |
+| `from` | Optional. The former provision, by printed number at `from.at`, with `paragraph` as a run of `(x)` tokens (`(d) thru (g)` is `(d)(e)(f)(g)`). Absent on a row that lists a new provision with no former one. |
+| `to` | Optional. The new provisions the row lists, in order, each with optional `paragraph` (`23.2400(c)(1), (3)` → `(c)(1)(3)`). Absent when the row names none (`Means of Compliance`, `--Deleted--.`): the printed cells say what became of the requirement. |
+| `to_gaps` | Optional. What the new cells name that we don't hold: `cited` (a slice of `new` or `new_title`) and `reason` (`doc_not_in_dataset`, `section_not_in_document`). |
+
+A row must have `from`, `to` or `to_gaps`. The build fails on an unknown
+document or revision, a number not yet printed at its side's revision, a
+provision related to itself, a new provision listed twice in one row, a
+repeated row, or a gap that isn't printed. A provision the side's revision
+has already deleted (the 2016 table lists 23.179, removed at 23-45) and a
+paragraph the linked version lacks are counted in the build report, not fatal.

@@ -12,7 +12,7 @@ Contents: [Consuming](#consuming-the-sqlite-artifact) ·
 [Aircraft / TCB](#aircraft--tcb-tables) ·
 [Certification basis](#certification-basis-three-layers) ·
 [Citations](#citations) · [Deviations](#deviations) ·
-[Similarity](#similarity) · [latest_versions](#latest_versions-view) ·
+[Relations](#relations) · [Similarity](#similarity) · [latest_versions](#latest_versions-view) ·
 [Build pipeline](#build-pipeline)
 
 ## Consuming the SQLite artifact
@@ -190,6 +190,49 @@ never part of any basis.
 `deviation_citation_gaps` — `deviation_id`, `seq`, `cited` (a slice of the
 title, number or `regulation_ref`), `reason` (the same reasons as `cert_basis_citation_gaps`).
 
+### Relations
+
+Tables an issuer **published** that relate provisions of one document revision
+to those of another ([Relation file](DATA_FORMAT.md#relation-file-datarelationsfaapart23-amdt64json)).
+Today one: the FAA's former-to-new cross-reference for the Part 23 rewrite
+(14 CFR 23 at 23-63 → 14 CFR 23 (Amdt 64+) at 23-64). Confirmed by the issuer,
+unlike [Similarity](#similarity); a consumer cites the source (`title`,
+`publication_cite`, the row's `page`, `source_url`) beside every link. Never
+part of any basis.
+
+`relation_sources` — one row per published table: `issuer_id`, `slug`
+(unique per issuer), `kind` (`succession`: the former provision's requirement
+became the listed new ones), `title`, `published_in`, `publication_cite`,
+`published_on`, `source_url`, `note` (the table's own caveat, verbatim), and
+the two sides every row is read at: `from_document_id` + `from_revision_id`,
+`to_document_id` + `to_revision_id` (composite FKs to `document_revisions`).
+
+`relation_rows` — one row per printed row, in printed order (`seq`): `page`,
+the four printed cells verbatim (`former`, `former_title`, `new`,
+`new_title`), and the former side: `from_document_id` (always the source's),
+`from_provision_id` (NULL for a row that lists a new provision with no former
+one), `from_paragraph` (a run of `(x)` tokens, or NULL for the whole section).
+A row with no target and no gap says, in its printed cells, what became of the
+requirement (`Means of Compliance`, `--Deleted--.`). Index on
+`from_provision_id`.
+
+`relation_targets` — the new provisions a row lists, in printed order:
+`row_id`, `seq`, `source_id`, `to_document_id` (FK-checked to be the source's
+`to` document), `to_provision_id`, `to_paragraph`. A provision appears at most
+once per row. Index on `to_provision_id`. Read in both directions: from a
+former section, "replaced by"; from a new one, "replaces".
+
+`relation_target_gaps` — what a row names on its new side that we don't hold:
+`row_id`, `seq`, `cited` (a slice of `new` or `new_title`), `reason`
+(`doc_not_in_dataset`, `section_not_in_document`).
+
+The build fails on an unknown document, revision or number, a number not yet
+printed at the side's revision, a provision related to itself, the same new
+provision twice in a row, a repeated row, or a gap that isn't printed. An
+endpoint the side's revision has already deleted (a table can list a section
+removed years before), and a paragraph the linked version lacks, are counted in
+the report's `relations`, not fatal.
+
 ### Similarity
 
 `provision_similarity` — computed by the build, never authored or
@@ -283,7 +326,9 @@ uv run python build.py --check             # steps 1–2 and the text layout onl
    [resolution rules](DATA_FORMAT.md#resolution-rules), and checks
    paragraph qualifiers. Then, per TCB, resolves its
    [citations](DATA_FORMAT.md#citations). Fails listing every unresolved
-   reference, unresolved citation and TCDS metadata conflict.
+   reference, unresolved citation and TCDS metadata conflict. Then inserts
+   [deviation records](#deviations) and [relation sources](#relations), each
+   failing on any citation or endpoint that doesn't resolve.
 7. Fills the [search](#search) tables. Then fails on any date after the build
    day, and on any foreign-key violation.
 8. Writes `cert_basis_report.json` alongside the SQLite file: row counts for
@@ -294,7 +339,10 @@ uv run python build.py --check             # steps 1–2 and the text layout onl
    `paragraph_refs_verified` / `paragraph_refs_unverifiable`, `similarity`
    (provisions with matches and score bands), `search` (`text_rows`,
    `title_only_rows`, `current_rows`, `aircraft_rows`), `coverage` (below), `citations`
-   (below), `promotion` (the
+   (below), `relations` (per `ISSUER/slug`: `rows`, `links`, `provision_pairs`,
+   `gaps` by reason, `rows_without_former`, `rows_without_new`, and the
+   counted checks `paragraphs_verified` / `_unmatched` / `_unverifiable` and
+   `endpoints_not_in_force`), `promotion` (the
    tools commit behind each tree, from `data/promotion.json`), `source_checks` (per
    document, when its upstream listing was last read, or null if no check covers
    it; this says nothing about the text), `git_dirty` /

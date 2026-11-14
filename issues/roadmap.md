@@ -57,14 +57,14 @@ Non-FAA issuers beyond EASA (TCCA, …), SFARs, and JAR (low priority).
 
 ### ROADMAP-4. Related provisions
 
-Needs a schema decision.
-
-- Hand-confirmed `provision_relations` and explicit cross-citations (e.g.
-  MIL-HDBK-516 citing 14 CFR sections). The computed half is
-  `provision_similarity` (v5). A ready-to-run task for the first sources
-  (Part 23 Amdt 23-64 and CS-23 Amdt 5 old-to-new tables, FAA/EASA SSD lists,
-  the 1965 CAR 3 to Part 23 recodification) is
+- Published relations: schema v17 holds tables an issuer printed
+  (`data/relations/`, docs/DATA_FORMAT.md §Relation file). Loaded: the FAA's
+  Part 23 Amdt 23-64 former-to-new table (tools/s00_docs/FAA_XREF.md). Still
+  to load: the CS-23 Amdt 5 equivalent, FAA/EASA SSD lists (a new `kind`), the
+  1965 CAR 3 to Part 23 recodification, MIL-HDBK-516 merges and splits, 516B's
+  14 CFR lines, DOD-2 and NATO-3; notes on each in
   [reviews/PROMPT_confirmed_relations.md](../reviews/PROMPT_confirmed_relations.md).
+  The computed half is `provision_similarity` (v5).
 - Reviewed "related references" on TCDS entries. Schema v11 holds what ELOS,
   special condition and exemption lines cite, as computed citations. A reviewed
   statement that a deviation applies to a section remains open.

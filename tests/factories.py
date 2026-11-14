@@ -346,3 +346,51 @@ def stage_deviations(data: Path, records: list[Record]) -> None:
         path = data / "deviations" / r["issuer"].lower() / f"{r['record_id']}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(r))
+
+
+# ---------------------------------------------------------------------------
+# Relation sources (docs/DATA_FORMAT.md §Relation file)
+
+
+def relation_row(
+    frm: Record | None, to: list[Record] | None = None, **extra: Any
+) -> Record:
+    """One printed row; `frm`/`to` are endpoints ({"number", "paragraph"?})."""
+    row: Record = {
+        "page": 96675,
+        "former": f"23.{frm['number']}" if frm else "",
+        "former_title": "Former title",
+        "new": ", ".join(f"23.{t['number']}" for t in to or []),
+        "new_title": "New title",
+        **extra,
+    }
+    if frm is not None:
+        row["from"] = frm
+    if to:
+        row["to"] = to
+    return row
+
+
+def relation(rows: list[Record], slug: str = "part23-amdt64", **extra: Any) -> Record:
+    """A FAA succession table from 23 at 23-63 to 23-amdt64 at 23-64."""
+    return {
+        "issuer": "FAA",
+        "slug": slug,
+        "kind": "succession",
+        "title": "Former to New Regulations Cross-Reference Table",
+        "publication_cite": "81 FR 96572",
+        "published_on": "2016-12-30",
+        "source_url": "https://www.federalregister.gov/d/2016-30246",
+        "from": {"issuer": "FAA", "document": "23", "at": "23-63"},
+        "to": {"issuer": "FAA", "document": "23-amdt64", "at": "23-64"},
+        "rows": rows,
+        **extra,
+    }
+
+
+def stage_relations(data: Path, sources: list[Record]) -> None:
+    """Write sources at relations/{issuer}/{slug}.json under a staged data/."""
+    for s in sources:
+        path = data / "relations" / s["issuer"].lower() / f"{s['slug']}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(s))
