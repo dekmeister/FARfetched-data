@@ -240,3 +240,15 @@ section's words into them, found by the TEXT-5/6 source check (2026-11-14):
 
 **To close:** fix the column order and the heading match in extract;
 re-stage and check the three versions against their pages.
+
+### EASA-27. CS 27.561: paragraph (c) glued to (b)(3)(v), one version only
+
+`cs-27/561.json` has one version, CS27-0, and its text runs "(v) Rearward –
+1.5 g (c) The supporting structure must be designed …" and "(5) Rearward –
+1.5 g (d) Any fuselage structure …" on one line each, so (c) and (d) are
+not paragraphs. EASA.R.008 AS 350 B3 cites "CS 27.561 (c) Amdt. 3"; the
+build can't find (c) (found 2026-12-01; the reference is withheld,
+ETCDS-24). Whether CS-27 Amendment 3 changed 27.561 isn't checked.
+
+**To close:** fix the layout, check 27.561 at CS27-3 against the source,
+re-stage CS-27.

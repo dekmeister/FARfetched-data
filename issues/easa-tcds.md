@@ -174,12 +174,14 @@ The 2026-11-15 fix (word-box column gaps, label-column sub-items, hanging
 indents; F-20261114g-01..06) leaves these, found by the whole-tree checks
 (`scan_data` `basis-*`, audit-data `checks.py`) on the staged tree:
 
-- EASA.R.146 AS 355 NP prints its sub-items as one-column text across the
-  page, so they are not read as sub-items: "2.1 FAR 27 Amdt. 20 … FAR 29 :"
-  plus its paragraph lists is one 1529-character line, and "2.2 For a/c
-  equipped with Emergency Flotation System (EFS) (removable parts P/N / MPN:
-  …): as above (2.1) with …" keeps its scope inside `raw_reference`
-  (`basis-column-leak`, `as-above-unscoped`).
+- EASA.R.146 AS 355 N (two columns) and NP (one column; its sub-items are
+  read since F-20261201) print 2.1 as several paragraphs that stay one line:
+  "FAR 27 Amdt. 20 included such as modified by CTC 27." / "Plus the
+  following paragraphs of [FAR 27] Amdt. 21: 27.21, …" / (N) "Performance of
+  AS 355 N Supplement 11-2 …" / (NP) "Plus … Amdt. 23: §923" and the FAR 29
+  "Equivalence Category A" list. The line has `references: []` (`runaway-line`
+  on NP, 1525 characters). No clean rule splits a sentence end in a
+  code-led list (one tried on 2026-12-01 split run-on rows across the corpus).
 - EASA.R.105 EC 155 B / B1 exemption "- JAR 631 Bird Strike …" (the TCDS
   drops the `29.`) has neither a citation nor a gap: tokens must look like
   sections, and a gap reason for a malformed number would be a contract
@@ -198,11 +200,110 @@ indents; F-20261114g-01..06) leaves these, found by the whole-tree checks
   Markings (G-01 (X1)) for a/c incorporating MOD OP-4305 …" keeps its scope
   inside `raw_reference` (F-20261114g-06).
 
-**To close:** read one-column sub-items (`N.M` at the label column with the
-text running on, AS 355 NP) as scopes; decide on a gap reason for
-unreadable section numbers; type ESF note rows as notes on the next line.
+**To close:** split AS 355 N / NP 2.1 into its paragraphs (an entry row
+per model, or a rule that holds over the corpus); decide on a gap reason
+for unreadable section numbers; type ESF note rows as notes on the next
+line.
+
+### ETCDS-24. AS 350 B3 CS 27.561(c) is withheld until the CS-27 text is fixed
+
+EASA.R.008 AS 350 B3 2.3 "as above (2.2) with requirement CS 27.561 (c)
+Amdt. 3, …" reads as cs-27 561 (c) at CS27-3, but `cs-27/561.json` holds one
+version (CS27-0) whose (c) is glued to the end of (b)(3)(v), so the build
+fails on the paragraph. An entry row in `tools/overrides/tcds_entries.tsv`
+gives `references: []` and a note (2026-12-01).
+
+**To close:** fix the CS-27 text (EASA-27), then drop both rows and
+re-stage.
+
+### ETCDS-26. Regulation lines that state an amendment and still have no references
+
+Left after F-20261201 (stated amendments on rotorcraft and the corpus-wide
+rules, 2026-12-01). Each is unread on purpose or for want of a clean rule;
+none has a wrong reference.
+
+- No document on the line: EC 175 B "- Appendix E Amdt.4 limited to
+  HELIONIX step 3.2 …" (EASA.R.150; the CS 29 is only the field's first
+  line).
+- Section numbers without their part: EC 130 T2 2.2 "§305, §307, §351 …"
+  under "CS 27 Amdt. 3 … as replacement of the same numbered paragraphs of
+  JAR 27" (EASA.R.008).
+- Table rows under a level printed above them, one entry each: R66 "CS-27
+  Amdt. 8, dated 14 June 2021: CS 27.1; …" and the 13 rows after it
+  (EASA.IM.R.507); "CS 27.571." under the same header on R22 Beta / R44 II
+  (EASA.IM.R.120 / R.121); A109E skid-gear rows "FAR 27.67 Amdt. 23; …" with
+  a "dated 24/08/99" item (EASA.R.005).
+- Mixed or wrapped lists: A109E "FAR 27 with Amdt. 1 to 8 included, FAR 29
+  Paragraph 29.903 (b) “…”, FAR 27.25 Amdt. 11; …", A109K2 "FAR 29.903 (b),
+  (c), (e) Amdt. 31, … JAR 29.1027 (a) Base Amdt., …" (JAR 29 isn't in the
+  dataset), Enstrom 480B "FAR 27.1185, 27.1137 as amended by 27-37" and "CS-27
+  Appendix A27.4 of CS 27 Amdt. 3" (EASA.IM.R.122), A109S "CS-27 Amdt. 3 …
+  for the new or changed parts".
+- A scope the parser can't separate from the citation, so the references are
+  withheld: AW119MKII "For Pilot and Copilot Crashworthy Seats installation
+  kit … the following paragraphs of the CS-27 Amdt. 6 … apply: CS 27.561; …"
+  (EASA.R.005), C-212-EE "For model C-212-EE: For FMS, IEDS and EFIS, FAR Part
+  25 … 25-87" (EASA.A.187), PA-46-500TP "For PA-46-500TP aeroplanes equipped
+  with the factory installed G1000 NXI … is CS-23 amdt.3" (EASA.IM.A.077; it
+  used to read as all of CS-23 at Amdt. 3 for every aircraft), Gulfstream
+  G280 "• For pitot tube modification (G25-10089) CS 25 Amendment 26 for
+  25.1324" (EASA.IM.A.348).
+- A level for some installations only: AW169 "CS-29 Amdt. 6 … for the
+  following installations and affected areas only: - Kit …" (EASA.R.509).
+- A line with a second scope in the middle: A109E "For Emergency floats …"
+  line before the split, R22 Beta "§ 27.1559 … For the symmetrical
+  horizontal stabilizer installation: …" (now split), A109E "27.1555 Amdt. 21;
+  … For “Equivalent Category A” operations … JAR 29.45 …".
+- A table split over entries: Bell 430 "Except for the following paragraphs
+  at Amdt. 29-9:" (EASA.IM.R.114); the list also holds 29.1309 at 29-9 and,
+  in the next block, at 29-24.
+- A bare amendment number before sections beside a left-column scope the
+  parser drops: PZL M28-05 "FAR 23, Amendment 48: 23.572, …" next to "for
+  airplanes S/N AJE00301 and up for service life extension" (EASA.A.058).
+- An appendix the sections would drop: BK117 D-3 / D-3m "CS-29 Amdt. 2 for
+  the requirements listed below: CS 29.1, … CS 29 Appendix B.V, CS 29 Appendix
+  B.VII;" (EASA.R.010). That line also sits under "- For the remaining areas,
+  systems, parts or appliances:" but has no `applicability` (ETCDS-20).
+- Not attempted: EMB-505 "RBAC 23 … equivalent to 14 CFR Part 23, amendment:
+  [23-]64 (23.2010, …)", G280 "14 CFR Part 25, Amdt 25-1 trough 25-120 and
+  Amdt 25-122 for§25.1317", EMB-550 "Certification Specification 25,
+  Amendment 18 … except … a) CS 25 paragraphs at amendment 7: …", AS 355 F2
+  "Performance of … were established in accordance with FAR 29 requirements
+  Part 29-45 through 29-79" (no basis level).
+- Line boundaries seen while checking: Textron 700 "CS 25.853(g) at CS-25
+  Amendment 23 …" runs on into CS-ACNS, CS-FCD, CS-MMEL and CS-SIMD lines
+  (EASA.IM.A.620; its reference is right).
+
+**To close:** take them one shape at a time, each with a whole-corpus count
+first; entry rows only for one-offs.
 
 ## Decisions needed
+
+### ETCDS-25. A line that puts sections at another level than the basis line
+
+The build resolves each entry on its own (DATA_FORMAT §Resolution rules: a
+scoped ref replaces a document-wide one only within its entry), so a line
+that changes the level of sections another line states can't say so:
+
+- Reversions, left unread (the developer's decision, 2026-12-01): AS 332
+  L2 deviations "- reversion to FAR 29 Amdt. 12 for FAR 29.603" and the
+  Amdt. 14 / "original requirements" ones (EASA.R.002, under "FAR 29 with
+  Amdts. 29-1 to 29-24"); EC 225 LP "Reversion to FAR 29, Amdt. 24 as follows:
+  • FAR 29.561 (b)(3) …"; EC 155 B / B1 "Reversions to FAR 29:" exemptions
+  (cited, with the heading as `applicability_notes`). A reference at the
+  older level would leave the section at both levels in
+  `cert_basis_resolved`.
+- Newer levels, read since F-20261201, have the same overlap: H160-B "-
+  Certification Specifications for Large Rotorcraft, CS-29 Amendment 3 …
+  except for the following:" plus "- 29.917, 29.927, and 29.1585 of CS-29
+  Amdt. 5" (EASA.R.516); EC 175 B "CS 29, Amdt. 2" plus "- CS 29.1309 (a), …
+  Amdt. 4"; and across documents, AS 350 B3 / EC 155 B1 "CS 27 [29] … to
+  replace the same numbered paragraphs of FAR 27 [JAR 29]". The resolved
+  basis lists the section at both levels (or in both documents).
+
+**To decide:** a contract change that lets one entry's scoped refs replace
+another entry's level (an `effect` such as `replaces`, or an entry-level
+link), or keep showing both levels and say so in the app.
 
 ### ETCDS-18. "As defined in CRI A-01, latest Issue, and below" is a regulation entry
 
@@ -232,6 +333,13 @@ PDFs. EASA.A.004 Issue 70 (A330), 2 models:
 In the same sample, 8 of 400 `raw_reference` values were not found verbatim in the
 PDF with either text extraction. All 8 are EASA, and most join table cells or
 columns (see ETCDS-9). Sampled FAA references matched their PDF lines.
+
+Since 2026-12-01 a line naming an appendix that no reference holds is
+`partial` (`tcds_refs._unread_appendix`), so the G280 "CS 25 Amendment 13,
+Appendix Q" and GVII-G500 / G600 "CS 25 Appendix S, Amendment 19" / "CS 25
+Appendix Q Amendment 13 (…)" lines have no references and those three models
+stage (G280, G500, G600; their other lines are unchanged). The A330 and 680A
+shapes below still trip the guard.
 
 Since 2026-11-12 the headline guard (`tools/s00_common/tcds_guard.py`) refuses
 a model with whole-document references to one airworthiness document at two

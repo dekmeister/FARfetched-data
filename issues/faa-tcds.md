@@ -219,19 +219,6 @@ GA8 and GA8-TC 320 this is a reviewed `tcds_entries.tsv` row
 whole in `tcds_refs.interpret`, run the corpus diff, and drop the two A00011LA
 rows once the parser gives the same references.
 
-### TCDS-18. "25.201(c) and (d)" keeps only (c)
-
-`tcds_refs.interpret("25.201(c) and (d) thru Amendment 25-42")` returns one
-reference, `{201 (c) to 25-42}`, with reason `ok`: the second paragraph is
-dropped without a `partial`. "25.201(c), (d) …" gives no references
-(`no_pattern`). Found 2026-11-12 while building the A16NM zone table, whose
-rows avoid it (one reading per paragraph, `zone_table.py`). Not counted over
-the corpus.
-
-**To close:** make a paragraph list either give one reference per paragraph
-(in separate entries, since one entry may not hold two paragraphs of one
-version) or `partial`; count the affected lines in `data/` first.
-
 ## Process
 
 ### TCDS-20. Manufacturer names: former names aren't published, and the corpus has more variants
@@ -343,7 +330,10 @@ the interpreter still doesn't read:
   Amendment 4 (PZL M28; no `cs-23/1310.json`).
 - Elect-to-comply lines on Textron 4000 (#36-38) and lines split mid-list at
   page breaks (pa-46-500tp #3-#5, pa-44-180t #5, a-1a #1/#2): the split is
-  F-20261112-09, not a reading gap.
+  F-20261112-09, not a reading gap. Since 2026-12-01 two of them would read
+  (comma paragraph lists), but with the wrong scope (A25SO PA-46-350P Avidyne
+  Entegra list cut at p.10/11, PA-46-500TP G1000 Phase III list cut at
+  p.14/15), so entry rows withhold their references.
 - Composite G1000 "Additions" tables on 206H/T206H and 172S, CS-25 on
   700/C-295, and JAR 25 on MD-90-30/717-200 (JAR: not in the dataset).
 

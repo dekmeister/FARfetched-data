@@ -557,7 +557,7 @@ shared-basis object: an entry belongs to exactly one TCB.
 | `to`         | designator    | Include refs only: the highest revision in force. **The base revision is always included**, so "as amended by 23-1 thru 23-13" is `to: "23-13"`. |
 | `skip`       | designators   | Revisions left out of a non-contiguous set ("23-1 thru 23-38, 23-40" → `to: "23-40", skip: ["23-39"]`). Each must be earlier than `to`. |
 | `provisions` | numbers       | Scope the ref to these provisions, by **printed number**, as the TCDS writes them (see rule 6). Absent = the whole document. |
-| `paragraph`  | string        | Verbatim qualifier, e.g. `"(a)"` or `"(a)(1)(2)(b)"`. Needs exactly one `provisions` entry. Checked against the resolved version's paragraphs (below), never rewritten. |
+| `paragraph`  | string        | Verbatim qualifier, e.g. `"(a)"` or `"(a)(1)(2)(b)"`. Needs exactly one `provisions` entry. Checked against the resolved version's paragraphs (below), never rewritten. One per provision in an entry: a section's printed list is one run, as for [citations](#citations) (`29.1309 (a), (b)(2), (c)` is `"(a)(b)(2)(c)"`), and the hyphen form `27.1587-b3` is `"(b)(3)"`. |
 | `effect`     | enum          | `include` (default) or `exclude`. An exclude ref needs `provisions` and takes no `to`, `skip` or `paragraph`. |
 
 **14 CFR Part 23 is two documents.** The 2017 rewrite renumbered the part, so
