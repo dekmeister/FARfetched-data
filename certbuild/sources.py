@@ -99,6 +99,19 @@ class DataFiles:
     aircraft: list[Source]
     deviations: list[Source] = field(default_factory=list)
     relations: list[Source] = field(default_factory=list)
+    figures: list[Source] = field(default_factory=list)  # the manifests
+
+
+def _read_tree(
+    root: Path, pattern: str, schema_name: str, errors: list[ValidationError]
+) -> list[Source]:
+    """Read and validate every file under `root` matching `pattern`."""
+    out: list[Source] = []
+    for p in sorted(root.rglob(pattern)) if root.is_dir() else []:
+        data, errs = _read(p, schema_name)
+        out.append(Source(p, data))
+        errors.extend(errs)
+    return out
 
 
 def read_data_dir(data_dir: Path) -> tuple[DataFiles, list[ValidationError]]:
@@ -116,24 +129,20 @@ def read_data_dir(data_dir: Path) -> tuple[DataFiles, list[ValidationError]]:
                 data, errs = _read(p, "provision")
                 files.provisions.append(Source(p, data))
             errors.extend(errs)
-    aircraft_dir = data_dir / "aircraft"
-    if aircraft_dir.is_dir():
-        for p in sorted(aircraft_dir.rglob("*.json")):
-            data, errs = _read(p, "aircraft_model")
-            files.aircraft.append(Source(p, data))
-            errors.extend(errs)
-    deviations_dir = data_dir / "deviations"
-    if deviations_dir.is_dir():
-        for p in sorted(deviations_dir.rglob("*.json")):
-            data, errs = _read(p, "deviation")
-            files.deviations.append(Source(p, data))
-            errors.extend(errs)
-    relations_dir = data_dir / "relations"
-    if relations_dir.is_dir():
-        for p in sorted(relations_dir.rglob("*.json")):
-            data, errs = _read(p, "relation")
-            files.relations.append(Source(p, data))
-            errors.extend(errs)
+    files.aircraft.extend(
+        _read_tree(data_dir / "aircraft", "*.json", "aircraft_model", errors)
+    )
+    files.deviations.extend(
+        _read_tree(data_dir / "deviations", "*.json", "deviation", errors)
+    )
+    files.relations.extend(
+        _read_tree(data_dir / "relations", "*.json", "relation", errors)
+    )
+    # Only the figure manifests are JSON; certbuild.figures checks the
+    # images against them.
+    files.figures.extend(
+        _read_tree(data_dir / "figures", "_figures.json", "figures", errors)
+    )
     return files, errors
 
 

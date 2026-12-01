@@ -16,6 +16,8 @@ import certbuild.text
 REPO_ROOT = Path(__file__).parent.parent
 
 TEXT_API = {
+    "FIGURE_MARK",
+    "FIGURE_RE",
     "FORMULA_MARK",
     "SECTION_HEADING_RE",
     "TABLE_CLOSE",
@@ -24,6 +26,7 @@ TEXT_API = {
     "Paragraph",
     "TableCell",
     "TextFormatError",
+    "figure_ref",
     "flatten_text",
     "heading_section",
     "inline_error",

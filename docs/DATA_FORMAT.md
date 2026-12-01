@@ -23,6 +23,8 @@ data/documents/{issuer}/{document}/{key}.json
 data/aircraft/{manufacturer-slug}/{model-slug}.json
 data/deviations/{issuer}/{record_id}.json
 data/relations/{issuer}/{slug}.json
+data/figures/{issuer}/{document}/_figures.json
+data/figures/{issuer}/{document}/{id}.{png|gif|jpg}
 ```
 
 Document file paths are flat by design: issuer + document + provision key
@@ -211,6 +213,8 @@ The requirements of this section ... are applicable ...      ← top level, unla
 
 **A text with one line is flat**: it becomes a single unlabelled paragraph,
 whatever it starts with. Labels are only read in texts with several lines.
+The one exception is a text that is a single figure line (a figure-only
+provision): it is one unlabelled figure paragraph (rule 10).
 
 Rules for a structured (multi-line) text, enforced by `build.py`:
 
@@ -278,6 +282,10 @@ Rules for a structured (multi-line) text, enforced by `build.py`:
    `$$ <formula> $$` is a display formula. It is always unlabelled and
    belongs to an item by rule 5. Sub- and superscripts may appear in any
    line. See [Inline markup](#inline-markup).
+10. **Figure lines.** A line whose whole content (after the indentation) is
+   `[[figure <id>]]`, optionally followed by a space and the caption, places
+   a figure. It is always unlabelled and belongs to an item by rule 5. See
+   [Figures](#figures).
 
 #### Tables
 
@@ -351,6 +359,57 @@ to show it is the app's job. No TeX, no MathML.
   marks (an HTML `<sub>`, a glyph set lower on the PDF line), or an
   evidence-backed override row. Layout never writes markup; it may only
   move a `$$ … $$` span onto its own line.
+
+#### Figures
+
+A figure (a chart, a drawing, an image-only table) is stored as an image
+file, never described in words: a description would not be the regulation's
+text.
+
+```
+(iii) … need not exceed five seconds (see figure below).
+  [[figure 3f2a9c1b7e04d1aa]]                                  ← figure line
+(iv) …
+Appendix A
+[[figure 9b3cb4c23fb9cdf2]] Figure 1 – Basic landing gear dimension data  ← with caption
+```
+
+- **Figure line.** `[[figure <id>]]` is the whole line, after the
+  indentation, optionally followed by one space and the caption words as
+  printed. `<id>` is 16 lower-case hex digits: the first 16 of the image's
+  SHA-256. The mark anywhere else (mid-line, in a labelled line, in a
+  table, two in a line) is an error. A text that is just one figure line is
+  a figure-only provision; otherwise a figure line is one line of a
+  structured text, like a formula line.
+- **The image.** `<id>` names a figure in the provision's own document:
+  `data/figures/{issuer}/{document}/{id}.{ext}`, listed in that folder's
+  `_figures.json` (schema `figures.schema.json`):
+
+  | Field | Type | Notes |
+  |---|---|---|
+  | `issuer`, `document` | string | The document the folder belongs to; the build checks the path. |
+  | `figures[].id` | string | The first 16 hex digits of `sha256`; the file is `{id}.{ext}`. |
+  | `figures[].media_type` | enum | `image/png`, `image/gif` or `image/jpeg` (extension `png`, `gif`, `jpg`). |
+  | `figures[].width`, `height` | integer | Pixels, as the file's header says. |
+  | `figures[].sha256` | string | Of the file's bytes. |
+  | `figures[].source_url` | string | The PDF the figure was cut from, or the image itself when the source serves it as a file. |
+  | `figures[].source_locator` | string | Where: `<file> p.<page> bbox <x0>,<y0>,<x1>,<y1>` (PDF points, top-left origin) for a region cut from a page, or the image URL as the page printed it. |
+  | `figures[].provenance` | object | As everywhere; `ocr` for a region cut from a scan. |
+
+- **Checks.** The build fails if a figure line names an id that its
+  document's manifest doesn't list, if a manifest entry has no file or the
+  file's SHA-256 or header (type, width, height) disagrees, if a file is not
+  listed, or if a listed figure is placed by no figure line.
+- **Identical figures share one file.** The id comes from the bytes, so a
+  figure that every amendment prints unchanged is stored once.
+- **Plain form.** The mark goes and the caption stays (`[[figure <id>]]
+  Figure 1` → `Figure 1`), so search and similarity see captions only.
+- **Who writes it.** An extractor that cuts the figure from the source (a
+  rendered page region, or the image file a web source serves), or an
+  evidence-backed override row. A region rendered from a PDF includes the
+  figure's printed labels, and their words are removed from the text.
+  Layout never writes a figure line; it may only put one on a line of its
+  own.
 
 **Layout only.** Structuring may only add line breaks and indentation
 (and so may put a `$$ … $$` span, or a table, on lines of its own; it never

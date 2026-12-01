@@ -21,7 +21,13 @@ from certbuild.sources import (
     load_provisions,
     provenance,
 )
-from certbuild.text.paragraphs import ParsedText, TextFormatError, parse_paragraphs
+from certbuild.text.markup import figure_ref
+from certbuild.text.paragraphs import (
+    Paragraph,
+    ParsedText,
+    TextFormatError,
+    parse_paragraphs,
+)
 
 
 def insert_documents(conn: sqlite3.Connection, documents: list[Source]) -> None:
@@ -179,13 +185,21 @@ def check_text_format(data_dir: Path) -> list[str]:
     return parse_texts(load_provisions(data_dir))[1]
 
 
+def _figure_key(p: Paragraph) -> str | None:
+    ref = figure_ref(p.text) if p.kind == "figure" else None
+    return ref[0] if ref else None
+
+
 def _insert_paragraphs(
-    conn: sqlite3.Connection, pv_id: int, parsed: ParsedText
+    conn: sqlite3.Connection, doc_id: int, pv_id: int, parsed: ParsedText
 ) -> None:
+    """A figure row points at its document's figure (checked to exist by
+    certbuild.figures before any insert)."""
     conn.executemany(
         "INSERT INTO provision_paragraphs "
         "(provision_version_id, seq, depth, label, path, section, heading, kind, "
-        "text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "text, figure_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, "
+        "(SELECT id FROM figures WHERE document_id = ? AND figure_key = ?))",
         [
             (
                 pv_id,
@@ -197,6 +211,8 @@ def _insert_paragraphs(
                 int(p.heading),
                 p.kind,
                 p.text,
+                doc_id,
+                _figure_key(p),
             )
             for p in parsed.paragraphs
         ],
@@ -333,7 +349,7 @@ def _insert_provision(
             if v["text"] is None:
                 continue
             parsed = texts[v["text"]]
-            _insert_paragraphs(conn, pv_id, parsed)
+            _insert_paragraphs(conn, doc_id, pv_id, parsed)
             if same_as is None:  # an alias is counted as its target
                 stats.structured += parsed.structured
                 stats.flat += not parsed.structured

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 
 # Bump on every change to the SQLite contract. Consumers require an exact match.
-SCHEMA_VERSION = 17
+SCHEMA_VERSION = 18
 
 
 SCHEMA_SQL = """
@@ -119,6 +119,30 @@ CREATE INDEX idx_pv_revision ON provision_versions (revision_id);
 CREATE UNIQUE INDEX idx_pv_printed_number ON provision_versions
     (document_id, revision_id, number) WHERE deleted = 0;
 
+-- A document's figures, with their bytes (docs/SQLITE.md §Figures). A figure
+-- row of provision_paragraphs places one; `figure_key` is the id its figure
+-- line names (the first 16 hex digits of sha256).
+CREATE TABLE figures (
+    id               INTEGER PRIMARY KEY,
+    document_id      INTEGER NOT NULL REFERENCES documents(id),
+    figure_key       TEXT NOT NULL
+                     CHECK (length(figure_key) = 16
+                            AND figure_key NOT GLOB '*[^0-9a-f]*'),
+    media_type       TEXT NOT NULL
+                     CHECK (media_type IN ('image/png', 'image/gif', 'image/jpeg')),
+    width            INTEGER NOT NULL CHECK (width > 0),
+    height           INTEGER NOT NULL CHECK (height > 0),
+    sha256           TEXT NOT NULL
+                     CHECK (length(sha256) = 64
+                            AND substr(sha256, 1, 16) = figure_key),
+    source_url       TEXT NOT NULL,
+    source_locator   TEXT NOT NULL,
+    provenance       TEXT NOT NULL CHECK (provenance IN ('scraped', 'ocr')),
+    provenance_notes TEXT,
+    data             BLOB NOT NULL CHECK (length(data) > 0),
+    UNIQUE (document_id, figure_key)
+) STRICT;
+
 -- A version's text split into blocks (docs/DATA_FORMAT.md §Text format). Every version
 -- that has text has rows; a flat (single-line) text is one unlabelled row.
 CREATE TABLE provision_paragraphs (
@@ -134,14 +158,19 @@ CREATE TABLE provision_paragraphs (
     -- line), with the markup kept in `text` (docs/DATA_FORMAT.md §Tables).
     -- 'formula': a display formula line, `$$ … $$` kept in `text`
     -- (docs/DATA_FORMAT.md §Inline markup).
-    kind                 TEXT NOT NULL CHECK (kind IN ('text', 'table', 'formula')),
+    -- 'figure': a figure line, `[[figure <id>]] Caption` kept in `text`;
+    -- `figure_id` is the figure it places (docs/DATA_FORMAT.md §Figures).
+    kind                 TEXT NOT NULL
+                         CHECK (kind IN ('text', 'table', 'formula', 'figure')),
     text                 TEXT NOT NULL,
+    figure_id            INTEGER REFERENCES figures(id),
     UNIQUE (provision_version_id, seq),
     CHECK ((depth = 0) = (path IS NULL)),
     CHECK (label IS NULL OR depth >= 1),
     -- A heading row opens a section: top level, unlabelled, naming it.
     CHECK (heading = 0 OR (depth = 0 AND label IS NULL AND section IS NOT NULL)),
     CHECK (kind = 'text' OR (label IS NULL AND heading = 0)),
+    CHECK ((kind = 'figure') = (figure_id IS NOT NULL)),
     -- Inside a section, paths carry the section number: 'G23.3(a)(1)'.
     CHECK (path IS NULL OR section IS NULL
            OR substr(path, 1, length(section) + 1) = section || '(')

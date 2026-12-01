@@ -78,6 +78,28 @@ class TestContract:
                     "UPDATE document_revisions SET effective_date = '1970-13-01'"
                 )
 
+    def test_db_rejects_figure_row_without_figure(self, db: Path) -> None:
+        with sqlite3.connect(db) as conn:
+            (pv,) = conn.execute("SELECT id FROM provision_versions").fetchone()
+            with pytest.raises(sqlite3.IntegrityError):
+                conn.execute(
+                    "INSERT INTO provision_paragraphs (provision_version_id, seq, "
+                    "depth, heading, kind, text) VALUES (?, 99, 0, 0, 'figure', 'x')",
+                    (pv,),
+                )
+
+    def test_db_rejects_figure_key_not_from_sha(self, db: Path) -> None:
+        with sqlite3.connect(db) as conn:
+            (doc,) = conn.execute("SELECT id FROM documents").fetchone()
+            with pytest.raises(sqlite3.IntegrityError):
+                conn.execute(
+                    "INSERT INTO figures (document_id, figure_key, media_type, "
+                    "width, height, sha256, source_url, source_locator, "
+                    "provenance, data) VALUES (?, ?, 'image/png', 1, 1, ?, "
+                    "'https://x', 'p.1', 'scraped', x'00')",
+                    (doc, "0" * 16, "1" * 64),
+                )
+
     def test_categories_are_per_tcb(self, tmp_path: Path) -> None:
         # One model, validated by a second regulator that states another
         # category: each TCB keeps what its own TCDS says.

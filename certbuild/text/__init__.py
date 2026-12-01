@@ -6,7 +6,15 @@ pins them; don't rename or drop one without changing tools/ too.
 """
 
 from certbuild.text.labels import SECTION_HEADING_RE, heading_section, label_values
-from certbuild.text.markup import FORMULA_MARK, formula_body, inline_error, strip_inline
+from certbuild.text.markup import (
+    FIGURE_MARK,
+    FIGURE_RE,
+    FORMULA_MARK,
+    figure_ref,
+    formula_body,
+    inline_error,
+    strip_inline,
+)
 from certbuild.text.tables import (
     TABLE_CLOSE,
     TABLE_OPEN,
@@ -26,6 +34,8 @@ from certbuild.text.paragraphs import (
 from certbuild.text.flat import flatten_text, plain_text
 
 __all__ = [
+    "FIGURE_MARK",
+    "FIGURE_RE",
     "FORMULA_MARK",
     "Paragraph",
     "ParsedText",
@@ -35,6 +45,7 @@ __all__ = [
     "TABLE_ROW_SEP",
     "TableCell",
     "TextFormatError",
+    "figure_ref",
     "flatten_text",
     "formula_body",
     "heading_section",

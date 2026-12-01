@@ -14,6 +14,7 @@ from typing import Any, TypedDict
 
 from certbuild.aircraft import ParagraphRefStats
 from certbuild.citations import CitationStats, citation_report
+from certbuild.figures import figure_report
 from certbuild.ddl import SCHEMA_VERSION
 from certbuild.provisions import TextStats
 from certbuild.relations import RelationStats, relation_report
@@ -171,6 +172,7 @@ class BuildReport(TypedDict):
     coverage: Coverage
     citations: dict[str, Any]
     relations: dict[str, Any]
+    figures: dict[str, Any]
     promotion: dict[str, Any]
     source_checks: dict[str, Any]
     git_dirty: bool | None
@@ -255,6 +257,7 @@ def build_report(
         "coverage": coverage_report(conn),
         "citations": citation_report(conn, citation_stats),
         "relations": relation_report(conn, relation_stats),
+        "figures": figure_report(conn),
         "promotion": promotion,
         # Null for a document no upstream check covers.
         "source_checks": {**dict.fromkeys(documents), **source_checks},

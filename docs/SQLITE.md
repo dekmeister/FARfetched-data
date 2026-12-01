@@ -24,7 +24,7 @@ read-only and check the contract version:
 ```python
 import sqlite3
 
-SUPPORTED_SCHEMA = 7
+SUPPORTED_SCHEMA = 18
 
 conn = sqlite3.connect("file:cert_basis.sqlite?mode=ro", uri=True)
 conn.execute("PRAGMA foreign_keys = ON")
@@ -34,14 +34,15 @@ if conn.execute("PRAGMA user_version").fetchone()[0] != SUPPORTED_SCHEMA:
 
 ## Tables
 
-`build.py` compiles the JSON into 28 tables plus one view. Every table but the
+`build.py` compiles the JSON into 33 tables (two of them FTS5 virtual
+tables) plus one view. Every table but the
 FTS5 virtual tables is `STRICT`; every date column is `TEXT` with `CHECK (date(x) IS x)`; every
 UNIQUE key is over NOT NULL columns. The authoritative DDL is `SCHEMA_SQL`
 in [certbuild/ddl.py](../certbuild/ddl.py).
 
 ### Contract metadata
 
-`PRAGMA user_version` is the schema version (currently **14**). It is bumped
+`PRAGMA user_version` is the schema version (currently **18**). It is bumped
 on every contract change, and consumers should refuse a DB whose version
 they don't know (see [SCHEMA_HISTORY.md](SCHEMA_HISTORY.md)). `build_info`
 is a single row: `schema_version`, `git_sha` of the data repo at build time
@@ -107,6 +108,14 @@ lines and still read every word.
 `kind` is `formula` for a display formula line (rule 9: a whole line
 `$$ … $$`), with the `$$` marks kept in `text`. A formula row is unlabelled
 and carries the path of the item it belongs to.
+`kind` is `figure` for a figure line (rule 10: `[[figure <id>]]`, optionally
+followed by the caption), with the line kept in `text` and `figure_id`
+pointing at the image in `figures` (see [Figures](#figures)); `figure_id` is
+NULL on every other row (a CHECK). A figure row is unlabelled and carries
+the path of the item it belongs to. A consumer shows the image where the row
+stands, with the caption (the words after the mark) under it; one that
+can't show images shows the caption and a link to `figures.source_url`.
+A figure-only provision is one figure row.
 Any `text` (formula, table row or ordinary block) may hold the
 [inline markup](DATA_FORMAT.md#inline-markup) `_{…}` (subscript) and `^{…}`
 (superscript). A consumer that shows text renders them (as `<sub>`/`<sup>`)
@@ -119,6 +128,22 @@ generated: real regulations skip and repeat them.
 
 `version_actions` — rulemaking actions per provision version, ordered by
 `seq`.
+
+### Figures
+
+`figures` — one row per image of a document, from
+`data/figures/{issuer}/{document}/` ([Figures](DATA_FORMAT.md#figures)):
+`(document_id, figure_key, media_type, width, height, sha256, source_url,
+source_locator, provenance, provenance_notes, data)`. `data` is the image
+file's bytes (a BLOB: PNG, GIF or JPEG as `media_type` says), so the DB
+stays one file. `figure_key` is the id figure lines name, the first 16 hex
+digits of `sha256` (a CHECK), unique per document. A figure every amendment
+prints unchanged is one row, placed by a figure row in each version.
+`width`/`height` are pixels; `source_locator` says where in the source
+(`<file> p.<page> bbox …` for a region cut from a PDF page, or the image
+URL). A consumer serves `data` with `media_type` and credits `source_url`
+as it does for text. The report's `figures` section counts figures, figure
+rows and bytes per document.
 
 ### Aircraft / TCB tables
 

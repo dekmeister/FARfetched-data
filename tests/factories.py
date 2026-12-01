@@ -8,8 +8,11 @@ and every test picks it up. Test files bind their own defaults with
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
+import struct
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -394,3 +397,71 @@ def stage_relations(data: Path, sources: list[Record]) -> None:
         path = data / "relations" / s["issuer"].lower() / f"{s['slug']}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(s))
+
+
+# ---------------------------------------------------------------------------
+# figures/{issuer}/{document}/_figures.json and its images
+
+
+def png(width: int = 2, height: int = 1, shade: int = 0) -> bytes:
+    """A valid greyscale PNG; `shade` varies the bytes (and so the id)."""
+
+    def chunk(kind: bytes, body: bytes) -> bytes:
+        crc = zlib.crc32(kind + body) & 0xFFFFFFFF
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0)
+    raw = b"".join(b"\x00" + bytes([shade % 256]) * width for _ in range(height))
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
+
+
+def figure_id(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def figure_entry(
+    data: bytes, *, width: int | None = None, height: int | None = None, **extra: Any
+) -> Record:
+    """A manifest entry for `data`; the size defaults to the PNG header's."""
+    w, h = struct.unpack(">II", data[16:24])
+    digest = hashlib.sha256(data).hexdigest()
+    return {
+        "id": digest[:16],
+        "media_type": "image/png",
+        "width": w if width is None else width,
+        "height": h if height is None else height,
+        "sha256": digest,
+        "source_url": "https://example.org/source.pdf",
+        "source_locator": "source.pdf p.1 bbox 0,0,10,10",
+        "provenance": {"source": "scraped"},
+        **extra,
+    }
+
+
+def stage_figures(
+    data: Path,
+    issuer: str,
+    document: str,
+    images: list[bytes],
+    entries: list[Record] | None = None,
+) -> Path:
+    """Write images and their manifest at figures/{issuer}/{document}/;
+    return that folder."""
+    folder = data / "figures" / issuer.lower() / document
+    folder.mkdir(parents=True, exist_ok=True)
+    for img in images:
+        (folder / f"{figure_id(img)}.png").write_bytes(img)
+    manifest = {
+        "issuer": issuer,
+        "document": document,
+        "figures": entries
+        if entries is not None
+        else [figure_entry(i) for i in images],
+    }
+    (folder / "_figures.json").write_text(json.dumps(manifest))
+    return folder

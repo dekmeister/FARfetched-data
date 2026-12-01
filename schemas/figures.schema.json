@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DEK-DEBIAN/FARfetched-data/schemas/figures.schema.json",
+  "title": "Figure manifest",
+  "description": "Every figure (image) of one document, as cut from its source. Lives at figures/{issuer}/{document}/_figures.json, next to the image files {id}.{ext}. Provision texts place a figure with a figure line `[[figure <id>]]` (docs/DATA_FORMAT.md §Figures).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issuer", "document", "figures"],
+  "properties": {
+    "issuer": { "$ref": "common.schema.json#/$defs/issuer" },
+    "document": { "$ref": "common.schema.json#/$defs/slug" },
+    "figures": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/figure" }
+    }
+  },
+  "$defs": {
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "media_type",
+        "width",
+        "height",
+        "sha256",
+        "source_url",
+        "source_locator",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "description": "The first 16 hex digits of `sha256`; the file is {id}.{ext}.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "media_type": { "enum": ["image/png", "image/gif", "image/jpeg"] },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "source_url": {
+          "description": "The source the figure was cut from: the PDF, or the image itself when the source serves it as a file.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://[^\\s/]+\\S*$"
+        },
+        "source_locator": {
+          "description": "Where in the source: `<file> p.<page> bbox <x0>,<y0>,<x1>,<y1>` (PDF points, top-left origin) for a region, or the image URL as printed in the page for a downloaded image.",
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}

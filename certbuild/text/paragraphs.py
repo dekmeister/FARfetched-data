@@ -17,7 +17,13 @@ from certbuild.text.labels import (
     heading_section,
     label_values,
 )
-from certbuild.text.markup import FORMULA_MARK, formula_body, inline_error
+from certbuild.text.markup import (
+    FIGURE_MARK,
+    FORMULA_MARK,
+    figure_ref,
+    formula_body,
+    inline_error,
+)
 from certbuild.text.tables import (
     TABLE_CLOSE,
     TableCell,
@@ -49,7 +55,7 @@ class Paragraph:
     text: str  # '' for a label-only block
     section: str | None = None  # 'F23.2' under a section heading, else None
     heading: bool = False  # the block is the section heading itself
-    kind: str = "text"  # 'table' for a line of a table block; 'formula'
+    kind: str = "text"  # 'table' for a line of a table block; 'formula'; 'figure'
 
 
 @dataclass(frozen=True)
@@ -158,7 +164,9 @@ def _lines(text: str) -> list[tuple[int, str]]:
 
 
 def _flat(n: int, raw: str) -> ParsedText:
-    """A single-line text: one unlabelled paragraph, no layout markup."""
+    """A single-line text: one unlabelled paragraph, no layout markup. The
+    one exception is a text that is a single figure line (a figure-only
+    provision): one unlabelled figure paragraph."""
     if raw[0].isspace():
         raise TextFormatError(n, "a single-line text must not be indented")
     if TABLE_TOKEN_RE.search(raw) or is_table_row(raw):
@@ -167,7 +175,14 @@ def _flat(n: int, raw: str) -> ParsedText:
         raise TextFormatError(n, "`$$` in a single-line text")
     if err := inline_error(raw):
         raise TextFormatError(n, err)
+    if figure_ref(raw) is not None:
+        return ParsedText((Paragraph(0, 0, None, None, raw, kind="figure"),), False, 0)
+    if FIGURE_MARK in raw:
+        raise TextFormatError(n, _FIGURE_MISPLACED)
     return ParsedText((Paragraph(0, 0, None, None, raw),), False, 0)
+
+
+_FIGURE_MISPLACED = "`[[figure` outside a figure line (a whole line `[[figure <id>]]`)"
 
 
 @dataclass
@@ -183,7 +198,8 @@ class _Parser:
     """A structured (multi-line) text, read one line at a time.
 
     Each kind of line has its own method: a line of a table block, a section
-    heading, a labelled line, and an unlabelled one (text or a formula).
+    heading, a labelled line, and an unlabelled one (text, a formula or a
+    figure).
     `line` runs the checks every line shares and picks the method; a new
     kind of line is a new branch there plus its own method.
     """
@@ -209,6 +225,12 @@ class _Parser:
             raise TextFormatError(
                 n, "`$$` outside a formula line (a whole line `$$ … $$`)"
             )
+        figure = figure_ref(content) is not None
+        if FIGURE_MARK in content and (self.table is not None or not figure):
+            raise TextFormatError(n, _FIGURE_MISPLACED)
+        if figure:
+            self._unlabelled(content, indent, "figure")
+            return
         opening = TABLE_OPEN_RE.match(content)
         if self.table is not None or opening:
             self._table_line(n, content, indent, opening)

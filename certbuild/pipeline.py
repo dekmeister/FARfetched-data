@@ -18,6 +18,7 @@ from certbuild.citations import CitationStats
 from certbuild.ddl import SCHEMA_SQL, SCHEMA_VERSION
 from certbuild.deviations import check_deviation_paths, insert_deviations
 from certbuild.errors import BuildError
+from certbuild.figures import check_figures, insert_figures
 from certbuild.lookups import seed_lookups
 from certbuild.relations import (
     RelationStats,
@@ -90,11 +91,12 @@ class Sources:
     texts: dict[str, ParsedText]  # every version text, parsed
     deviations: list[Source]
     relations: list[Source]
+    figures: list[Source]  # the figure manifests
 
 
 def load_checked(data_dir: Path) -> Sources:
     """Every check that needs no DB: the schemas, then file paths, text
-    layout and grouping style. Raise BuildError listing every fault of the first stage that
+    layout and grouping style, then figures. Raise BuildError listing every fault of the first stage that
     fails.
 
     `check()` (--check) and `build()` both run exactly this, so --check
@@ -109,6 +111,9 @@ def load_checked(data_dir: Path) -> Sources:
         + text_errors
         + check_groupings(files.provisions)
     )
+    _raise_if(
+        check_figures(data_dir, files.figures, files.documents, files.provisions, texts)
+    )
     return Sources(
         files.documents,
         files.provisions,
@@ -116,6 +121,7 @@ def load_checked(data_dir: Path) -> Sources:
         texts,
         files.deviations,
         files.relations,
+        files.figures,
     )
 
 
@@ -142,6 +148,7 @@ def _fill(conn: sqlite3.Connection, src: Sources, data_dir: Path) -> BuildReport
     )
     seed_lookups(conn)
     insert_documents(conn, src.documents)
+    insert_figures(conn, src.figures)
     text_stats, errors = insert_provisions(conn, src.provisions, src.texts)
     _raise_if(errors)
     _raise_if(number_clashes(conn))

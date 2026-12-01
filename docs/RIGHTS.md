@@ -39,6 +39,14 @@ has a similar footer: "© EASA, 2024. All rights reserved." These may be templat
 wording on quality forms, but that is a guess. Needed: confirm that the general permission
 covers Certification Specifications and TCDS, or ask EASA.
 
+**Figures.** Since schema v18, `data/figures/` holds images cut from the same
+publications: regions rendered from the PDFs, and the image files the FAA's web
+sources serve. They are part of the publication as much as its text, so the
+table above applies to them unchanged. The maintainer decided on 2026-12-01 to
+publish NATO figures on the same footing as NATO text, so the NATO question
+above now covers both. Each figure records its `source_url` and where in the
+source it was cut (`source_locator`).
+
 **Attribution.** EASA's condition is that the source is acknowledged.
 `data/NOTICE` does this for the dataset, and each version has a `source_url`. Whether
 that is enough on the app's pages has not been reviewed.

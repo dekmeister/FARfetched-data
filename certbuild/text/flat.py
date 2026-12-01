@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from certbuild.text.markup import FORMULA_MARK, strip_inline
+from certbuild.text.markup import FORMULA_MARK, strip_figures, strip_inline
 from certbuild.text.tables import (
     TABLE_CLOSE,
     TABLE_OPEN,
@@ -48,8 +48,9 @@ _PLAIN_MARKUP = frozenset(
 def plain_text(text: str) -> str:
     """The words of `text` (laid out or flat) with markup removed: table
     markup (`{|`, `|}`, `|-`, cell delimiters and spans), sub/superscripts
-    (`V_{A}` → `VA`) and formula marks (`$$ x $$` → `x`). For comparing
+    (`V_{A}` → `VA`), formula marks (`$$ x $$` → `x`) and figure marks
+    (`[[figure <id>]] Caption` → `Caption`). For comparing
     wording across layouts, never for display. (A lone `!` or `|` outside a
     table, which only OCR junk has, goes too.)"""
-    flat = _PLAIN_SPAN_RE.sub(" ", strip_inline(flatten_text(text)))
+    flat = _PLAIN_SPAN_RE.sub(" ", strip_inline(strip_figures(flatten_text(text))))
     return " ".join(w for w in flat.split() if w not in _PLAIN_MARKUP)
