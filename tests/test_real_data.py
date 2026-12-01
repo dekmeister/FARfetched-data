@@ -38,6 +38,7 @@ class TestRealDataBuild:
             "issuers",
             "documents",
             "document_revisions",
+            "figures",
             "provisions",
             "provision_versions",
             "provision_paragraphs",
