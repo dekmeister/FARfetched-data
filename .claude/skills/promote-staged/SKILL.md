@@ -49,6 +49,7 @@ uv run python $D/delta.py > $S/delta.jsonl 2> $S/delta_summary.txt
 uv run python -m tools.s03_promote.promote --dry-run </dev/null > $S/dry_docs.txt 2>&1
 uv run python -m tools.s03_promote.promote --aircraft --dry-run </dev/null > $S/dry_aircraft.txt 2>&1
 uv run python -m tools.s03_promote.promote --deviations --dry-run </dev/null > $S/dry_deviations.txt 2>&1
+uv run python -m tools.s03_promote.promote --figures --dry-run </dev/null > $S/dry_figures.txt 2>&1
 ```
 
 If `delta.py` reports `0 files that would change`, **stop**. Tell the user
@@ -79,6 +80,12 @@ is the cached listing, not the PDF: for FAA the DRS listing entry
 (`input/cache/drs/deviations/{type}/pNNNN.json`, matched by docUniqueId), for
 EASA the detail page (`input/cache/easa_deviations/detail/{key}.html`). See
 `listing.py`.
+
+**Figures** (`data/figures/{issuer}/{document}/`, docs/DATA_FORMAT.md
+§Figures) are images, not text: `delta.py` doesn't see them. A word hunk that
+only adds or moves a `[[figure <id>]]` line is a figure change. Check figures
+separately (step 2d); a reader looks at each **new** figure (an id not in
+data/, listed as `NEW` in `dry_figures.txt`), never at text describing it.
 
 The dry runs flag `VERSIONS n → m` (also in
 `tools/out/reports/promote_version_counts.tsv`). Each one needs a reason (a
@@ -157,6 +164,17 @@ items (by designator for versions, by file for aircraft) and makes those
 items must-read. A confirmed one is a blocker for its file. Hits that are
 plainly expected (e.g. `regulation-no-refs` on a Part with no document in
 data/) can be noted and dismissed without reading.
+
+**d. Figures.** By script: every staged figure line names an image in its
+document's staged `_figures.json`, every image's SHA-256 and header size
+match its entry, and each `source_locator` names a page the source PDF has
+(`pdfinfo`). The build in 2b checks the first two again. Then for each new
+figure, render its source page (`pdftoppm -r 60 -f N -l N`) and give a
+reader both images and the provision's text around the figure line, asking:
+is the crop the whole figure (no part cut off, no body text or neighbouring
+figure inside), and is it where the text needs it? Log a crop that cuts the
+figure or swallows text as `major`; one in the wrong paragraph as
+`blocker`. Budget about 1.5k tokens per figure.
 
 ## 3. Plan the reading, within a budget
 
@@ -272,7 +290,16 @@ uv run python -m tools.s03_promote.promote --aircraft --staged $S/approved/aircr
     --accept <relpath> ... </dev/null
 uv run python -m tools.s03_promote.promote --deviations --staged $S/approved/deviations \
     --accept <relpath> ... </dev/null
+uv run python -m tools.s03_promote.promote --figures --staged $S/approved/figures \
+    --accept <issuer>/<document>/_figures.json </dev/null
 ```
+
+Figures go with their documents. The build fails both on a figure line whose
+image isn't in data/figures/ and on a listed image no figure line places, so
+the approved `figures/{issuer}/{document}/` folder must match the approved
+provisions: start from the staged folder, and for every figure that only a
+held-back file places (and data/ doesn't place already), drop its image and
+its `_figures.json` entry from the approved copy.
 
 `--accept` paths are relative to `data/documents/` (or `data/aircraft/`,
 `data/deviations/`), one per changed file. New files need no `--accept`. The orphan list from a run
@@ -285,6 +312,7 @@ Afterwards:
 uv run python build.py                        # must pass, zero unresolved
 uv run python -m tools.s03_promote.promote --dry-run </dev/null   # only held-back files left
 uv run python -m tools.s03_promote.promote --deviations --dry-run </dev/null   # likewise
+uv run python -m tools.s03_promote.promote --figures --dry-run </dev/null   # likewise
 ```
 
 ## 6. Log and report

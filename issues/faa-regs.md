@@ -102,7 +102,8 @@ and fix the amendment cite.
 
 ### FAA-10. `TEXT MISSING` that DRS cannot supply
 
-- §G25.1@25-141 (figure only).
+- §G25.1@25-141: DRS's "Appendix G--Reserved" stub with no text; not in
+  data/ (no version is emitted for it).
 - Part 36 Appendix C@36-24 (no DRS text; the version is dropped by the
   deletion rule).
 
@@ -185,6 +186,22 @@ version pair then differs in markup as well as words.
 **To close:** decide whether a first row of all-text cells over numeric rows
 may be marked a header, or leave it.
 
+### FAA-35. Figure images that can't be fetched or placed
+
+FAA figures are DRS/eCFR images fetched from the Internet Archive
+(tools/s00_docs/FAA_REGS.md §Figures). Left, listed in
+`incomplete_faa_{part}.tsv`:
+
+- `figure_not_fetched` (no snapshot): §25.831@25-89 (`0.D68`) and §26.35@26-7
+  (`0.D58`, `0.33FC`). Two more missing images, eCFR graphics of a 2024 rule
+  (`er27au24.002/.003.gif`), belong to no emitted version
+  (`tools/out/reports/fetch_figures_faa.tsv`).
+- `figure_in_table`: an image inside a table cell is dropped so the table
+  keeps its structure (none in the current tree).
+
+**To close:** another copy of each image (FR `img.federalregister.gov`
+links where the DRS page has one), fetched into the cache by URL.
+
 ### FAA-33. Plain-text (dash-ruled) DRS tables are flattened into prose
 
 Some rgl-era DRS records give a table as preformatted text, not `<table>`: a
@@ -208,19 +225,6 @@ A `--redo --offline` re-extract (2026-11-07) stages both as `deleted: true`
 (`is_removed_doc`), not from tables.
 
 **To close:** review which is right and promote separately.
-
-### FAA-28. Appendices A and B to Part 25 are image-only in DRS
-
-DRS has A25@25-0 and B25@25-0 only as scanned images (`EC28SE91.050`-`.054`
-for A25) with no text, so both are `TEXT MISSING`. Until 2026-11-08 the
-extractor wrongly took the trailing eCFR `<script type="application/json">`
-metadata as their text (and appended it to 25.1707@25-123); that is fixed
-(`_html_to_text` drops `<script>`/`<style>`), so the gap now shows honestly.
-
-**To close:** fetch the images (the `img.federalregister.gov` URLs are in the
-cached DRS doc under `input/cache/drs/far_doc/`), transcribe them, and add a
-`text.tsv` `replace_text` row per appendix with the images as evidence. Check
-whether eCFR has a text rendering of either appendix before transcribing.
 
 ### FAA-29. Part 23 from 23-64: aircraft not yet restaged against `23-amdt64`
 

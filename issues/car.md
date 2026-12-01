@@ -229,3 +229,16 @@ lists (baselines) or writes nothing for the rest (amendments). Found
 override table, since regs.csv is a gitignored local file). Then re-extract,
 re-emit, and check TCDS resolution for CAR 3 dates between 3-3 and 3-5.
 
+### CAR-15. Figures are not cut from the scans
+
+CAR 3's figures (V-n diagrams, Fig. 3-1, 3-2 …) are on the scanned pages;
+OCR turns them into junk or splices their labels into sentences (`caps-run`,
+`gibberish`, `figure-caption` scan checks). The figure pipeline (parent
+docs/DATA_FORMAT.md §Figures) finds figures in born-digital PDFs only, and a
+`tools/overrides/figures.tsv` row needs a `source_url`, which CAR versions
+don't have (`source_url: null`).
+
+**To close:** decide what a CAR figure cites (the scan's catalogue entry);
+then find regions from the OCR word boxes (page areas with no reliable
+words next to a `FIG.` caption) or write figures.tsv rows, and drop the
+junk lines inside each region.

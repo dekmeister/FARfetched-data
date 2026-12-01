@@ -42,8 +42,13 @@ rest only if wanted.
 Book 1's tables are rebuilt (geometry or transcribed rows; NATO_USAR.md
 §Tables). Left:
 
-- Figures aren't in the text layer: the flight envelope under `333`,
-  Appendix K Figure 1 (Appendix K is 27,000 characters of running text).
+- Figures are placed by `tools/overrides/figures.tsv` rows (the 333 flight
+  envelope, the 349 and Ed. 1 Appendix D formula images, the U1733 knob
+  shapes, Appendix K Figures 1-2). Not placed: the Ed. 1 risk matrix
+  (p. 201), the K-factor and rolling-moment formula images (Ed. 1
+  pp. 177-178, Ed. B pp. 217-218) and the Ed. 1 safe-life material table
+  (p. 179): no provision text holds their lead-in sentences, so their pages
+  aren't in data/.
 - One version is `flat-failed`: Ed. 1 Appendix G. It isn't a table: G.3
   prints doubled labels (`(a) (I) UAV Maintenance Manual or section`,
   `(b) (II) Ground segment …`), which break the label sequence.

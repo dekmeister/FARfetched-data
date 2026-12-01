@@ -18,7 +18,10 @@ subsection intros (`4.1 Operational usage.` + several paragraphs) sit under
 headings with children. They are reported `grouping_text` (37–139 per
 edition) and dropped. 516D TABLE IV and XVI are in this text; they can be
 read with the 516 table list (tools/s00_docs/DOD_HDBK.md §Tables) once it
-is kept.
+is kept, and so are 516D FIGURE 5 (human coordinate system, the 9.5 intro,
+p. 570) and FIGURE 6 (CS&S reference architecture, the section 15 intro,
+p. 699): a `tools/overrides/figures.tsv` row can place each once its text
+is kept. FIGURES 1-4 are placed (9.1.2, 9.3.4.1).
 
 **To close:** a grouping-level text field (contract change).
 

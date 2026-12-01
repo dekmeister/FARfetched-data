@@ -134,12 +134,13 @@ Also DOD-4.
 
 **To close:** a format decision (contract change).
 
-### TEXT-14. Figures have no representation
+### TEXT-17. Figure captions a row restores run on into the text
 
-The format can hold text, tables and formulas but not a figure. A reader
-reported this on CS 25.331 (GitHub #3, "Figure has not been incorporated").
-192 of 11,868 distinct texts mention a figure by number (2026-11-08, pattern
-match), and nothing tells a reader whether the figure itself is available.
+A `tools/overrides/figures.tsv` row with a `caption` puts back a caption the
+text layer lost (516D FIGURES 3-4). Layout gives the figure mark a line of
+its own, but the caption is ordinary text after it, so it shares a line with
+the words that follow (`FIGURE 4. Position light … plane. Standard: …`).
 
-**To close:** a format decision: an explicit "figure not reproduced" marker
-linking to the source page, or stored images (contract change).
+**To close:** carry captions on the figure line (`[[figure <id>]] Caption`,
+which the format allows) through layout: structure.py would need to know
+where a caption ends in flat text, e.g. a caption mark in tools only.

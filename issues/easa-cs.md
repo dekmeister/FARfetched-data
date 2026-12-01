@@ -49,23 +49,6 @@ It gives two versions (added at 27, removed at 28).
 
 ## Missing or wrong text
 
-### EASA-5. Appendix I to CS-23 has no text layer
-
-Figures only, in every issue; its versions are `TEXT MISSING`.
-
-**To close:** none from the PDFs; a transcription source would be needed.
-
-### EASA-25. Appendix A to CS-25 has no text layer
-
-Figure 1 (basic landing gear dimension data) and the landing-attitude figures
-are images in every issue (CS25-28 pp. 1265–1269), so its versions are `TEXT
-MISSING`: CS25-0, plus CS25-4 and CS25-28, where the manifest says it was
-amended (Amdt 4 change information; Amdt 28 "Editorial correction"). Reported
-as GitHub #28. The FAA counterpart is FAA-28.
-
-**To close:** none from the PDFs. A description of the figures would not be
-the regulation's words; leave it unless EASA publishes a text version.
-
 ### EASA-21. CS-29 Appendix B at Amdt 11 has no `IV.` heading
 
 The CS29-11 PDF prints `III. Trim` and then `(a) General. The helicopter must
@@ -113,15 +96,6 @@ renumber, or a note), and teach `tcds_refs` the `25J…` form.
 E.g. "Emergency Landing Conditions" at the end of 25.519. Cosmetic.
 
 **To close:** a heading rule for CS25-0, or accept it.
-
-### EASA-18. Chart labels are read into the text
-
-Bare numbers in the page body are kept (they are table cells and formula
-parts), so chart axis numbers come through with their axis labels: CS 23.1443
-(LPM chart), 23.441 (rudder force), A23 figures A1-A7.
-
-**To close:** drop text inside figure areas (no ruling-line table, many short
-numeric lines), or override rows.
 
 ### EASA-20. Collapsed spurious versions keep the older text
 
