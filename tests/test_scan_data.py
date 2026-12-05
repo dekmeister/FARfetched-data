@@ -106,6 +106,15 @@ CASES = [
         "the V-n diagram of Fig. 3-1.",
     ),
     (
+        "caption-runon",
+        "text",
+        "DOD",
+        "[[figure 2f17b4b034706787]]\nFIGURE 4. Light in the vertical plane. "
+        "Standard: Position lights meet the following:",
+        "[[figure 2f17b4b034706787]]\nFIGURE 4. Light in the vertical plane.\n"
+        "Standard: Position lights meet the following:",
+    ),
+    (
         "caps-run",
         "text",
         "CAA",

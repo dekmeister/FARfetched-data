@@ -141,6 +141,10 @@ text layer lost (516D FIGURES 3-4). Layout gives the figure mark a line of
 its own, but the caption is ordinary text after it, so it shares a line with
 the words that follow (`FIGURE 4. Position light … plane. Standard: …`).
 
+The two known cases (516D 9.3.4.1 FIGURE 4, 9.1.2 FIGURE 2) have
+`break_before` rows in `tools/overrides/text.tsv` (F-20261205-03). The scan
+check `caption-runon` (scripts/scan_checks.py) finds new ones.
+
 **To close:** carry captions on the figure line (`[[figure <id>]] Caption`,
 which the format allows) through layout: structure.py would need to know
 where a caption ends in flat text, e.g. a caption mark in tools only.

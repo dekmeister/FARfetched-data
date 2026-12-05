@@ -246,6 +246,36 @@ def figure_caption(f: Field, _: Context) -> Iterable[Hit]:
     return finditer(_CAPTION_RE, prose(f.value), 1)
 
 
+# A caption line by a figure line: its number, then the caption words.
+_CAPTION_LINE_RE = re.compile(
+    r"^(?:\[\[figure [0-9a-f]{16}\]\] )?"
+    r"(?:FIGURE|Figure|FIG\.|Fig\.)\s*[A-Z]?\d+(?:[-–.]\d+)?\s*[.:–—-]\s+"
+)
+# After the caption's first sentence, another one of three or more words.
+_RUNON_RE = re.compile(
+    r"(?<![ (]vs\.)(?<![ (]No\.)(?<![ (]Fig\.)(?<=[a-z0-9)][.])"
+    r" ([A-Z][a-z]+:?(?: \S+){2,})"
+)
+
+
+def caption_runon(f: Field, _: Context) -> Iterable[Hit]:
+    """A figure caption with the next paragraph run onto its line
+    (F-20261205-03: `FIGURE 4. Position light intensity distribution in the
+    vertical plane. Standard: Position lights meet …`). Looks at a figure
+    line's own caption and at a caption line right after a figure line."""
+    lines = [ln.strip() for ln in f.value.split("\n")]
+    for i, line in enumerate(lines):
+        if not line.startswith("[[figure "):
+            continue
+        for cand in (line, lines[i + 1] if i + 1 < len(lines) else ""):
+            m = _CAPTION_LINE_RE.match(cand)
+            if m is None:
+                continue
+            rest = _RUNON_RE.search(cand, m.end())
+            if rest is not None:
+                yield hit(cand, rest, 1)
+
+
 _CAPS_WORD = r"[A-Z][A-Z'’&]+[,;:]?"
 _CAPS_RUN_RE = re.compile(rf"\b{_CAPS_WORD}(?:[ \-]+{_CAPS_WORD}){{3,}}\b")
 _LONG_CAPS_RE = re.compile(r"[A-Z]{5,}")
@@ -567,6 +597,13 @@ CHECKS: tuple[Check, ...] = (
         "#20, EASA-18",
         "a caption in running text",
         figure_caption,
+    ),
+    Check(
+        "caption-runon",
+        TEXT,
+        "F-20261205-03",
+        "the next paragraph run onto a figure caption",
+        caption_runon,
     ),
     Check("caps-run", TEXT, "#2, CAR-3", "four or more words in capitals", caps_run),
     Check(
