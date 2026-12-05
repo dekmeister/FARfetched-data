@@ -593,3 +593,590 @@ The last changed line's `raw_reference` has the "Cybersecurity" row label betwee
 - Source: tools/out/derived/tcds_text/A1WI_Rev34.txt lines ~380-385
 - Suggested area: issues/faa-tcds.md
 - Promotion: promoted (pre-existing)
+
+## promote-staged 2026-11-15 (minimal, aircraft only)
+
+- Delta: 121 aircraft files (73 new-file, 47 basis-lines, 6 references). No documents or deviations.
+- Scope per user: helicopters not promoted (73 new-file, all helicopter makers; 13 Airbus Helicopters Deutschland basis-lines). 34 fixed-wing files considered.
+- Checked by script only: candidate build passes, 0 unresolved (entries 4593 -> 4693, resolved 93864 -> 94283); `checks.py` new hits. No readers dispatched, no field verification run (low-token request). Nothing was read against the source.
+- Promoted: 29 aircraft files (Amdt 64+ links and EASA table changes), final build entries=4609, 0 unresolved.
+- Held back (new check hits, unread): aircraft-industries-a-s/l-410-ng (runaway-line, 8456 chars), tupolev-psc/tupolev-tu-204-120ce (runaway-line), embraer-s-a/emb-550 (split-basis-line), textron-aviation-inc/525b (short-paren-line), textron-aviation-inc/680 (41 regulation-no-refs + 24 duplicate-line).
+- Promoted with hits, unread: duplicate-line (525, saab-2000, galaxy, gulfstream-200), regulation-no-refs (pa-44-180, pa-46-350p, 747-8, pc-12-47e, dornier-328).
+- Orphan left for user: airbus-defence-and-space-s-a/c-295.
+
+## 2026-12-01 promote-staged (Airbus Helicopters France, new aircraft, STOPPED)
+
+- **Delta:** 92 aircraft files would change (73 new-file, 19 basis-lines/references); no documents or deviations. Must-read for all of it was ~2.5M tokens, over the 800k hard stop, so the developer scoped this run to the 25 new files under `aircraft/airbus-helicopters/`. The other 67 files were not reviewed (including `airbus-helicopters-deutschland-gmbh/ec635-t2`, held in F-20261114h-01).
+- **Scripts:** fields.py 0 field changes. Candidate build (data/ + the whole staged tree) and base build passed. New checks.py/scan_data.py hits in scope: regulation-no-refs 35, split-basis-line 7, split-amendment 2, runaway-line 1, as-above-unscoped 1, basis-column-leak 1. Readers dismissed split-basis-line, split-amendment and runaway-line; they confirmed missed references or scope on 20 files.
+- **Reading:** new-file 24 / 24 items (25 files, one item shared), all in full mode, no samples; not_read.tsv empty. Readers used the PDF page images where they reported doing so.
+- **Cost:** estimated ~736k tokens, actual ~1,086k (13 Sonnet readers, 1 wave, 74k-89k each), +48% and over the 800k hard stop. Over a third off: `READER_OVERHEAD` / `BASE` in batches.py need raising.
+- **Result:** reader severities 1 blocker, 39 major, 13 minor; 22 of 24 items had an issue.
+- **Promoted:** nothing. **Held back:** all 25 files. Step 4: a confirmed new hit is a blocker for its file (20 files, mostly one cause, F-20261201-02 and -03), so blockers are systemic. The five files with no confirmed hit (sa-330-j and as-350-d, both read clean; as-332-l2, ec-225-lp, ec-155-b, with F-20261201-04, -05, -07) are held only by that stop.
+- **Orphans:** none in the documents or deviations dry runs; the aircraft dry run lists airbus-defence-and-space-s-a/c-295.json (out of scope).
+- **Pre-existing seen:** AS 355 NP one-column sub-items, 1529-char line and null applicability on 2.2 (ISSUES ETCDS-23); `JAR 631` with no citation or gap (ETCDS-23); H160-B leading `-` glyphs (ETCDS-23). Note: ISSUES TCDS-12 covers Part 36 lines only, so earlier runs' "already TCDS-12" for `Amdt N` lines doesn't hold.
+- **Check candidates:** `applicability` ending `as above \(\d+\.\d+\) and:?$` (right-column lead-in leaked left; as-350-b3, 6 lines); `\d- \d` in `raw_reference` (identifier split at a wrapped hyphen). The missed-reference shapes below are already caught by regulation-no-refs.
+
+### F-20261201-01 · blocker · tcds-lines · aircraft/airbus-helicopters/as-355-f1.json (EASA.R.146 rev 8)
+
+Line #2 interleaves the two columns: "Floatation System (EFS) (removable parts P/N" is inside `raw_reference` and cut out of `applicability`. AS 355 F2 splits the same text correctly.
+- Data: raw `additional requirement Floatation System (EFS) (removable parts P/N of CS 27 …`; applicability `For a/c equipped with Emergency / MPN: [223244-0 / 704A42690057])`
+- Source: left `For a/c equipped with Emergency Floatation System (EFS) (removable parts P/N / MPN: […])`; right `as above (2.1) with the following additional requirement of CS 27, Amdt. 10 …` (input/TCDS/EASA/EASA.R.146_Issue8.pdf p.13)
+- Suggested area: issues/easa-tcds.md (ETCDS-23 family; this model isn't listed there)
+- Promotion: held back
+
+### F-20261201-02 · major · tcds-references · 15 files: as-350-b, b1, b2, b3, ba, bb; as-355-e, f, f1, f2, n, np; ec-120-b; ec-130-b4, t2
+
+`CS 27, Amdt. 10 …: 27.1587-b3` (EC 120 B: `27.1587-(b)(3)`) gets `references: []`. Expected cs-27, to CS27-10, 1587 (b)(3); the provision is in data/.
+- Source: e.g. input/TCDS/EASA/EASA.R.008_Issue19.pdf p.4; EASA.R.508_Issue5.pdf p.4
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+### F-20261201-03 · major · tcds-references · other regulation lines with a stated amendment and no references
+
+The resolved basis misses them or shows an older level.
+- H160-B #2-#4: `<section list> of CS-29 Amdt. 5 / 8 / 11` (EASA.R.516 p.4)
+- EC 175 B #2-#6, #9: `CS 29.1309 … Amdt. 4`, 610, 1316, 1317, `29.1465 Amdt. 5`, `Appendix E Amdt.4`; 1316 and 1317 are then absent from the basis (EASA.R.150 p.4)
+- AS 350 B3 #2-#4: CS 27 first issue section list, 27.561(c) Amdt. 3, CS-27 Amdt. 3 list; EC 130 T2 #2: CS 27 Amdt. 3 list (EASA.R.008 pp.32, 48)
+- EC 155 B1 #3: CS 29 Amdt. 3 list (EASA.R.105 p.21)
+- AS 355 N #1, NP #1: `FAR 27 Amdt. 20 included` plus Amdt. 21 lists; F, F1 #1: `FAR 27 Amdt. 16 included; …` (EASA.R.146)
+- SA 341 G, SA 342 J #1: `FAR 27 … (Amdt. 27-1 to 27-4 included)` (EASA.R.125 pp.3, 7)
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+### F-20261201-04 · major · tcds-references · as-332-l2.json #7-#10 (also ec-225-lp.json #15)
+
+`reversion to FAR 29 Amdt. 12 for FAR 29.603` and similar are typed `other` with `references: []`, so those sections resolve only at the whole-basis FAR 29 level (29-24). EC 225 LP #15 (`Reversion to FAR 29, Amdt. 24 … 29.561 (b)(3)`) is the same shape (reader: minor, low confidence).
+- Source: EASA.R.002_Issue18.pdf pp.16, 21 (confidence medium)
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+### F-20261201-05 · major · tcds-lines · ec-225-lp.json #2
+
+Two source paragraphs are merged: `… (F-09), see Note 7` and `For helicopters equipped with MOD 07-53048 MGB modification, see Note 8.` The MOD condition reads as scoping the CS 29.1465 requirement; it belongs to Note 8.
+- Source: EASA.R.002_Issue18.pdf p.20
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+### F-20261201-06 · major · tcds-lines · ec-130-b4.json #6
+
+The footnote `(*) : see Note 2` is appended to the Fuel systems (E-01) exemption. `(*)` marks only JAR 27.562 and 27.785 in #5.
+- Source: EASA.R.008_Issue19.pdf p.43
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+### F-20261201-07 · major · tcds-lines · ec-155-b.json #7-#13
+
+Section sub-headings `Reversions to FAR 29` and `Exemption from JAR 29 first issue` are stored as `applicability`; they aren't a serial or configuration scope (confidence medium).
+- Source: EASA.R.105_Issue7.pdf p.16
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+### F-20261201-08 · minor · tcds-lines · as-350-b3.json, ec-175-b.json, ec-225-lp.json
+
+AS 350 B3 #10-#15: right-column `as above (3.2) and:` is appended to `applicability`. EC 175 B #4, #5, #9: `99A05290- 00` (part number split at a wrap). EC 225 LP #29: `(G- 02)`; #27 flattens the subscript in V_NE.
+- Source: EASA.R.008_Issue19.pdf p.33; EASA.R.150_Issue12.pdf p.4; EASA.R.002_Issue18.pdf p.21
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+### F-20261201-09 · minor · tcds-references · citations
+
+No citation or gap: EC 225 LP #20 (`JAR 29 App B §IV`), H160-B #21, #22 (`CS-29, Appendix B VIII …`). EC 130 B4 #5: the `JAR 27.785(*) (a),(b),(j)` gap drops the paragraphs. AS 350 B3 #10: DGAC `Complementary Condition CC 27.903 (a)` is cited as FAA 27.903(a) (low confidence). AS 355 F, F2: FAR 29 `29-45 through 29-79` unlinked (no amendment printed).
+- Source: as in the reader excerpts above (EASA.R.002, R.516, R.008, R.146)
+- Suggested area: issues/easa-tcds.md
+- Promotion: held back
+
+## 2026-12-02 promote-staged (aircraft, Airbus Helicopters only)
+
+- **Scope:** the user limited this promotion to the `airbus-helicopters` and `airbus-helicopters-deutschland-gmbh` directories. The full delta was 104 aircraft files (77 new, 21 basis-lines, 12 references), 0 documents, 0 deviations, no figures. Must-read for the full delta was ~2.77M tokens, over the 800k hard stop. The Airbus Helicopters subset (40 files) was read in two passes: 24 new files (~736k est.) and 16 files (~268k est.). The remaining 64 files are untouched in staged.
+- **Scripts:** fields.py 0 field changes, 0 checks. Candidate build (whole staged overlay) OK, 0 unresolved references (data/ also 0). Checked by script, not verified.
+- **Reading:** 36 items read by 18 Sonnet subagents in 2 passes: 24 new-file items (all), 10 basis-lines diffs (all), 1 references diff, 1 new file in the Deutschland directory (all). Readers compared against the pdftotext copies, not the page images. Nothing was sampled.
+- **Result:** 0 blocker, 6 major, ~24 minor, in 22 items. 14 items ok.
+- **Promoted (35 files):** `airbus-helicopters/`: as-332-l2, as-350-b, b1, b2, b3, ba, bb, d, as-355-e, as-355-f, ec-120-b, ec-130-b4, ec-155-b, ec-155-b1, ec-175-b, ec-225-lp, h160-b, sa-330-j, sa-341-g, sa-342-j (20). `airbus-helicopters-deutschland-gmbh/`: all 15 changed or new files (bo105-a, d, ls-a-3, lsa-1; ec635-p2, t1, t2; mbb-bk117-a-1, a-3, a-4, b-1, b-2, c-1, d-3, d-3m). 21 new, 14 replaced. The 14 replacements are all fixes: merged lines split, wrong-model basis in bo105-lsa-1 corrected.
+- **Held back (5 files), new files with a confirmed regulation-no-refs or runaway-line hit:** `airbus-helicopters/as-355-f1.json`, `as-355-f2.json`, `as-355-n.json`, `as-355-np.json`, `ec-130-t2.json`. These were already held in the 2026-12-01 run. Staged looks unchanged, so the cause is still F-20261201-01..03 / ETCDS-26. The source readings again confirmed them: FAR 29 Part 29-45..29-79 performance sentence and FAR 27 Amdt lists with `references: []` (f1, f2, n, np, ec-130-t2); as-355-f2 2.1 split at the semicolon; as-355-np line #1 a 1525-character runaway. as-355-f (same FAR 29 range missing, minor, no new hit) was promoted.
+- **Orphans left for the user:** `airbus-defence-and-space-s-a/c-295.json` (the dry run lists 327 once the approved subset is staged; use this one from step 1). Also not touched: the 64 other changed aircraft files.
+- **Cost:** estimated ~1.0M tokens (736k + 268k); actual ~1.23M subagent tokens over 18 readers (about 60-87k each; the estimate was low by about 20%, within a third, so no change to the constants), 2 waves.
+- **Pre-existing seen:** `references: []` on JAR/CS lines (ec635-p2/t1/t2, ec-155-b/b1 JAR 631, bk117-d-3/d-3m deviations and emission lines, ec-175-b App E, h160-b ESF F-04/F-05; already ETCDS-26 / F-20261201-03, -09); reversion lines typed `other` (as-332-l2, ec-225-lp; already F-20261201-04); wrapped part number `99A05290- 00`, `(G- 02)` (already F-20261201-08); `27.1587-b3` read as (b)(3) (source doesn't state it, low confidence); as-350-b3 `CC 27.903` (ETCDS-24).
+- **Check candidates:** `[A-Z]- \d{2,}` in `raw_reference` (letter-prefixed identifier split at a wrap: `E- 8194`, `G- 02`; the known `\d- \d` misses these); `raw_reference` starting `^- ` on EASA basis lines (see F-20261202-01); `entry_type: other` whose `raw_reference` matches `Amdt\.|CS[ -]\d+|FAR \d+` with empty `references` and `citations` (deviation and emission lines); a basis line ending `;` followed by a line that continues it (as-355-f2); paragraph strings with adjacent groups and no separator (`(d)(1)(d)(2)`, h160-b; may be the schema's convention).
+
+### F-20261202-01 · minor · tcds-lines · bo105-ls-a-3.json, bo105-lsa-1.json (regulation, special_condition lines)
+
+`raw_reference` now starts with `- ` where data/ had no bullet. The source prints the bullet, so this is arguably verbatim, but it is inconsistent with data/ and with other EASA files (confidence medium).
+- Source: EASA.R.011 (LS A-3 section p.24; LS A-1 section 4 p.20)
+- Suggested area: issues/easa-tcds.md (ETCDS-)
+- Promotion: promoted
+
+### F-20261202-02 · minor · tcds-lines · bo105-a.json, bo105-d.json, bk117 d-3, d-3m, ec635-p2/t1/t2
+
+When the merged `See TCDSN … n/a` line was split, the `n/a` of 8.2 Emission Requirements and the `6.1 / 6.2` heading text were dropped. No emission entry remains. Noise lines are right and carry `applicability_notes`. Low impact (confidence low-medium).
+- Source: EASA.R.011 #8; EASA.R.009 Issue 21; EASA.R.010 Issue 22
+- Suggested area: issues/easa-tcds.md
+- Promotion: promoted
+
+### F-20261202-03 · minor · tcds-lines · bk117 d-3, d-3m, as-350-b3, ec-130-b4
+
+The sub-bullet `Note: not applicable with Major Change E-8194` is its own `elos` line with no `applicability`, so it is detached from the CS 29.1457 ESF it qualifies. as-350-b3: ELOS #16 keeps `for a/c incorporating MOD OP-4305` in `raw_reference` with `applicability` null, where the other lines move the MOD condition into `applicability`. ec-130-b4: the `Administrative requirements (e.g. ANR) may apply.` note is its own `regulation` line with no references.
+- Source: EASA.R.010 Issue 22; EASA.R.008 Issue 19
+- Suggested area: issues/easa-tcds.md
+- Promotion: promoted
+
+## 2026-12-05 promote-staged (non-EASA figures only: DoD, FAA, NATO)
+
+- **Scope:** the user asked for all figures except EASA. Staged tree cut to the 189 DoD/FAA/NATO figures and the 45 changed documents that place them (39 figure-lines, 3 layout-only, 3 markup-only, 2 metadata, 5 words; a document can have several). EASA, aircraft, deviations and other documents were not reviewed.
+- **Scripts:** figcheck.py on 189 figures: 0 errors, 7 flagged (all NATO). fields.py: 2 checks (`source_url`), both unverifiable and read. Candidate build OK. New hits: figure-caption (expected, captions are printed), short-text 25 A25/B25 (figure-only appendices) and duplicate-paragraph 25-92 (text unchanged), dismissed. An ad-hoc script comparing FAA figure positions with the extracted image marks flagged exactly 25-142, 36-14, 36-24, 36-29. Checked by script, not verified.
+- **Reading:** 93 items in 12 Sonnet batches (7 figure flags, 70 of 182 passing figures with the web cap raised from 4 to 16, 6 words, 5 layout-only, 3 markup-only, 2 fields), plus a duplicate reader and a reader for stacked placements against the DRS HTML (54 figure lines).
+- **Call made:** blocker items were about 12% of items read, at the skill's "about 10%" stop line. Decided per file, because the FAA cause is confined to three files found by script, and the NATO one is a single file.
+- **Promoted:** 41 documents, 142 figures. Build OK.
+- **Held back:** faa/25/F25.json, faa/36/H36.json, faa/36/K36.json (F-20261205-01); nato/stanag-4671/333.json (F-20261205-02). 47 figures stay in staged with them.
+- **Orphans left for the user:** none.
+- **Cost:** estimated ~675k; actual ~1.17M subagent tokens over 14 readers (about 58-106k each; low by well over a third even allowing for the two extra readers, so recalibrate the figure-mode constants).
+- **Check candidates:** a figure position in staged far from its image mark in extracted (catches `figure-moved-to-end`); a printed "FIGURE n." caption line with the next paragraph's text run onto it.
+
+### F-20261205-01 · blocker · figure-table · 25-142 App F, 36-14/36-24 App H, 36-29 App K
+
+Figures are collected after the end of the version's text instead of where the source prints them (25-142: a run of 32; H: 3; K: 4, about 7-11k characters late). The bodies are long unsplit lines. Likely the `figure-moved-to-end` fallback in tools/s00_common/structure.py (not confirmed from the structure report).
+- Source: cached DRS HTML for each appendix; e.g. K36 `992d76f3c378abcc` belongs after "...centerline flight path reference point A." in K3.
+- Suggested area: issues/ (FAA text layout)
+- Promotion: held back
+- Fixed 2026-12-06 for H36 only (tools 8952e74, staged, not promoted): confirmed `figure-moved-to-end`. A `Sec.` heading right after a table now counts as a heading, and reviewed `no_break` rows keep the source's second (e) in H36.3 at 36-14 and 36-24. H36's 3 figures sit where DRS prints them. 25-142 F25 and 36-29 K36 stay held (developer decision 2026-12-06): they restart labels under `Part II -` / `Section K4` headings the format can't express, now TEXT-18 (with CS-25 F25/O25). New check tools/s99_tests/figure_positions.py reports figures far from their extract mark.
+
+### F-20261205-02 · blocker (judgement) · figure-table · stanag-4671 333 (Ed1, EdB-V1)
+
+Both PDFs print the flight-envelope figure after USAR.331(c), above the USAR.333 heading; staged places it in 333 between (b)(3) and (c). 333(d) says "see figure above", so keeping it in 333 may be intended (one reader accepted it). If so, add a reviewed override and promote. The EdB-V1 crop also has a stray "s." from 331(c); the Ed1 crop has descender slivers.
+- Source: AEP-4671 EdB V1 p.56; STANAG-4671 Ed1 p.41
+- Suggested area: issues/ (NATO)
+- Promotion: held back
+- Fixed 2026-12-06 (tools 2203829, staged, not promoted): developer decision 2026-12-05 to keep the figure in 333, since 333(d) refers to it; the figures.tsv rows' evidence records the placement as reviewed. The stray "s." and descender slivers are removed by the F-20261205-04 crop fix.
+
+### F-20261205-03 · major · structure · mil-hdbk-516 9.3.4.1
+
+The FIGURE 4 caption now runs onto the same line as "Standard:", which data/ started on its own line.
+- Source: MIL-HDBK-516D p.549 (printed 540): "...vertical plane. / 9.3.4.1 Position lights - general. / Standard: Position lights meet the following:"
+- Suggested area: issues/ (DoD)
+- Promotion: promoted
+- Fixed 2026-12-06 (tools 91a8782, staged, not promoted): reviewed `break_before` rows put "Standard:" (9.3.4.1) and "Method of Compliance:" (9.1.2-516d, the same fault, already promoted) back on their own lines. New scan check `caption-runon` (scripts/scan_checks.py). The general fix stays open as TEXT-17.
+
+### F-20261205-04 · minor · figure-table · stanag-4671 U1733, 349
+
+Slivers of the preceding text line's descenders at the top of crops; `a4501fff6d178779` also takes in a table-cell border. Figures are whole.
+- Source: AEP-4671 EdB V1 p.177 and flagged pages
+- Suggested area: issues/ (NATO)
+- Promotion: promoted
+- Fixed 2026-12-06 (tools e422419, staged, not promoted): new s00_common/figure_pixels.py whitens ink touching the crop border within the padding. 10 figures change (8 NATO: 333 x2, 349 x2, U1733 x4; 2 EASA: CS-23 I23, CS-25 O25); a Sonnet reader compared each before/after crop with its page and found only foreign marks removed.
+
+### F-20261205-05 · minor · formula-glyphs · 23-48 App A, 36 App H (pre-existing)
+
+Inline formula/symbol images in the DRS source have no figure line or text (23 A23: K formula, P(x) equation; H36: symbol images such as the approach angle). Reader observations, not fully checked. Also noted: the MIL-HDBK-516D 9.3.4 group intro text was not found in data or staged.
+- Source: cached DRS HTML
+- Suggested area: issues/
+- Promotion: promoted
+- Measured 2026-12-06 (parent 2a8e18e0), not fixed: 1,692 images under the 60 px figure threshold in 406 FAA versions of 141 sections, none with a figure line or text. Added to FAA-30, which needs a decision (`replace_text` rows or inline figures, a contract change). The 516D 9.3.4 intro is missing on purpose (grouping_text, DOD-3).
+
+### F-20261205-06 · minor · figure-table · duplicate figures
+
+11 near-duplicate clusters (0 exact, 0 across documents). Reader: most are the same figure; D.01 member 3, D.07 and D.08 differ (tiltrotor vs helicopter; NATO Ed1 has an extra bubble), so don't consolidate those.
+- Regenerate: `figsimilar.py --staged tools/out/staged`
+- Promotion: promoted (report only)
+- Logged 2026-12-06 as PROC-20 (parent ec3c277b), not fixed: data/ plus staged now give 54 near clusters. PROC-20 lists the three that must stay separate; consolidation, if wanted, only from a reviewed list.
+
+## 2026-12-05 TCDS review: unpublish unsuitable aircraft (promote-staged method)
+
+- **Scope:** all 362 published aircraft files. Unsuitable = resolves to no
+  provisions, or a blocker a reader found against the local TCDS (developer's
+  choice, 2026-12-05).
+- **Scripts:** a build of data/ gave 91 models resolving to nothing (not read).
+  checks.py and scan_data.py hits were passed to the readers.
+- **Reading:** the other 271 files on 102 TCDS, in 29 manufacturer-grouped
+  batches, one Sonnet reader each; 9 files whose blockers were all medium
+  confidence went to a second reader, who kept 7 and dropped 2 (AS 332 L2,
+  Gulfstream G150: kept published). Readers mostly used pdftotext text, with
+  PDF pages where needed.
+- **Cost:** estimated about 1.2M subagent tokens, actual about 3.4M (30 readers).
+- **Judgement calls to revisit:** a verbatim line with no `references` was not a
+  blocker, even a reversion or override line, so kept models can show a later
+  amendment than the TCDS requires. A category the TCDS gives but we don't
+  publish was a blocker; 12 files are out for that alone (readers had rated
+  it major). Basis content deferred to section notes counted as missing.
+- **Result:** 150 files unpublished, 212 kept. 48 have a confirmed blocker, 91
+  resolve to nothing, 15 miss a category (sets overlap).
+- **How unpublished:** one row each in tools/overrides/aircraft_holds.tsv
+  (reason names this run), then `promote --aircraft --delete-orphans` from a
+  copy of data/aircraft without them. C-295 has no row: no current fragment
+  produces it (it was already an orphan). To republish a model, fix the cause,
+  delete its row, re-assemble and promote.
+- **Not done:** tools test `test_da40_golden_is_the_promoted_file` now fails,
+  because the DA 40 is unpublished. Kept files' major/minor findings were not
+  triaged: 200 major and 48 minor reader findings (counted per model,
+  all files read), full text in tools/out/tcds_review_2026-12-05/ (gitignored).
+
+
+### F-20261205b-01 · blocker · tcds-references · 3A12
+
+Unpublished: textron-aviation-inc/172r.json, textron-aviation-inc/172s.json
+
+- 23.562(a), (b)(2), (c)(1)-(3), (c)(4) at Amdt 23-44 parsed as paragraph (c)(4) only (172r, 172s; input/TCDS/FAA/3A12_Rev89.pdf certification basis; medium)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-02 · blocker · tcds-lines · A00003SE
+
+Unpublished: textron-aviation-inc/t240.json
+
+- T240 basis stops after the S/N T24002049 line: Special Condition 23-160-SC, ELOS ACE-99-02 (23.807) and Exemption No. 10605 are missing (t240; input/TCDS/FAA/A00003SE_Rev27.pdf p.12; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-03 · blocker · tcds-lines · A00012NY
+
+Unpublished: diamond-aircraft-industries-inc/da-62.json
+
+- The last ELOS item (Policy Memorandum for Unintended Errors in 14 CFR Part 23) is merged with the separate 'Exemption:' section: Exemption No. 17927 is typed as part of an ELOS, reads as errors in a Part 23 exemption, and no exemption line exists (da-62; input/TCDS/FAA/A00012NY_Rev2.pdf p.3; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-04 · blocker · tcds-lines · A00018AT
+
+Unpublished: honda-aircraft-company-llc/ha-420.json
+
+- Six ELOS findings missing: ACE-15-09, -10, -11, -15, AT15774AT-A-F-1, AT16447AT-A-A-1 (only ACE-15-08 published) (ha-420; input/TCDS/FAA/A00018AT_Rev11.pdf p.6-7; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-05 · blocker · tcds-lines · A00059SE
+
+Unpublished: epic-aircraft-llc/e1000.json
+
+- ELOS line truncated: memo number TC11773SE-A-F-1 lost; typed as regulation (e1000; input/TCDS/FAA/A00059SE_Rev7.pdf, Equivalent Level of Safety Finding; high)
+- Second ELOS (Amendment 23-62 errors, memo TC11773SE-A-F-2) is missing (e1000; input/TCDS/FAA/A00059SE_Rev7.pdf, Equivalent Level of Safety Finding; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-06 · blocker · tcds-lines · A00072CE
+
+Unpublished: pilatus-aircraft-ltd/pc-24.json
+
+- Item 8 (ditching) truncated after the first printed line; the demonstrated provisions 23.807 and 23.1415(a)(b) are lost (pc-24; input/TCDS/FAA/A00072CE_Rev12.pdf p.7-8; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-07 · blocker · tcds-model · A19SO
+
+Unpublished: piper-aircraft-inc/pa-44-180t.json
+
+- PA-44-180 optional-installation lines attributed to the PA-44-180T: tail of the Avidyne Entegra basis (23.1305 at 23-52, HIRF SC, S/N 4496174) and the G1000 NXi basis (Part 23 Amdt 64/65, S/N 4496616) (pa-44-180t; input/TCDS/FAA/A19SO_Rev23.pdf p.8-11; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-08 · blocker · tcds-references · A1WI
+
+Unpublished: textron-aviation-inc/525b.json
+
+- Exceptions line (23.773, 23.775, 23.807(e), 23.1309, 23.1311, 23.1419 etc. at 23-40; 23.1451/23.562 at 23-49/23-50) has no references, while the next line references all of Part 23 at 23-54: excepted sections resolve at the wrong amendment (525b; input/TCDS/FAA/A1WI_Rev34.pdf p.18; high)
+- Basis stops after ELOS: the statement that 23.1311 is not complied with (addressed in SC 23-ACE-55 para 4) and the ice protection compliance line (23.1416, 23.1419) are missing (525b; input/TCDS/FAA/A1WI_Rev34.pdf p.20; medium)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-09 · blocker · tcds-model · A25SO
+
+Unpublished: piper-aircraft-inc/pa-46-350p.json, piper-aircraft-inc/pa-46-500tp.json, piper-aircraft-inc/pa-46-600tp.json, piper-aircraft-inc/pa-46-701tp.json
+
+- Applicability nested under the SB1195B antenna serials: Enviro Cabin, G1000 Phase III (L15-L19) are shown as limited to S/N 4636375-4636459/61/62; the NXi/LG lines also carry earlier option scopes (pa-46-350p; input/TCDS/FAA/A25SO_Rev42.pdf pp.13-14; high)
+- Second half of the Avidyne Entegra list (23.561 ... 23.1305, HIRF SC) lost its applicability and is shown as basic PA-46-310P/350P basis (pa-46-350p; input/TCDS/FAA/A25SO_Rev42.pdf pp.11-12; high)
+- Non-Halon fire extinguisher lines scoped as 'G1000NXi; fire extinguisher'; the source does not limit it to NXi aircraft (pa-46-350p; input/TCDS/FAA/A25SO_Rev42.pdf p.14; high)
+- 23.1545/23.1563 at 23-50 and HIRF SC (end of the Avidyne/S-Tec list) have no applicability, so show as general basis (pa-46-500tp; input/TCDS/FAA/A25SO_Rev42.pdf p.15; high)
+- G1000 Phase III list scoped under Enviro Cabin Pressure ('Enviro; Phase III' on first half, Enviro only on second half) (pa-46-500tp; input/TCDS/FAA/A25SO_Rev42.pdf pp.15-16; high)
+- Non-Halon fire extinguisher line scoped as 'G1000NXi; fire extinguisher'; source does not limit it to NXi (pa-46-500tp; input/TCDS/FAA/A25SO_Rev42.pdf p.16; high)
+- Whole Part 23 to 23-62 reference ignores the stated exclusion of 23.562 and 23.573 (and, for the derivative, unaffected rules stay at original levels) (pa-46-600tp, pa-46-701tp; input/TCDS/FAA/A25SO_Rev42.pdf pp.18, 20-21; medium)
+- System Software Release 7/GDL 60 list is scoped under Autothrottle too; its Amdt 23-64 tail (L78) is attributed to Autothrottle only (pa-46-600tp; input/TCDS/FAA/A25SO_Rev42.pdf p.20; high)
+- ELOS memo numbers misplaced: A-P-1 and A-F-1 headers partly lost/shifted, so a finding is shown with the next finding's number (e.g. Control Forces ends 'ELOS #AT13893AT-A-A-1') (pa-46-600tp, pa-46-701tp; input/TCDS/FAA/A25SO_Rev42.pdf pp.18-21; medium)
+- Model-wide items (Part 34.11, Part 36, 23.562/573 exclusion, all ELOS) are merged into or scoped under the landing-gear warning inhibit option (pa-46-701tp; input/TCDS/FAA/A25SO_Rev42.pdf pp.21; high)
+- LG warning inhibit, Autothrottle, Part 34/36, exclusion and FIKI run into one line with no references (pa-46-701tp; input/TCDS/FAA/A25SO_Rev42.pdf p.21; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-10 · blocker · tcds-lines · A37CE
+
+Unpublished: textron-aviation-inc/208.json
+
+- Runaway line: 23.1459/23.1457 addition, the whole PT6A-140 basis (Part 36, Part 23, Part 34, SC), the G1000 S/N list and amendment N/C to 23-17 paragraphs are one special_condition line under the PT6A-114 applicability, with no references (208; input/TCDS/FAA/A37CE_Rev25.pdf p.10; high)
+- SC 23-ACE-3 header and engine list prefixed onto the Part 36, Part 23, SFAR 27 and ELOS items, typed special_condition; the applicability shown is the PT6A-114/Hartzell one, not the McCauley / PT6A-114A configurations (208; input/TCDS/FAA/A37CE_Rev25.pdf p.10; high)
+- G1000 additions (23-20 to 23-57) lose their G1000 S/N applicability: #11 carries the PT6A-114/Hartzell applicability, #12-25 none (208; input/TCDS/FAA/A37CE_Rev25.pdf p.10-11; high)
+- "Additions for Model 208B equipped with G1000 and PT6A-140" (23.955(a)(4)(b), 23.1203(a)(1), 23.1337(a)(3) at 23-51; 23.1305(a)(4) at 23-52) are missing (208; input/TCDS/FAA/A37CE_Rev25.pdf p.11; high)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-11 · blocker · tcds-model · A60EU
+
+Unpublished: daher-aircraft-sas/tbm-700.json
+
+- #19-22: applicability joins the preceding heading (MOD70-0646-21/0753/0680 ENVIRO group, own basis #16-18) with the MOD70-0621-76/0665-61 heading, so Amdt 23-64/23-62, Part 34-6 and Part 36-31 lines are attributed to the ENVIRO group too (tbm-700; input/TCDS/FAA/A60EU_Rev40.pdf p.8; medium)
+- Suggested area: issues/faa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-12 · blocker · tcds-lines · EASA.A.026
+
+Unpublished: aircraft-industries-a-s/l-420.json
+
+- Environmental Protection line lost its first requirement: 'L16/I, Part II, Chapter 10' dropped, only 'FAR Part 36' published (l-420; input/TCDS/EASA/EASA.A.026_Issue35.pdf p.44 (F.II.7); high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-13 · blocker · tcds-lines · EASA.A.027
+
+Unpublished: zlin-aero-a-s/z-242-l.json
+
+- Section F Note 5 certification basis amendments (FAR 23-41/23-42/23-45/23-57 and CS-23 Amdt 4 paragraphs for EASA major changes) are missing; basis line only says 'See Note 5)' (z-242-l; EASA.A.027_Issue10.pdf p.49 Note 5; medium)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-14 · blocker · tcds-lines · EASA.A.028
+
+Unpublished: zlin-aircraft-a-s/z-143-lsi.json
+
+- environmental basis 'FAR PART 36, App. G (Amdt. 36-20)' missing (printed beside the item 10 label, so dropped); no Part 36 reference (z-143-lsi; EASA.A.028_Issue8.pdf p.21; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-15 · blocker · tcds-lines · EASA.A.058
+
+Unpublished: polskie-zaklady-lotnicze-sp-z-o-o/pzl-m28-05.json
+
+- First S/N block's applicability 'for airplanes S/N AJE001-19 up to AJE002-10' is lost; its list runs into the AJE00301-and-up block in one line, whose qualifier is cut at 'AJE00301 and' (pzl-m28-05; input/TCDS/EASA/EASA.A.058_Issue12.pdf C.II p.21-22; high)
+- 'for airplanes S/N AJE00301 and up for service life extension' dropped; the Amdt 48 line reads as general (pzl-m28-05; input/TCDS/EASA/EASA.A.058_Issue12.pdf C.II p.21-22; high)
+- FIKI qualifier truncated to 'for airplanes with ice protection'; 'system installed, certified for FIKI, S/N AJE00301 and up' lost (pzl-m28-05; input/TCDS/EASA/EASA.A.058_Issue12.pdf C.II p.21-22; high)
+- Block qualifiers 'with upgraded FDR and CVR' lost, and Air Ambulance / upgraded avionics qualifiers interleaved with section lists ('see NOTE 23.1365', '7)' lost) (pzl-m28-05; input/TCDS/EASA/EASA.A.058_Issue12.pdf C.II p.21-22; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-16 · blocker · tcds-lines · EASA.A.059
+
+Unpublished: baykar-piaggio-aerospace-s-p-a/avanti-ii.json
+
+- #1 merges three requirement items and drops the headings limiting them to Mod 80-1270/SB 80-0459 (ADS-B) and Mod 80-0642/SB 80-0215 (CS-23); ADS-B reads as applying to all (avanti-ii; input/TCDS/EASA/EASA.A.059_Issue19.pdf p.14; high)
+- Basis is only 'As per para A.II.4 / A.II.5 / A.II.9'; the referenced Avanti requirements (RAI 223 / FAR 23 through 23-33, JAR AWO, elect-to-comply, noise) are not in this file (avanti-ii; input/TCDS/EASA/EASA.A.059_Issue19.pdf p.14; medium)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-17 · blocker · tcds-model · EASA.A.089
+
+Unpublished: pilatus-aircraft-ltd/pc-12-47e.json
+
+- 3.B.1/3.B.2 amendments and SCs (MSN 1720, 2001 and up) carry applicability '3.A.1 as amended by', losing the MSN restriction (#L89-L93: 23.613, 23.907(c), CS-23 Amdt 4 list, E-01, F-23) (pc-12-47e; input/TCDS/EASA/EASA.A.089_Issue11.pdf p.24; high)
+- 3.B.3-3.B.6 (including ESF E-03 and 3.B.6 noise) are labelled 'not applicable for MSN1720 and subsequent', the opposite of the source: that heading covers only F-01, F-02, F-09 (pc-12-47e; input/TCDS/EASA/EASA.A.089_Issue11.pdf p.24-25; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-18 · blocker · tcds-lines · EASA.A.186
+
+Unpublished: airbus-defence-and-space-s-a/c-295.json
+
+- Runaway lines (#7 6k, #9 10k, #32 12.5k, #45 3.8k chars) swallow subsections, headings, reversions and many modifications' elect-to-comply lists (c-295; input/TCDS/EASA/EASA.A.186_Issue8.pdf, Section 5 4.2, 4.3, 9; high)
+- #42 parsed as the whole of CS-25 Amdt 17 with no provision list; source elects only 25.1317 HIRF (in the following line) (c-295; input/TCDS/EASA/EASA.A.186_Issue8.pdf, Section 5 9.12; high)
+- C-295FW-only special conditions (CRI F-05, F-06, F-25) carry applicability '5.1 Original Special Conditions part of Certification Basis' (c-295; input/TCDS/EASA/EASA.A.186_Issue8.pdf, Section 5 5 p.62; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-19 · blocker · tcds-lines · EASA.A.353
+
+Unpublished: zlin-aircraft-a-s/z-526-afs-v.json, zlin-aircraft-a-s/z-526-afs.json
+
+- §23.991(b) and §23.1183(a) ELOS garbled: '§ 23.1183(a) – Requirement' and 'to these reasons:' lost; the hoses sentence is merged into the 991(b) text, no 23.1183 citation (z-526-afs-v; EASA.A.353_Issue5.pdf p.89-90; high)
+- §23.177 ELOS split into three lines; first is typed 'exemption' (TCDS: Exemptions None), the rest carry no citation and include the stray label 'Findings:' (z-526-afs; EASA.A.353_Issue5.pdf p.82-83; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-20 · blocker · tcds-model · EASA.A.364
+
+Unpublished: grob-aircraft-se/g-115.json, grob-aircraft-se/g-115a.json, grob-aircraft-se/g-115b.json, grob-aircraft-se/g-115c.json, grob-aircraft-se/g-115d.json, grob-aircraft-se/g-115d2.json, grob-aircraft-se/g-115e.json
+
+- category list incomplete: source gives Normal / Utility, data has normal only (g-115; input/TCDS/EASA/EASA.A.364_Issue4.pdf A.I item 6; high)
+- category list incomplete: source gives Normal / Utility, data has utility only (g-115a, g-115b; input/TCDS/EASA/EASA.A.364_Issue4.pdf B.I item 6; high)
+- category list incomplete: source gives Utility / Acrobatic (Note 8), data has utility only (g-115c; input/TCDS/EASA/EASA.A.364_Issue4.pdf D.I item 6, D.V note 8; high)
+- category list incomplete: source gives Utility / Acrobatic, data has utility only (g-115d, g-115d2; input/TCDS/EASA/EASA.A.364_Issue4.pdf F.I item 6; high)
+- fatigue/damage-tolerance special condition (LBA circular) is not its own entry: it became the applicability of the HIRF SC, together with 'For change no. OÄM1078-068', so the unconditional SC reads as a condition of the change-only HIRF SC (g-115e; input/TCDS/EASA/EASA.A.364_Issue4.pdf H.II item 4; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-21 · blocker · tcds-model · EASA.A.565
+
+Unpublished: grob-aircraft-se/g-120tp-a.json
+
+- category list incomplete: Aerobatic missing (g-120tp-a; input/TCDS/EASA/EASA.A.565_Issue4.pdf A.I item 3; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-22 · blocker · tcds-lines · EASA.A.580
+
+Unpublished: dassault-aviation/falcon-6x.json
+
+- #7-8: all special conditions run together into one unseparated string (17 titles in #7), identifiers B-02..MCSD-01 and B-01 lost (falcon-6x; input/TCDS/EASA/EASA.A.580_Issue4.pdf pp.6-7; high)
+- #9-11: deviations and equivalent safety findings merged into run-on lines with identifiers lost; deviations typed 'other' with nothing saying they are deviations; M-OPT0131 condition reads as applying to the merged F-60/F-61 text (falcon-6x; input/TCDS/EASA/EASA.A.580_Issue4.pdf p.7; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-23 · blocker · tcds-model · EASA.A.586
+
+Unpublished: leonardo-s-p-a-divisione-velivoli/f260f.json
+
+- Categories are ['utility'] only; TCDS gives Utility and Acrobatic (f260f; input/TCDS/EASA/EASA.A.586_Issue3.pdf p.18; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-24 · blocker · tcds-lines · EASA.A.639
+
+Unpublished: diamond-aircraft-industries-gmbh/da-50-c.json
+
+- All eight special condition numbers and issue levels lost, and the eight SCs merged into one run-on line of titles (da-50-c; input/TCDS/EASA/EASA.A.639_Issue6.pdf p.5; high)
+- CS-23 Amdt 4, CS-ACNS and the anti-icing-only Amdt 5 list merged into one line; 23.2005/2010 are linked as unconditional although they apply only with the factory anti-icing system (da-50-c; input/TCDS/EASA/EASA.A.639_Issue6.pdf p.4; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-25 · blocker · tcds-lines · EASA.IM.A.007
+
+Unpublished: cirrus-design-corporation/sr20.json, cirrus-design-corporation/sr22.json, cirrus-design-corporation/sr22t.json
+
+- A.V Note 4 basis for optional Garmin G1000/G1000NXi is missing: CS 23 Original Issue plus SCs CRI B-52, F-51 to F-54, F-5, F-6, F-7 (sr20; input/TCDS/EASA/EASA.IM.A.007_Issue19.pdf p.9-10 (A.V Note 4); high)
+- A.V Note 9 amendment to the basis (CS-23 Amdt 6 23.2325, Halotron extinguisher) is missing (sr20; input/TCDS/EASA/EASA.IM.A.007_Issue19.pdf p.10 (A.V Note 9); medium)
+- B.V Note 3 basis for optional Garmin G1000 is missing: CS 23 Original Issue plus SCs CRI B-52, F-51 to F-54, F-5, F-6, F-7 (sr22; input/TCDS/EASA/EASA.IM.A.007_Issue19.pdf p.16 (B.V Note 3); high)
+- B.V Note 6 amendment to the basis (CS-23 Amdt 6 23.2325, Halotron extinguisher) is missing (sr22; input/TCDS/EASA/EASA.IM.A.007_Issue19.pdf p.17 (B.V Note 6); medium)
+- C.V Note 6 amendment to the basis (CS-23 Amdt 6 23.2325, Halotron extinguisher) is missing (sr22t; input/TCDS/EASA/EASA.IM.A.007_Issue19.pdf p.23 (C.V Note 6); medium)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-26 · blocker · tcds-model · EASA.IM.A.022
+
+Unpublished: diamond-aircraft-industries-inc/da-40-f.json, diamond-aircraft-industries-inc/da-40.json
+
+- EASA entry gives category normal only; the TCDS gives Normal and Utility (da-40-f, da-40; input/TCDS/EASA/EASA.IM.A.022_Issue24.pdf, section C.I; medium)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-27 · blocker · tcds-lines · EASA.IM.A.035
+
+Unpublished: the-boeing-company/767-300f.json
+
+- Special condition table split off by one row: H-01's rule line 'Part 21A..., CS 25.1529 & Appendix H' is joined to INT/POL 25/7; 25/7's 'JAR 25.365' to INT/POL 25/9 (fuel tank); 25/9's 'JAR 25.963' to NPA 25B 242. Rules and citations show under the wrong items (767-300f; input/TCDS/EASA/EASA.IM.A.035_Issue11.pdf p.35; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-28 · blocker · tcds-lines · EASA.IM.A.077
+
+Unpublished: piper-aircraft-inc/pa-46-350p.json, piper-aircraft-inc/pa-46-500tp.json, piper-aircraft-inc/pa-46-600tp.json, piper-aircraft-inc/pa-46-701tp.json, piper-aircraft-inc/pa-46r-350t.json
+
+- Applicable CS-23 paragraph lists for the options (B.V notes 7, 9-12, 14, 15), which the basis defers to, are not in the published basis (pa-46-350p; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf pp.18-20; medium)
+- Special conditions a) and b) merged: line reads 'PA-46-350P aeroplane, CRI-F01, HIRF', attaching CRI-F01 (Avidyne option) to the basic aeroplane's clause (pa-46-350p; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf p.11; medium)
+- Basic-aeroplane certification basis (C.V note 6: FAR 23 amendment per paragraph) and option paragraph lists (notes 7, 11-14) are missing; lines only say 'see C.V., note 6' (pa-46-500tp; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf pp.29-31; medium)
+- G1000 NXI line references the whole of CS-23 Amdt 3, but it applies installation-specific items only, with an explicit paragraph list (note 13) (pa-46-500tp; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf pp.21,31; medium)
+- E.V notes 6 (amendment exceptions: 23-25, 23-45, 23-49 paragraphs), 9-11, which define the basis, are missing (pa-46-600tp; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf pp.44-45; high)
+- CS23-4 whole-Part reference ignores note 6: only affected regulations are at Amdt 4, others stay at original/FAR 23 levels (pa-46-600tp; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf p.44; medium)
+- F.V note 6 (CS-23 Amdt 4, 14 CFR 23 paragraphs at 23-25/43/45/49, Amdt 5/6 option items) is missing; published lines only point to it (pa-46-701tp; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf p.51; high)
+- CS-23 paragraph lists for changed areas and options (D.V notes 6, 7, 9, 10) are missing (pa-46r-350t; input/TCDS/EASA/EASA.IM.A.077_Issue22.pdf pp.36-38; medium)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-29 · blocker · tcds-lines · EASA.IM.A.078
+
+Unpublished: textron-aviation-inc/525.json, textron-aviation-inc/525a.json, textron-aviation-inc/525b.json
+
+- Addition table garbled: section numbers lost (23.441, .443, .445, .621, .953, .959, .971, .977, .991, .997, .999, .1001, .1306, .1553, .1555, .1563, .1567 etc.), rows merged (525; input/TCDS/EASA/EASA.IM.A.078_Issue19.pdf p.5; high)
+- Table line 6 parsed as the whole of CS-23 Amdt 2, though only listed paragraphs apply (winglets only) (525; input/TCDS/EASA/EASA.IM.A.078_Issue19.pdf p.5; high)
+- Serial range '(525-0600 through 525-0684 and 525-0686 through 525-0701)' run onto the end of the 525-0001..0599 basis; it heads the next basis, which is left without it (525; input/TCDS/EASA/EASA.IM.A.078_Issue19.pdf p.3-4; high)
+- Runaway line: base Part 23, all amendment-level additions, PED, EASA standard note, 525A0300-and-On engine/FADEC additions and ice protection merged into one 2342-char line with no references (525a; input/TCDS/EASA/EASA.IM.A.078_Issue19.pdf p.19-21; high)
+- Special conditions table garbled: CRI numbers (A-06, B-01..B-03, E-01, F-01..F-06, B-52, F-93) lost and separate SCs merged into run-on lines (525b; input/TCDS/EASA/EASA.IM.A.078_Issue19.pdf p.32; high)
+- ELOS table collapsed into one line with all CRI numbers (E-02, D-01..D-05, F-08) lost (525b; input/TCDS/EASA/EASA.IM.A.078_Issue19.pdf p.33; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-30 · blocker · tcds-lines · EASA.IM.A.114
+
+Unpublished: beriev-aircraft-company/beriev-be-200es-e.json
+
+- #2 Russian Aviation Regulations Part 25 (primary certification basis) parsed as FAA Part 25 to Amdt 25-4 (beriev-be-200es-e; input/TCDS/EASA/EASA.IM.A.114_Issue3.pdf p.4; high)
+- #29 runaway line swallows all of 3.1.3.2 General Experience (about 30 SCs), typed regulation, under the 3.1.3.1 applicability; E-02/E-03/E-04 titles detached from their numbers (beriev-be-200es-e; input/TCDS/EASA/EASA.IM.A.114_Issue3.pdf pp.5-6; high)
+- #20/#21 garbled: F-11 has no title and F-12 reads as 'Marine Equipment'; E-05's CRI moved onto F-12 (beriev-be-200es-e; input/TCDS/EASA/EASA.IM.A.114_Issue3.pdf p.5; high)
+- #34-#41 ECR C-02/C-05/C-08 numbers detached from titles and titles shifted onto the wrong lines (beriev-be-200es-e; input/TCDS/EASA/EASA.IM.A.114_Issue3.pdf p.7; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-31 · blocker · tcds-lines · EASA.IM.A.196
+
+Unpublished: the-boeing-company/boeing-747-8.json, the-boeing-company/boeing-747-8f.json
+
+- Basis truncated after 'Airframe - Fuselage: 25.365(e)(2) Pressurized cabin ... CFR 25-54', the first page or so of reversion table 4.1. Missing: all remaining reversions (doors, landing gear, loads, systems, flight deck, APU, etc.), 4.2 Special Conditions, 4.3 ESFs, 4.4 Exemptions, 4.5 Elect to Comply, 4.6 AWO, 4.7 Environmental (boeing-747-8, boeing-747-8f; input/TCDS/EASA/EASA.IM.A.196_Issue19.pdf pp.47 onward (Section 7); high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-32 · blocker · tcds-lines · EASA.IM.A.352
+
+Unpublished: honda-aircraft-company-llc/ha-420.json
+
+- Whole 'EASA Airworthiness Requirements' section missing: CS 23 Amdt 4, CS-ACNS, CS-FCD, CS-MMEL, CS 25 Appendix Q Amdt 21 (ha-420; input/TCDS/EASA/EASA.IM.A.352_Issue10.pdf p.4; high)
+- EASA special conditions merged into three run-on lines with all identifiers (B-01 ... O-01) lost (ha-420; input/TCDS/EASA/EASA.IM.A.352_Issue10.pdf p.4; high)
+- Equivalent Safety Findings merged into one line; identifiers B-56...G-101 and AT16447AT-A-A-1 lost, 'FAA:' split dropped so the FAA finding is indistinct (ha-420; input/TCDS/EASA/EASA.IM.A.352_Issue10.pdf p.5; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-33 · blocker · tcds-lines · EASA.IM.A.526
+
+Unpublished: embraer-s-a/emb-550.json
+
+- Basis truncated after SC F-15: Deviations Dev D-11 and D-20 are missing (emb-550; input/TCDS/EASA/EASA.IM.A.526_Issue12.pdf Section 1 II.7; high)
+- All EMB-550 Equivalent Safety Findings missing (D-18, D-32, D-33, E-02, E-10, E-11, E-12, E-13, F-30, F-49) (emb-550; input/TCDS/EASA/EASA.IM.A.526_Issue12.pdf Section 1 II.8; high)
+- Environmental standards missing (CS 34 initial and Amdt 2, CS 36 Amdt 2 and Amdt 4) (emb-550; input/TCDS/EASA/EASA.IM.A.526_Issue12.pdf Section 1 II.9; high)
+- Suggested area: issues/easa-tcds.md
+- Promotion: unpublished
+
+### F-20261205b-34 · blocker · tcds-model · category list incomplete
+
+Only part of the TCDS's categories published. Besides those in the findings above (Grob G 115, F260F, DA 40, G 120TP-A):
+
+- polskie-zaklady-lotnicze-sp-z-o-o/pzl-m18.json
+- polskie-zaklady-lotnicze-sp-z-o-o/pzl-m18a.json
+- polskie-zaklady-lotnicze-sp-z-o-o/pzl-m18b.json
+- zlin-aero-a-s/z-142-c.json
+- zlin-aero-a-s/z-142.json
+- zlin-aero-a-s/z-242-l.json
+- zlin-aero-a-s/z-42-m.json
+- zlin-aero-a-s/z-42-mu.json
+- zlin-aero-a-s/z-42.json
+- zlin-aircraft-a-s/z-143-l.json
+- zlin-aircraft-a-s/z-143-lsi.json
+- zlin-aircraft-a-s/z-43.json
+- zlin-aircraft-a-s/z-526-afs.json
+- zlin-aircraft-a-s/z-726-k.json
+- zlin-aircraft-a-s/z-726.json
+- Suggested area: issues/easa-tcds.md (ETCDS-17 is related)
+- Promotion: unpublished
+
+### F-20261205b-35 · major · tcds-references · 91 models resolve to no provisions
+
+No basis line yields a provision (see ISSUES TCDS-13, ETCDS-26). Unpublished:
+
+- air-tractor-inc: at-504
+- airbus-defence-and-space-gmbh: bolkow-bo-209-monsun, bolkow-bo-209-s, siat-223-a1, siat-223-k1, siat-223-v
+- airbus-defence-and-space-s-a: c-212-cf, c-212-de, c-212-df, cn-235-100, cn-235-200, cn-235-300, cn-235
+- airbus-helicopters-deutschland-gmbh: bo105-d, ec635-t1
+- aircraft-industries-a-s: l-410-ng, l-410-uvp-e9
+- aviat-aircraft-inc: a-1, a-1a, a-1b, a-1c-180
+- bae-systems-operations-ltd: atp
+- baykar-piaggio-aerospace-s-p-a: avanti-ii
+- beriev-aircraft-company: be-103
+- britten-norman-aerospace-ltd: bn2t-4r, bn2t-4s
+- c-e-a-p-r: atl-l, atl-s, atl, r-3000-100, r-3000-120-d, r-3000-160-s, r-3000-160, r-3000-180, r3000-120, r3000-140
+- deutsche-aircraft-gmbh: dornier-328-100, dornier-328-300
+- diamond-aircraft-industries-gmbh: da-42-m
+- diamond-aircraft-industries-inc: da-40-d
+- embraer-s-a: emb-500, emb-505
+- extra-aerobatic-aircraft-gmbh: extra-ng
+- general-atomics-aerotec-systems-gmbh: dornier-228-100, dornier-228-101, dornier-228-200, dornier-228-201, dornier-228-202
+- grob-aircraft-se: g-115ta
+- gulfstream-aerospace-corporation: gviii-g700, gviii-g800
+- irkut-corporation-jsc: rrj-95b
+- leonardo-s-p-a-divisione-velivoli: c-27j, f260c, f260d, f260e, s205-22-r, s208, s208a, sf260tp
+- oma-sud-spa: skycar
+- piper-aircraft-inc: pa-28-181-archer-iii, pa-32-301ft-piper-6x, pa-32-301xtc-piper-6xt, pa-32r-301-saratoga-ii-hp, pa-32r-301t-saratoga-ii-tc, pa-34-220t, pa-44-180-seminole, pa-44-180t-turbo-seminole, pa-46-310p
+- saab-ab: saab-2000, saab-340b, saab-sf340a
+- textron-aviation-inc: 510, 680, 700, 750-citation-x, g36-bonanza, g58-baron
+- the-boeing-company: 300, 717-200, 767-400er, md-90-30
+- tupolev-psc: tupolev-tu-204-120ce
+- zlin-aircraft-a-s: z-50-l, z-50-la, z-50-ls, z-50-lx, z-50-m, z-526-f, z-526-l
+- Promotion: unpublished
