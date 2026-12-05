@@ -206,3 +206,31 @@ commit. Give a class its own item when work on it starts.
 
 **To close:** fix both; the checker fix needs a fixture with an unaligned
 leading label.
+
+### PROC-20. Near-duplicate figures are stored once per amendment
+
+`.claude/skills/promote-staged/scripts/figsimilar.py` finds near-duplicate
+clusters: the same chart rendered again from a later edition (a few pixels
+apart, a different bbox), so it is stored as a new file. The 2026-12-05
+non-EASA run found 11 clusters, all within one document (F-20261205-06). On
+2026-12-06, data/ plus the staged tree give 54 near clusters, most of them
+EASA CS-25 Appendix F charts repeated across amendments.
+
+Not all of them are one figure. These must stay separate:
+
+- 14 CFR 36 Appendix K tiltrotor figures vs Appendix H helicopter figures:
+  K36 `cf2977f5d26d299f` (er08ja13.008) clustered with H36 `afe25fe3acb07099`
+  and `63304197d387b5c8`; K36 `12bbe7a48934b93b` (er08ja13.009) with H36
+  `a613dfb6778f8d70`.
+- NATO USAR.333 flight envelope: Ed1 `a613477923af9bf2` has an extra
+  `§ 333.b.3` bubble that EdB-V1 `625e6805dd7eaa38` lacks.
+
+These are the 2026-12-05 reader's D.01 member 3, D.07 and D.08. The
+mapping from those labels to ids was rebuilt from the reader's description
+(tiltrotor vs helicopter, the extra bubble), because that run's cluster file
+is gone.
+
+**To close:** decide whether consolidation is wanted (the build stores one
+file per distinct image already; near-duplicates differ in bytes). If yes,
+a reviewed list of clusters to merge, never by distance alone.
+
