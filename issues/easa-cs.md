@@ -226,27 +226,3 @@ ETCDS-24). Whether CS-27 Amendment 3 changed 27.561 isn't checked.
 
 **To close:** fix the layout, check 27.561 at CS27-3 against the source,
 re-stage CS-27.
-
-### EASA-28. Figures cut into horizontal strips: re-stage and check
-
-Some PDFs store one picture as strips, each starting where the last ends
-(CS25-11 p.196, Appendix F Figure 1: eight image masks 72.48 pt tall). The
-region finder took each strip as a figure; promote-staged's `figcheck.py`
-flagged 98 figures `cut-top`/`cut-bottom` on 24 pages of CS25-3, CS25-7 and
-CS25-11 (2026-12-05). Fixed in extract (`pdf_figures.join_strips`, 2026-12-05):
-images that meet edge to edge across the same span of 24 pt or more are one
-picture. `compare_stages --full --only easa_cs` showed only figure marks
-moving: 223 pages in CS25-3..15, CS25-19..26, CS23-1..4 and CS29-1, each new
-region exactly the union of the strips it replaced, no text line changed.
-One figure was missing before and is now found: CS-25 Book 2's anti-skid
-Figure 2 (CS25-3..12, about p.246-308), stored as 2.88 pt strips that were
-each too thin to keep. Staged CS-25: C25 versions 1-2 and F25 version 5
-change only their figure lines, no version is added or dropped, and 103
-strip images become 25 whole ones. The other two figures with the same flag
-are not strips: CS23-0 p.166's crop edge runs through the running header (a
-`figcheck` false positive), and STANAG-4671 Ed1 p.156 is two figures with a
-gap.
-
-**To close:** re-extract EASA CS (`extract --force`: the cached text predates
-the fix), re-stage CS-25 (and CS-23, CS-29), and re-run `figcheck.py`, which
-must show no `cut-*` flags on those pages; then promote.
