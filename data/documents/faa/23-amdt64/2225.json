@@ -1,0 +1,20 @@
+{
+  "issuer": "FAA",
+  "document": "23-amdt64",
+  "key": "2225",
+  "number": "2225",
+  "current_grouping": "Subpart C \u2014 Structures",
+  "canonical_title": "Component loading conditions.",
+  "subject_group": "Structural Loads",
+  "versions": [
+    {
+      "designator": "23-64",
+      "grouping_at_time": "Subpart C \u2014 Structures",
+      "title_at_revision": "Component loading conditions.",
+      "text": "The applicant must determine the structural design loads acting on:\n(a) Each engine mount and its supporting structure such that both are designed to withstand loads resulting from -\n  (1) Powerplant operation combined with flight gust and maneuver loads; and\n  (2) For non-reciprocating powerplants, sudden powerplant stoppage.\n(b) Each flight control and high-lift surface, their associated system and supporting structure resulting from -\n  (1) The inertia of each surface and mass balance attachment;\n  (2) Flight gusts and maneuvers;\n  (3) Pilot or automated system inputs;\n  (4) System induced conditions, including jamming and friction; and\n  (5) Taxi, takeoff, and landing operations on the applicable surface, including downwind taxi and gusts occurring on the applicable surface.\n(c) A pressurized cabin resulting from the pressurization differential -\n  (1) From zero up to the maximum relief pressure combined with gust and maneuver loads;\n  (2) From zero up to the maximum relief pressure combined with ground and water loads if the airplane may land with the cabin pressurized; and\n  (3) At the maximum relief pressure multiplied by 1.33, omitting all other loads.",
+      "publication_cite": "81 FR 96689",
+      "source_url": "https://drs.faa.gov/browse/excelExternalWindow/CFR_20170830_0023_C_23-2225_0000.0001",
+      "actions": []
+    }
+  ]
+}

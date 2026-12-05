@@ -10,11 +10,13 @@
     {
       "designator": "CAR3R-0",
       "grouping_at_time": "Subpart B \u2014 Flight Requirements",
-      "title_at_revision": "Take-off requirements; airplanes of 6,000lbs or less.",
-      "text": "TEXT MISSING",
+      "title_at_revision": "Take-off requirements; airplanes of 6,000 lbs. or less.",
+      "text": "Airplanes having a maximum certificated take-off weight of 6,000 lbs. or less shall comply with the provisions of this section.\n(a) The elevator control for tail wheel type airplanes shall be sufficient to maintain at a speed equal to 0.8 V_{s1}, an airplane attitude which will permit holding the airplane on the runway until a safe take-off speed is attained.\n(b) The elevator control for nose wheel type airplanes shall be sufficient to raise the nose wheel clear of the take-off surface at a speed equal to 0.85 V_{s1}.\n(c) The characteristics prescribed in paragraphs (a) and (b) of this section shall be demonstrated with:\n  (1) Take-off power,\n  (2) Most unfavorable weight,\n  (3) Most unfavorable c. g. position.\n(d) It shall be demonstrated that the airplane will take off safely without requiring an exceptional degree of piloting skill.",
+      "publication_cite": "21 FR 3339",
       "source_url": null,
       "provenance": {
-        "source": "ocr"
+        "source": "ocr",
+        "notes": "text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8 (page image), \u00a73.84a: 'take-off weight of 6,000 lbs. or less shall comply'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8 (page image), \u00a73.84a(a): 'The elevator control for tail wheel'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8 (page image), \u00a73.84a(a): 'at a speed equal to 0.8 V_s1, an airplane attitude'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8 (page image), \u00a73.84a: '(b) The elevator control for nose wheel type airplanes'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8 (page image), \u00a73.84a(b): 'clear of the take-' / 'off surface at a speed equal to 0.85 V_s1.'; the section spells take-off with a hyphen mid-line ('take-off weight', 'take-off speed', '(1) Take-off power')"
       }
     }
   ]

@@ -10,22 +10,25 @@
     {
       "designator": "CAR3R-0",
       "grouping_at_time": "Subpart B \u2014 Flight Requirements",
-      "title_at_revision": "Climb requirements; airplanes of 6,000lbs or less.",
-      "text": "TEXT MISSING",
+      "title_at_revision": "Climb requirements; airplanes of 6,000 lbs. or less.",
+      "text": "Airplanes having a maximum certificated take-off weight of 6,000 lbs. or less shall comply with the requirements of this section.\n(a) Climb; take-off climb condition. The steady rate of climb at sea level shall not be less than 10 V_{s1} or 300 feet per minute, whichever is the greater, with:\n  (1) Take-off power,\n  (2) Landing gear extended,\n  (3) Wing flaps in take-off position,\n  (4) Cowl flaps in the position used in cooling tests specified in \u00a7\u00a7 3.581 through 3.596.\n(b) Climb with inoperative engine. All multiengine airplanes having a stalling speed V_{s0} greater than 70 miles per hour shall have a steady rate of climb of at least 0.02 V_{s0}^{2} in feet per minute at an altitude of 5,000 feet with the critical engine inoperative and:\n  (1) The remaining engines operating at not more than maximum continuous power,\n  (2) The inoperative propeller in the minimum drag position,\n  (3) Landing gear retracted,\n  (4) Wing flaps in the most favorable position,\n  (5) Cowl flaps in the position used in cooling tests specified in \u00a7\u00a7 3.581 through 3.596.\n(c) Climb; balked landing conditions. The steady rate of climb at sea level shall not be less than 5 V_{s0} or 200 feet per minute, whichever is the greater, with:\n  (1) Take-off power,\n  (2) Landing gear extended,\n  (3) Wing flaps in the landing position. If rapid retraction is possible with safety, without loss of altitude and without requiring sudden changes of angle of attack or exceptional skill on the part of the pilot, wing flaps may be retracted.",
+      "publication_cite": "21 FR 3339",
       "source_url": null,
       "provenance": {
-        "source": "ocr"
+        "source": "ocr",
+        "notes": "text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8, \u00a73.85a(a): 'shall not be less than 10 V_s1 or 300 feet per minute'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8, \u00a73.85a(b): 'stalling speed V_s0 greater than 70 miles per hour'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8, \u00a73.85a(b): 'at least 0.02 V_s0 squared in feet per minute'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8, \u00a73.85a(b)(5)-(c): 'Cowl flaps \u2026 \u00a7\u00a7 3.581 through 3.596.' then '(c) Climb; balked landing conditions. The steady'; text override: input/Regs/CAR/3/CAR3R-0.pdf p. 8, \u00a73.85a(c): 'not be less than 5 V_s0 or 200 feet per minute'"
       }
     },
     {
       "designator": "CAR3R-7",
       "grouping_at_time": "Subpart B \u2014 Flight Requirements",
-      "title_at_revision": "Climb requirements; airplanes of 6,000lbs or less.",
-      "text": "TEXT MISSING",
-      "publication_cite": "section with altitudes from sea level to 8,000 feet and with temperatures at these altitudes from minus 60\u00b0 F. below standard to plus 40\u00b0 F, above standard shall be included. \u00a7 3.780-2 [Deletion] 60. By deleting \u00a7 3.780-1. (Sees. 318(a), 601, 603; 72 Stat. 752, 775, 776; 49 U.S.C, 1354(a), 1421, 1423) Issued in Washington, D.C., on March 27, 1962, N. E. Haasy, Administrator. EPR. Doc. 62-3085; Filed, Apr. 2, 1962; 8:45 a.m.) (As published in the Federal Register Lai FAR. 31607 April 3, 1962)",
+      "title_at_revision": "Climb requirements; airplanes of 6,000 pounds or less.",
+      "text": "* * * * * (b) Climb with inoperative engine. * * * (2) For all multiengine airplanes having a stalling speed equal to or less than 70 miles per hour, the steady rate of climb at 5,000 feet shall be determined with the critical engine inoperative and the following:\n(i) Remaining engines operating at not more than maximum continuous power,\n(ii) Inoperative propeller in the minimum drag position,\n(iii) Landing gear retracted,\n(iv) Wing flaps in the most favorable position, and\n(v) Cowl flaps in the position used in cooling tests specified in \u00a7\u00a7 3.581 through 3.596.",
+      "publication_cite": "27 FR 3160",
       "source_url": null,
       "provenance": {
-        "source": "ocr"
+        "source": "ocr",
+        "notes": "text override: input/Regs/CAR/3/CAR3R-7.pdf p. 2 col. 3 (page image): a row of five asterisks, then '(b) Climb with inoperative en-' / 'gine. * * *'; FR-1962-04-03 (27 FR 3160) agrees; text override: input/Regs/CAR/3/CAR3R-7.pdf p. 2 col. 3, \u00a73.85a(b)(2): '(i) Remaining engines operating at'; text override: input/Regs/CAR/3/CAR3R-7.pdf p. 2 col. 3, \u00a73.85a(b)(2): '(iii) Landing gear retracted,'; text override: input/Regs/CAR/3/CAR3R-7.pdf p. 2 col. 3, \u00a73.85a(b)(2)(iv): 'Wing flaps in the most favorable'; text override: input/Regs/CAR/3/CAR3R-7.pdf p. 2 col. 3, \u00a73.85a(b)(2)(v): 'specified in \u00a7\u00a7 3.581 / through 3.596.' (full stop; \u00a7 3.86 [Amendment] follows)"
       }
     }
   ]
