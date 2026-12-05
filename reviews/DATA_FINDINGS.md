@@ -1180,3 +1180,70 @@ No basis line yields a provision (see ISSUES TCDS-13, ETCDS-26). Unpublished:
 - tupolev-psc: tupolev-tu-204-120ce
 - zlin-aircraft-a-s: z-50-l, z-50-la, z-50-ls, z-50-lx, z-50-m, z-526-f, z-526-l
 - Promotion: unpublished
+
+## 2026-12-06 promote-staged (EASA figures only: CS-23, CS-25, CS-29)
+
+- **Scope:** the user limited the run to EASA figures: the 20 staged EASA document files whose figure lines differ from data/, plus `figures/easa/`. Everything else staged (aircraft, other documents, DoD/FAA/NATO figures) was not reviewed.
+- **Delta (scoped):** figure-lines 12, words 12, markup-lost 3, versions-added 2, versions-removed 2, metadata 1, layout-only 1 (a file can have several).
+- **Result:** 17 files and 95 figures promoted. Held back: cs-25/F25 (F-20261206-01, -02), cs-25/O25 (F-20261206-03), cs-23/1443 (F-20261206-04).
+- **Versions removed:** 331 and 333 CS25-21 differed from CS25-18 only by figure labels read as text; with the figure cut out they are identical (checked by script).
+- **Scripts:** fields.py `title_at_revision 1 ok`. figcheck: 287 figures, 273 ok, 14 flag, 0 error. build.py passes, zero unresolved.
+- **Reading:** field-sample 1/1, figure-flag 14/14, figure-sample 36/273, layout-only 4/4, versions-added 4/4, words 27/27; 8 near-duplicate clusters. 237 passing figures were not read.
+- **Cost:** estimated 925k, actual about 1,567k (+69%); 17 Sonnet readers, 2 waves. Diff and full batches ran about 1.5-2x their estimates; figure batches 75k-94k against 59k (BASE["figure"] raised to 3.7k; diff/full not changed).
+- **Orphans:** none listed for the approved files; the scoped tree can't list orphans.
+- **Check candidates:** figure bbox reaching the page footer band (CS25 App F p.43 of the appendix; CS23-0 p.165); fewer figure lines than "FIGURE n" captions (CS25-27 App C).
+
+### F-20261206-01 · blocker · figure-table · documents/easa/cs-25/F25.json (all figure-bearing versions)
+
+All 31 figure lines are stacked after Part VII at the end of the appendix, while their captions stay mid-text (CS25-6, -8, -11, -12, -17, -18, -19 read).
+- Source: figures printed inside Parts II-VII, e.g. input/Regs/EASA/CS-25/CS25-8.pdf
+- Suggested area: issues/text-layout.md (TEXT-18)
+- Promotion: held back
+
+### F-20261206-02 · blocker · boundary · documents/easa/cs-25/F25.json CS25-18, CS25-19
+
+New content: two-column Part VI (f)(5)-(h) interleaved; Part IV (f)(1)-(2) formulas scrambled. Also major: Part IV running head taken as text, captions run into text, appendix flat, page footer inside the Part VII Figure 6 crop (CS25-8 to -19), and CS25-8's Table 1 makes the rest read as paragraph (4).
+- Source: input/Regs/EASA/CS-25/CS25-18.pdf, CS25-19.pdf
+- Suggested area: issues/text-layout.md
+- Promotion: held back
+
+### F-20261206-03 · blocker · structure · documents/easa/cs-25/O25.json CS25-16, -17, -18
+
+Staged CS25-16 has 7 line breaks (figure lines only) against 60 in data/. New CS25-17/-18 are flat, figures at the end, captions run into text. Part II (c) heading is word-scrambled (pre-existing in data/ CS25-16).
+- Data: `certified CS 25.1420(a)(3). in accordance with CS 25.1420(a)(2) or`
+- Source: `certified in accordance with CS 25.1420(a)(2) or CS 25.1420(a)(3).` (CS25-17.pdf p.299)
+- Suggested area: issues/text-layout.md (TEXT-18)
+- Promotion: held back
+
+### F-20261206-04 · major · figure-table · documents/easa/cs-23/1443.json CS23-0
+
+Figure e9281415c02fcc66 crop cuts off the axis label "Thousands of Feet", left as a stray text line.
+- Source: input/Regs/EASA/CS-23/CS23-0.pdf p.130
+- Promotion: held back
+
+### F-20261206-05 · major · structure · documents/easa/cs-25/K25.json CS25-0
+
+The new table is a net fix (columns no longer interleaved) but loses the (1)-(3) list line breaks data/ had, and stacks source sub-rows into single cells.
+- Promotion: promoted
+
+### F-20261206-06 · major · figure-table · documents/easa/cs-25/C25.json CS25-27
+
+Figures 1, 2 and 4 are still absent; only their captions are there.
+- Source: CS25-27.pdf p.1157, 1158, 1160
+- Promotion: promoted (pre-existing)
+
+### F-20261206-07 · minor · furniture · documents/easa/cs-23/I23.json CS23-0
+
+Figure 837a759ae679000d includes the page footer "1–App I–1". Promoted because it replaces TEXT MISSING.
+- Promotion: promoted
+
+### F-20261206-08 · minor · ocr · documents/easa/cs-29/C29.json CS29-0
+
+Broken words ("cont inuous", "m aximum i cing"); same count in the previous data/.
+- Promotion: promoted (pre-existing)
+
+### F-20261206-09 · minor · figure-table · near-duplicate figures
+
+429 figures compared: 49 near clusters, 0 exact, 6 spanning documents. Reader on 8 clusters: 7 same figure; D.05 mixed (easa/cs-23/dd79e970843c694e and nato/stanag-4671/64355014ce83ee94 are redraws). D.02 images carry issuer-specific captions.
+- Regenerate: `figsimilar.py --staged tools/out/staged --items <file>`
+- Promotion: n/a

@@ -41,6 +41,8 @@ estimated; the 1-item field batch ran 52k (est. 24k) and the 2-item full
 batch 55k (est. 26k). Small batches cost far more than the fixed overhead
 assumed: READER_OVERHEAD went 20k -> 40k, BASE["full-doc"] 3k -> 8k and
 BASE["diff"] 3.4k -> 2k, so big diff batches stay near actual.
+Figure batches recalibrated 2026-12-06 (EASA figures): five 10-item batches
+ran 75k-94k (mean 82k) against ~59k: BASE["figure"] 1.5k -> 3.7k.
 Batches are packed per mode, by source, up to --batch-tokens. If the total
 is over --budget, the optional samples shrink step by step (DOWNSCALE). If
 the must-read alone is over --hard-stop, nothing is written and the exit
@@ -89,7 +91,7 @@ BASE = {
     "full-tcds": 8_000,
     "full-doc": 8_000,
     "full-dev": 1_500,
-    "figure": 1_500,  # two images (crop + 50 dpi page) and the text around
+    "figure": 3_700,  # two images (crop + 50 dpi page) and the text around
 }
 MAX_ITEMS = {"field": 30, "diff": 12, "full": 6, "figure": 16}
 MODES = ("field", "diff", "full", "figure")
