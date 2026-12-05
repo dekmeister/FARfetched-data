@@ -40,8 +40,8 @@ Cross-cutting groups:
 - **Reported by site readers:** FAA-32 (GitHub #19), CAR-3 (GitHub #20),
   CAR-5 (GitHub #23), FAA-30
   (GitHub #24).
-- **Found by the damage scan** (`scripts/scan_data.py`): CAR-8, CAR-9, FAA-30,
-  PROC-18.
+- **Found by the damage scan** (`scripts/scan_data.py`): CAR-8, CAR-9, CAR-14,
+  FAA-30, PROC-18.
 
 ## Conventions
 

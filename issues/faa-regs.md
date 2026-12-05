@@ -226,7 +226,7 @@ A `--redo --offline` re-extract (2026-11-07) stages both as `deleted: true`
 
 **To close:** review which is right and promote separately.
 
-### FAA-29. Part 23 from 23-64: aircraft not yet restaged against `23-amdt64`
+### FAA-29. Part 23 from 23-64: restaged against `23-amdt64`, not promoted
 
 The rewrite (§23.2005 onward) is its own document `23-amdt64` (23-64, 23-65,
 69 sections; not read against the source beyond a whole-tree word check
@@ -240,10 +240,11 @@ resolved rows.
 
 Still open:
 
-- Restage the FAA TCDS and the FAA deviations, then promote the 21 aircraft
-  (14 TCDS: 3A12, A4CE, A00009CH, A1WI, A25SO, A19SO, A00072CE, A78EU,
-  A00059SE, A00121CE, A60EU, A57CE, A37CE, A00007SE) and the 2 deviation
-  records citing `Sec. 23.2400`.
+- Promote. Restaged 2026-11-14 (FAA TCDS parse, assemble, FAA deviations
+  emit): only `references` changed, on 35 entries in 13 aircraft files (SR20,
+  SR22, SR22T, E1000, PC-12/47G, PC-24, PA-44-180T, PA-46-350P, PA-46-600TP,
+  172S, 525, 525B, T206H). Two FAA deviation records now cite `23-amdt64`
+  (§2400, §2225) where they had a gap. The staged tree builds.
 - `tools/s99_tests/compare_stages.py` stages no `23-amdt64`, so it shows these
   lines as `doc_not_in_dataset`, not resolved. Add the series to its FAA
   stages.

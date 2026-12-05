@@ -117,14 +117,16 @@ release when the maintainer judges the data ready.
 ### ROADMAP-9. Widen EASA TCDS coverage
 
 The parser, coverage and cross-regulator assemble cover CS-23/25 aeroplanes
-(open gaps: ETCDS-). Next: rotorcraft (CS-27/29), and downloading the noise
-TCDS (TCDSN), recorded today only in the catalogue's `noise_*` columns.
+and, since 2026-11-14, CS-27/29 rotorcraft (open gaps: ETCDS-). Next:
+downloading the noise TCDS (TCDSN), recorded today only in the catalogue's
+`noise_*` columns.
 
 ### ROADMAP-10. Rotorcraft on the aircraft side
 
-14 CFR 27 and 29 are ingested (1,267 versions), but no aircraft references
-them, and ROADMAP-9 covers only the EASA half. Staging FAA rotorcraft TCDS
-would put that data to use.
+14 CFR 27 and 29 are ingested (1,267 versions). EASA rotorcraft TCDS are
+staged since 2026-11-14 (ROADMAP-9), but no FAA rotorcraft TCDS is in
+`faa_tcds_selection.tsv`, so no aircraft cites 14 CFR 27 / 29 through an FAA
+TCDS. Staging FAA rotorcraft TCDS would put that data to use.
 
 ### ROADMAP-11. Decide whether FAA policy documents belong with the deviations
 

@@ -1,11 +1,12 @@
 # EASA TCDS (ETCDS-)
 
 623 TCDS downloaded 2026-11-02 (650 files in `input/TCDS/EASA/`). The parser
-(`s02_emit/easa/tcds/parse.py`) covers CS-23/25 aeroplanes only. Pipeline:
+(`s02_emit/easa/tcds/parse.py`) covers CS-23/25 aeroplanes and CS-27/29
+rotorcraft. Pipeline:
 [tools/s00_docs/EASA_TCDS.md](../tools/s00_docs/EASA_TCDS.md). Handover:
 [2026-11-03-easa-tcds-handover.md](../tools/s00_docs/reviews/2026-11-03-easa-tcds-handover.md).
 Coverage: `uv run python -m tools.s02_emit.easa.tcds.coverage > /dev/null`.
-Widening the scope (rotorcraft, noise TCDS) is ROADMAP-9. [Index](../ISSUES.md)
+Widening the scope further (noise TCDS) is ROADMAP-9. [Index](../ISSUES.md)
 
 ## Pending runs
 
@@ -126,6 +127,32 @@ header the parser missed; since 2026-11-14 its basis is read and the
 headline guard refuses it, ETCDS-16.)
 
 **To close:** distinguish the two before trusting the out-of-scope count.
+
+### ETCDS-21. Rotorcraft variant sections repeat the model designation
+
+Since rotorcraft came into scope (2026-11-14), 30 rotorcraft sections are
+refused as "duplicate designation; merge by hand". Most are the EASA.R.009
+EC135 layout: one section per variant, with `1.2 Model EC135 P1` and
+`1.3 Variant EC135 P1(CDS)`. `model_info` takes the Model field first, so
+the CDS and CPDS sections of one model clash. Also EASA.R.010 (BK117 C-2,
+D-2), R.011 (BO105 C), R.114 (AB412), IM.R.106 (412EP), IM.R.121 (R44),
+IM.R.131 (269D), IM.R.512 (206B).
+
+**To close:** decide whether a variant section is its own model (the
+Variant field as the designation) or one model with several bases, then fix
+`model_info` and re-run coverage.
+
+### ETCDS-22. Rotorcraft with CAR 6 / CAR 7 bases are out of scope
+
+Rotorcraft whose basis cites only CAR 6 (or CAR 7) are refused as "basis
+cites no CS/JAR/FAR 27 or 29": EASA.IM.R.122 (Enstrom 280/F-28 series),
+IM.R.131 (Schweizer 269A–C-1), IM.R.512 (Bell 206A, 206L, 206L-1, 206L-3,
+407). Correct while CAR 6 / 7 aren't in the dataset; the same as CAR 3
+aeroplanes. Check IM.R.512 206L / 407 against the PDF: field 2 there also
+prints "FAR Part 27, dated 2 October 1964", so some may be scoped wrongly.
+
+**To close:** read IM.R.512 per model, and revisit once a CAR 6 / 7 source is
+ingested.
 
 ### ETCDS-20. A scope heading applies to the rest of its field
 

@@ -392,6 +392,51 @@ def ocr_label(f: Field, _: Context) -> Iterable[Hit]:
     return finditer(_OCR_LABEL_RE, f.value, 1)
 
 
+# A stray OCR letter in a paragraph label inside a flat text: `(ob)` or
+# `(bo)` for (b), `(ce)` for (c), `(ad)`, `G)` / `Gii)` / `(tii)` for (i) /
+# (iii), at a paragraph start (text start or after a sentence end) before
+# a capital. Not doubled labels `(aa)` or roman numerals (F-20261114c-02).
+_INLINE_OCR_LABEL_RE = re.compile(
+    r"(?:^|(?<=[.;:,]\s))\[?"
+    r"(\((?![ivxl]+\))(?:([oceat])(?!\2)[a-z]|([a-z])(?!\3)[oceat])\)"
+    r"|G[il]{0,3}\)|\(t[il]{1,3}\))(?=\s+[A-Z(])"
+)
+
+
+def inline_ocr_label(f: Field, _: Context) -> Iterable[Hit]:
+    """A label with a stray OCR letter mid-text, where `ocr-label` (line
+    starts only) can't see it: `attained. (ob) The elevator` (CAR-1)."""
+    if f.issuer != "FAA":
+        yield from finditer(_INLINE_OCR_LABEL_RE, f.value, 1)
+
+
+# A title cut at a column wrap ends on a word that can't end one:
+# "Supplementary conditions for." (F-20261114c-01). A cut that ends on a
+# noun ("Climb requirements; airplanes.") shows as `lowercase-start`. Not
+# "a.": MIL-HDBK-516 titles without printed titles are the sentence, up to
+# the list label "a." (issues/dod-hdbk.md).
+_TITLE_CUT_RE = re.compile(
+    r"\b(?:and|or|for|of|the|to|with|in|on|by|an|at|from|than|under)\.?$"
+)
+
+
+def title_cut(f: Field, _: Context) -> Iterable[Hit]:
+    """A title that stops on a function word: the rest wrapped onto the
+    next line and was left in, or lost from, the text."""
+    return finditer(_TITLE_CUT_RE, f.value.rstrip())
+
+
+# `§§ 3.1833.189` for `§§ 3.183-3.189`: a range whose hyphen was dropped
+# when a line wrap was joined (F-20261114c-03). The part number repeats
+# straight after the first section number.
+_RANGE_HYPHEN_RE = re.compile(r"§§\s*((\d{1,3})\.\d{1,4}\2\.\d{1,4})\b")
+
+
+def range_hyphen(f: Field, _: Context) -> Iterable[Hit]:
+    """A section range run together, its hyphen lost."""
+    return finditer(_RANGE_HYPHEN_RE, f.value, 1)
+
+
 _VSPEED_RE = re.compile(r"\bV[A-Za-z]{0,3}[\]}|](?!\w)|\bV_\.|\bV [a-z]{1,2}\b(?= \()")
 
 
@@ -532,6 +577,7 @@ def basis_unbalanced(f: Field, _: Context) -> Iterable[Hit]:
 
 
 TEXT = frozenset({"text"})
+TITLE = frozenset({"title"})
 TEXT_TITLE = frozenset({"text", "title"})
 ALL = frozenset({"text", "title", "basis"})
 BASIS = frozenset({"basis"})
@@ -630,6 +676,17 @@ CHECKS: tuple[Check, ...] = (
     Check("truncated-end", TEXT, "CAR-7", "the text stops mid-sentence", truncated_end),
     Check("split-word", TEXT_TITLE, "EASA-11", "a word broken in two", split_word),
     Check("ocr-label", TEXT, "CAR-1", "a misread paragraph label", ocr_label),
+    Check(
+        "inline-ocr-label",
+        TEXT,
+        "CAR-1",
+        "a misread label inside a flat text",
+        inline_ocr_label,
+    ),
+    Check("title-cut", TITLE, "CAR-14", "a title cut at a line wrap", title_cut),
+    Check(
+        "range-hyphen", TEXT, "CAR-14", "a § range with its hyphen lost", range_hyphen
+    ),
     Check(
         "vspeed-ocr", TEXT, "#23, CAR-5", "a V-speed with a junk subscript", vspeed_ocr
     ),

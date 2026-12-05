@@ -6,10 +6,14 @@ CAR 3 (CAA editions) and the CAB CAR 3 reissue, OCR'd from scans. Fixes are
 
 ### CAR-1. OCR-damaged and out-of-sequence labels leave texts flat
 
-- CAB CAR 3 reissue (24 sections): `(bo)`/`(ob)` for `(b)`, `(ce)`/`(ec)` for
-  `(c)`, `(ad)`, `(0)`. Sections 115, 123@R7, 124 (R0, R7), 171, 185,
-  197@R2, 222, 225, 233, 550@R2, 625, 667, 700, 745, 75, 767, 771, 778, 780
-  (R0, R7), 82, 84.
+- CAB CAR 3 reissue: `(bo)`/`(ob)` for `(b)`, `(ce)`/`(ec)` for `(c)`,
+  `(ad)`/`(da)`, `G)`/`Gi)`/`(tii)` for `(i)`/`(ii)`/`(iii)`, `(0)`. The
+  `inline-ocr-label` scan check (`scripts/scan_data.py`) finds them inside
+  flat texts, where `ocr-label` (line starts only) can't. On the staged tree
+  of 2026-11-14 (31 hits, 27 versions): 75, 82, 112, 115, 124, 171, 185,
+  186, 222, 225, 233, 625, 655, 667, 700, 745, 767, 771, 780 at CAR3R-0;
+  197, 383, 550, 637 at CAR3R-2; 109@R5; 123, 124, 780 at CAR3R-7. 84a@R0
+  and 85a@R7 were fixed by override rows (F-20261114c-01, -02).
 - Sequence breaks (16): e.g. 3.655 at CAR3-0/2/10 and CAR3R-0, 3.6, 3.437,
   3.667.
 
@@ -27,9 +31,6 @@ They are not regulation text, but read as part of the paragraph before them
 
 Left behind after the next group's centre heading was stripped:
 
-- Narrative amendment instructions read as text: CAB 211@R2, 686@R3 ("By
-  adding a new heading and … to read as follows:"), 587@R7 ("By amending
-  § 3.682 and the center heading …").
 - Column-bleed fragments: CAB 681@R0 "e in excess", 256@R0 "Limit force"; CAA
   596@CAR3-0 "ith at least two separate air intake", 747@CAR3-0 "‘termined by
   the availability and".
@@ -96,6 +97,10 @@ error (CAR-13).
 
 6 were bracketed sections the splitter missed (CAR-9), recovered 2026-11-14:
 CAA 11@CAR3-12, 12@CAR3-3, 330@CAR3-14, 364@CAR3-7, 668@CAR3-7, 771@CAR3-13.
+Recovered 2026-11-14 by extractor fixes: 113@CAR3R-0 and 186@CAR3R-0 (an
+OCR mark before the title, `§3.113 | Generali.`, `§ 3.186 ' Maneuvering`, so
+the text sat in 112 and 185), 606@CAR3R-5 (`§ 3.606 _ Induction`; the text
+sat in 551) and 700@CAR3R-1 (a page-number line `~2-` glued to its heading).
 Two contents-list texts became `TEXT MISSING` the same day: CAA 3.791@CAR3-0
 (the CAR3-1 reprint the baseline is read from prints 3-1's new "Identification
 plate", `CAR3-1.raw.txt`:22; the 1949 "Name plate" text is only in the
@@ -202,11 +207,35 @@ in the next item's instructions. CAR-3 (narrative instructions read as text)
 and CAR-7 (CAR3R-2 §3.75 and §3.383) are instances. Found by the 2026-11-12
 audit (F-20261112-03).
 
+Since 2026-11-14 the extractor cuts each slice at the next instruction
+(`§ 3.86 [Amendment]`, `5. By amending …`, a `§§ 3.124-1, 3.124-2
+[Deletion]` heading, the closing `(Secs. …)` authority and `[F.R. Doc. …]`
+filing lines) and ignores headings in a narrative's preamble (before "In
+consideration of the foregoing"). That removed 207 `amendment-text` scan
+hits from the CAB versions. What is left is the decision above, plus:
+
+- **Instruction-only amendments stay `TEXT MISSING`.** 86@CAR3R-5 ("By
+  amending § 3.86(a)(1) by deleting '1.3Vs1' and inserting in lieu thereof
+  '1.5Vs1'", `CAR3R-5.raw.txt`:117-120) and 86@CAR3R-7 ("by deleting the
+  words 'true indicated' and inserting in lieu thereof 'calibrated'",
+  `CAR3R-7.pdf` p. 2 col. 3) print no text of §3.86, only the instruction.
+  So do 184@R7 and 779@R7, and 396@R2 is named only in the preamble. These
+  four held preamble or instruction text in `data/` before.
+- **Partial versions.** 700@CAR3R-1 now holds only its new (a); item 2 of
+  the same narrative deletes (e) and redesignates (f), which the version
+  doesn't show. 85a@CAR3R-7 is the elision, (b) and the new (b)(2): it stays
+  flat, because the elided (1) breaks the label sequence (a `break_before`
+  row goes `flat-failed`).
+- **Text the cut drops.** An instruction that quotes the new wording
+  ("7. By amending § 3.343 by inserting … a new sentence to read as
+  follows: …", `CAR3R-2.raw.txt`:101-104; §3.124(a)@R7; §3.690@R7) is
+  no longer in the section before it, and is in no version: 343@CAR3R-2 is
+  `TEXT MISSING`.
+
 **To close:** decide what a CAB amendment version should hold. Either
 compile the amended section (the previous version with the instructions
 applied, checked against the narrative), or mark the version as a partial
-amendment, which needs a format change (docs/DATA_FORMAT.md). At the least,
-cut each slice at the next numbered instruction.
+amendment, which needs a format change (docs/DATA_FORMAT.md).
 
 ### CAR-13. `input/regs.csv` misses or misnumbers CAR sections
 
@@ -228,6 +257,39 @@ lists (baselines) or writes nothing for the rest (amendments). Found
 **To close:** a reviewed manifest correction, kept in git with evidence (an
 override table, since regs.csv is a gitignored local file). Then re-extract,
 re-emit, and check TCDS resolution for CAR 3 dates between 3-3 and 3-5.
+
+### CAR-14. CAR headings still mis-split from their text
+
+The extractor now carries a heading cut at a column wrap onto its next
+lines (2026-11-14, F-20261114c-01: 85a@CAR3R-7 and about 40 CAB titles such
+as "Supplementary conditions for." → "… for tail wheels."), keeps a hyphen
+after a digit at a line wrap (F-20261114c-03: `§§ 3.1833.189`, also
+"50foot", "30degree", `3.6073.609`), and allows one OCR mark before a
+title. The `title-cut`, `lowercase-start` and `range-hyphen` scan checks
+list what is left (staged tree, 2026-11-14):
+
+- **Body begun on the heading line behind an OCR comma for its full stop:**
+  CAB 440@R0 "General, Fuel tanks shall be.", 684@R0 "Battery vents, The
+  battery.", 341@R0, 631@R0 "controls, (See also § 3.", 270, 637 and 667 at
+  CAR3R-2. The title holds the first words of the text and the text starts
+  mid-sentence. A split at `, [A-Z(]` would fix them, but needs checking
+  against every heading it would change.
+- **No full stop after the title:** 182@R0 "Definition of flight load
+  factor The flight load factors specified."
+- **False anchors:** 74@R0 "and the minimum weight as" (a cross-reference
+  to §3.75 at a line start), 106@R0 "need not be exceeded, with." (§3.106's
+  real heading is missed; its title is the tail of a sentence), 255@R0,
+  CAA 0@CAR3-10 "… maximum weights of.".
+- **OCR in titles:** 113@R0 "Generali.", 636@R0 "Engine battery i tems.",
+  676@R0 "indicati system", 584@R0 "jvead", 675@R0 "enegines". There is no
+  override action for a title (`text.tsv` changes `text` only).
+- **Hyphens lost at line wraps in compounds:** a wrap `take-` / `off` is
+  joined as "takeoff" (84a@R0 had one, fixed by its override row). Only a
+  hyphen after a digit is kept; a word list would be needed for the rest.
+
+**To close:** a heading rule for the comma case checked against the scans,
+`replace_text`-style rows for titles (a new override action), and the
+anchor fixes, each checked with `compare_stages --full --only car`.
 
 ### CAR-15. Figures are not cut from the scans
 
