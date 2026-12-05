@@ -267,6 +267,18 @@ provisions (2026-11-12): mostly V-speeds in Parts 23 and 25 flight sections
 equation … bunched in paragraph (c)") is one of them. FAA-25 is the same loss
 for tables; TEXT-11 is formulas that are present but flattened.
 
+Measured from the source (F-20261205-05, 2026-12-06): every DRS document
+behind the 3,964 extracted FAA versions, images under the 60 px figure
+threshold (s00_common/faa/figures.py) counted. 1,692 such images in 406
+versions of 141 sections (Part 23: 226 versions, 25: 142, 36: 17, 29: 12,
+27: 9). The most: A23 (152 over its versions; 23-48 has 32, among them the K
+formula and the P(x) equation of A23.11), 23.67, 23.145, 23.49, H36 (52; the
+approach angle and other symbols), 23.175, B27, 25.335. 40 versions have no
+DRS source (eCFR text) and were not counted. Too large for one pass: it needs
+a decision between `replace_text` rows per symbol (above) and an extractor
+that keeps a small image as an inline figure (a contract change: figure marks
+are line-only today).
+
 **To close:** `replace_text` rows writing the symbols (`1.4 V_{S1}`) and
 formula lines, checked against the Federal Register or eCFR text, then answer
 GitHub #24.

@@ -21,7 +21,9 @@ read with the 516 table list (tools/s00_docs/DOD_HDBK.md §Tables) once it
 is kept, and so are 516D FIGURE 5 (human coordinate system, the 9.5 intro,
 p. 570) and FIGURE 6 (CS&S reference architecture, the section 15 intro,
 p. 699): a `tools/overrides/figures.tsv` row can place each once its text
-is kept. FIGURES 1-4 are placed (9.1.2, 9.3.4.1).
+is kept. FIGURES 1-4 are placed (9.1.2, 9.3.4.1). The 9.3.4 intro (p. 548: the dihedral angles
+L, R and A that FIGURES 3-4 show) is one of these intros; it is missing from
+data on purpose, not lost (checked for F-20261205-05).
 
 **To close:** a grouping-level text field (contract change).
 
