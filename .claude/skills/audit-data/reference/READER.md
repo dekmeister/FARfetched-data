@@ -13,6 +13,7 @@ output file you were given.
 | `batch_NN_field.jsonl` | field | *Mode: field* (skip the error catalogue) |
 | `batch_NN_diff.jsonl` | diff | *Mode: diff*, *Error catalogue* |
 | `batch_NN_full.jsonl`, and every audit-data batch | full | *Mode: full*, *Error catalogue* |
+| `batch_NN_figure.jsonl` | figure | *Mode: figure* (skip the error catalogue) |
 
 Each item says its `mode` too.
 
@@ -106,7 +107,12 @@ out.
 - A removed TCDS line is fine when the source has no such line, or when its
   text now sits in an added line (a merge or split fixed). Lost text is a
   blocker.
-- Read the wider file (`relpath`, or `tools/out/staged/<relpath>`) only to
+- A hunk where words go and a `[[figure <id>]]` line comes in: the
+  extractor removes a figure's printed labels from the text. The removed
+  words must be labels printed inside that figure on the page (open the
+  page); body text removed with them is lost text, a blocker.
+- Read the wider file (`relpath`, or `<staged root>/<relpath>`; the staged
+  root is `tools/out/staged` unless the prompt names another) only to
   understand a hunk, not to review it.
 
 ## Mode: full
@@ -129,6 +135,42 @@ identifier as printed; each citation named by the title, number or
 regulation_ref; `final` the same SC. Use category `deviation`. Skip the error
 catalogue for these items. Any `hits` are automated check hits on the item: confirm or
 dismiss each.
+
+## Mode: figure
+
+Each item is one figure image about to be promoted (docs/DATA_FORMAT.md
+§Figures): `figure.image` is the file, `figure.locator` where it came from.
+For a PDF figure, `figure.page_image` is that page at 50 dpi, with
+`figure.bbox_px` (x0, y0, x1, y1 in that render's pixels) marking the crop.
+For a web figure (FAA), `figure.cached` is the downloaded original.
+`text_around` is the provision text before and after the figure line in
+`relpath` at `designator`. `figure.flags` are the script's reasons
+(`reason: figure-flag`), and they are empty for a sampled pass
+(`figure-sample`). Open both images with the Read tool. For a closer look at
+a PDF page, render it with `pdftoppm -f N -l N -r 100 -png`.
+
+- **Whole?** Does the crop hold the whole figure: no part cut off at any
+  edge, no strip of a larger drawing, the figure's own labels, axes and
+  legend inside? Cut off is `major`.
+- **Only the figure?** No body text, heading, page furniture or
+  neighbouring figure inside the crop. Body text swallowed is `major`; it is
+  a `blocker` if those words are now missing from the text (check
+  `text_around`).
+- **Right place?** Is the figure line where the text calls for this figure
+  (the paragraph that refers to it, or where the source prints it)? A
+  figure in the wrong paragraph or provision is a `blocker`. A run of
+  figures that the source prints together after the text is fine.
+- **Web:** is the image the same figure as the original download, and is
+  it in the right place?
+- Confirm or dismiss each flag in the summary (`cut-bottom confirmed`,
+  `placement dismissed: source prints figures after Part III`).
+- **Duplicate clusters** (an item with `cluster` and `members`, images
+  only): for each member, is it the same figure as the first (same drawing,
+  even if the crop or rendering differs), or a different one? Answer
+  `same` or `different` per member in the summary. This is never a defect;
+  use verdict `ok`.
+
+Use category `figure-table`. Locator: the figure id.
 
 ## Error catalogue
 

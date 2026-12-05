@@ -1,13 +1,14 @@
 """Choose what readers read for a promotion, estimate the cost, write batches.
 
-Inputs: delta.jsonl (delta.py), fields.jsonl (fields.py) and the new-hit
-files from checks.py / scan_data.py. Items are built by items.py (modes diff,
-full, field; see there and READER.md).
+Inputs: delta.jsonl (delta.py), fields.jsonl (fields.py), figures.jsonl
+(figcheck.py) and the new-hit files from checks.py / scan_data.py. Items are
+built by items.py (modes diff, full, field) and figitems.py (mode figure);
+see there and READER.md.
 
 What is read:
   always    words, versions-added, basis-lines / references diffs, new or
-            added TCBs, field flags and unverifiable fields, and any item
-            with a new check hit;
+            added TCBs, field flags and unverifiable fields, figure flags and
+            unverifiable figures, and any item with a new check hit;
   sampled   --field-sample passes per verbatim/date field (stratified by
             directory), and as many over all `listed` deviation fields
             together and per judgement field (SAMPLED_FIELDS), --cite-sample
@@ -16,11 +17,15 @@ What is read:
             each of layout-only and markup-only, new-file document versions
             (all when ≤ --new-docs, else that many stratified, hits always),
             --dev-sample new deviation records (stratified by issuer, kind
-            and stage);
+            and stage), --fig-sample new or changed figures per document
+            that passed figcheck (stratified by source PDF; web figures at
+            most figitems.WEB_SAMPLE);
   never     fields-only files whose fields all passed (beyond the sample),
             new deviation records beyond the sample (every field is checked by
             script against the listing),
-            markup-lost (held back by rule), TCBs identical to data/.
+            markup-lost (held back by rule), TCBs identical to data/,
+            figure-lines hunks (the figure is covered by figcheck), figures
+            the same as in data/, figcheck errors (the build fails on them).
 
 Cost: each item gets an estimate (BASE[mode] + payload chars / 4 tokens), each
 batch READER_OVERHEAD on top. Calibrated on the 2026-11-13 run: 23 readers,
@@ -73,6 +78,8 @@ from items import (  # noqa: E402
 )
 from sample import round_robin  # noqa: E402
 
+import figitems  # noqa: E402
+
 READER_OVERHEAD = 40_000
 # full-tcds: a whole basis against the PDF; full-doc: one new provision
 # full-dev: one deviation record against its listing entry
@@ -82,8 +89,10 @@ BASE = {
     "full-tcds": 8_000,
     "full-doc": 8_000,
     "full-dev": 1_500,
+    "figure": 1_500,  # two images (crop + 50 dpi page) and the text around
 }
-MAX_ITEMS = {"field": 30, "diff": 12, "full": 6}
+MAX_ITEMS = {"field": 30, "diff": 12, "full": 6, "figure": 16}
+MODES = ("field", "diff", "full", "figure")
 WAVE = 16  # readers dispatched at once (the harness allows 20)
 ALWAYS = {
     "words",
@@ -92,6 +101,7 @@ ALWAYS = {
     "references",
     "tcb-added",
     "field-flag",
+    "figure-flag",
 }
 SAMPLED_FIELD_KINDS = {"verbatim", "date"}
 # all `listed` deviation fields share one sample: they are one exact rule
@@ -103,11 +113,13 @@ CITED_POOL = "publication_cite (cited)"
 # (setting, value) applied in order while the estimate is over --budget
 DOWNSCALE = [
     ("class_sample", 4),
+    ("fig_sample", 6),
     ("field_sample", 10),
     ("new_docs", 8),
     ("dev_sample", 8),
     ("cite_sample", 2),
     ("class_sample", 0),
+    ("fig_sample", 3),
     ("field_sample", 5),
     ("new_docs", 0),
     ("dev_sample", 0),
@@ -214,12 +226,13 @@ def select(pools: dict[str, Any], s: dict[str, int], seed: int) -> list[dict]:
     )
     devs = pools["optional"].get("deviation-new", [])
     picked += stratified(devs, s["dev_sample"], rng)
+    picked += figitems.sample(pools.get("figures", {}), s.get("fig_sample", 12), rng)
     return picked
 
 
 def pack(items: list[dict], target: int) -> list[list[dict]]:
     batches: list[list[dict]] = []
-    for mode in ("field", "diff", "full"):
+    for mode in MODES:
         cur: list[dict] = []
         size = READER_OVERHEAD
         for it in sorted(
@@ -259,12 +272,16 @@ def build_pools(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict], d
             items += its
             notes[row["relpath"]] += nts
     flags, passes = field_items(args.fields)
+    fig_must, fig_pools, fig_errors, fig_capped = figitems.load(args.figures)
     pools: dict[str, Any] = {
         "must": [],
         "fields": passes,
         "optional": defaultdict(list),
+        "figures": fig_pools,
+        "figure_errors": fig_errors,
+        "figure_capped": fig_capped,
     }
-    for it in dedup(items) + flags:
+    for it in dedup(items) + flags + fig_must:
         loc = it.get("designator", "") if it["relpath"].startswith("documents/") else ""
         if found := [h for rel in it["relpaths"] for h in hits.get((rel, loc), [])]:
             it["hits"] = found
@@ -286,6 +303,8 @@ def _why(rel: str, cls: set[str], failed: set[str], notes: dict) -> str:
         return "index file (revision list): checked by the build"
     if "markup-lost" in cls:
         return "hold: markup-lost"
+    if cls <= {"figure-lines"}:
+        return "figure lines: covered by figcheck"
     if "fields-only" in cls:
         if rel in failed:
             return "fields: script flagged (see fields.jsonl)"
@@ -322,6 +341,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--delta", type=Path, required=True)
     p.add_argument("--fields", type=Path, help="fields.jsonl from fields.py")
+    p.add_argument("--figures", type=Path, help="figures.jsonl from figcheck.py")
     p.add_argument("--hits", type=Path, action="append", default=[])
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--staged", type=Path, default=Path("tools/out/staged"))
@@ -334,6 +354,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--class-sample", type=int, default=8)
     p.add_argument("--new-docs", type=int, default=24)
     p.add_argument("--dev-sample", type=int, default=16)
+    p.add_argument("--fig-sample", type=int, default=12)
     p.add_argument("--seed", type=int, default=0)
     return p.parse_args(argv)
 
@@ -347,6 +368,7 @@ def plan_batches(
         "class_sample": args.class_sample,
         "new_docs": args.new_docs,
         "dev_sample": args.dev_sample,
+        "fig_sample": args.fig_sample,
     }
     steps: list[str] = []
     batches = pack(select(pools, s, args.seed), args.batch_tokens)
@@ -373,6 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     for cls, its in [
         *pools["optional"].items(),
         *(("field-sample", v) for v in pools["fields"].values()),
+        *(("figure-sample", v) for v in pools["figures"].values()),
     ]:
         available[cls] += len(its)
     plan = {
@@ -395,6 +418,9 @@ def main(argv: list[str] | None = None) -> int:
             for n, b in enumerate(batches, 1)
         ],
         "waves": -(-len(batches) // WAVE),
+        "figure_errors": len(pools["figure_errors"]),
+        # flag group -> figures not read: decided with the group's readings
+        "figure_capped": pools["figure_capped"],
     }
     (args.out_dir / "plan.json").write_text(
         json.dumps(plan, indent=1) + "\n", encoding="utf-8"
@@ -423,6 +449,12 @@ def main(argv: list[str] | None = None) -> int:
     (args.out_dir / "not_read.tsv").write_text(
         "".join(f"{ln}\n" for ln in skipped), encoding="utf-8"
     )
+    if pools["figure_errors"]:
+        print(
+            f"{len(pools['figure_errors'])} figcheck errors (the build fails on "
+            "these; see figures.jsonl): hold back the documents they're in",
+            file=sys.stderr,
+        )
     for k, (got, n) in plan["items_by_reason"].items():
         print(f"{got:5} / {n:<5} {k}", file=sys.stderr)
     over = " OVER BUDGET" if estimate > args.budget else ""

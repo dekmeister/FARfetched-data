@@ -1,6 +1,7 @@
 """What promoting the staged tree would change, one JSON line per changed file.
 
-Compares tools/out/staged/{documents,aircraft,deviations} with the same trees
+Compares $ST/{documents,aircraft,deviations} ($ST = --staged, default
+tools/out/staged) with the same trees
 in data/
 at the level a reviewer needs: which versions or TCDS basis lines were added,
 removed or changed, and for changed text whether any *words* changed or only
@@ -16,7 +17,9 @@ Each line: {"relpath", "kind": document|aircraft|deviation, "status": new|change
 
 Class tags: new-file, versions-added, versions-removed, words, markup-lost
 (fewer sub/superscripts, formula lines or tables than data/ has),
-markup-only (same plain words: markup gained or lost), layout-only,
+markup-only (same plain words: markup gained or lost), figure-lines (the
+only word change is `[[figure <id>]]` marks added, removed or moved: the
+figure is checked by figcheck.py, not read here), layout-only,
 metadata (some scalar field changed), basis-lines, references,
 tcds-revision (a TCB's revision, revision_date or source_url changed) and
 fields-only.
@@ -56,6 +59,7 @@ from certbuild.text import FORMULA_MARK, TABLE_OPEN, TextFormatError, plain_text
 MAX_HUNKS = 6
 REVISION_KEYS = {"revision", "revision_date", "source_url"}
 INLINE_RE = re.compile(r"[_^]\{[^{}$\n]+\}")
+FIGURE_MARK_RE = re.compile(r"\[\[figure [0-9a-f]{16}\]\]")
 
 
 def markup_count(text: str) -> int:
@@ -190,7 +194,13 @@ def _version_change(
     if o_text != n_text:
         hunks = words_diff(o_text, n_text)
         if hunks:
-            tag = "markup-only" if _same_plain(o_text, n_text) else "words"
+            tag = (
+                "figure-lines"
+                if _same_without_figures(o_text, n_text)
+                else "markup-only"
+                if _same_plain(o_text, n_text)
+                else "words"
+            )
             classes.add(tag)
             entry[tag] = hunks[:MAX_HUNKS]
             entry["word_hunks"] = len(hunks)
@@ -203,6 +213,12 @@ def _version_change(
             classes.add("markup-lost")
             entry["markup"] = [o_mk, n_mk]
     return entry
+
+
+def _same_without_figures(old: str, new: str) -> bool:
+    """True when the texts differ only in figure lines' marks (added,
+    removed or moved; figcheck.py covers those)."""
+    return FIGURE_MARK_RE.sub(" ", old).split() == FIGURE_MARK_RE.sub(" ", new).split()
 
 
 def _same_plain(old: str, new: str) -> bool:

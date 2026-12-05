@@ -1,6 +1,6 @@
 ---
 name: promote-staged
-description: Review what promoting tools/out/staged/ (documents, aircraft and deviation records) into data/ would change and promote it if there are no major problems. Diffs staged against data/, verifies mechanical field changes by script, runs automated checks, has Sonnet subagents read only what changed (plus new content) against the local source copies within a token budget, holds back files that regress, promotes the rest and logs remaining problems to reviews/DATA_FINDINGS.md. Use when the user asks to review, check or promote the staged tree. Never changes the pipeline.
+description: Review what promoting tools/out/staged/ (documents, aircraft, deviation records and figures) into data/ would change and promote it if there are no major problems. Diffs staged against data/, verifies mechanical field changes and every figure by script (and reports duplicate figures for later consolidation), runs automated checks, has Sonnet subagents read only what changed (plus new content) against the local source copies within a token budget, holds back files that regress, promotes the rest and logs remaining problems to reviews/DATA_FINDINGS.md. Use when the user asks to review, check or promote the staged tree. Never changes the pipeline.
 ---
 
 # promote-staged
@@ -40,19 +40,28 @@ Scripts (run from the repo root):
 D=.claude/skills/promote-staged/scripts
 A=.claude/skills/audit-data/scripts
 export PYTHONPATH=.:$A
+ST=tools/out/staged     # the staged root: documents/ aircraft/ deviations/ figures/
 ```
+
+`$ST` is where the emitters write: `tools/out/staged`, with figures in
+`$ST/figures/` beside `$ST/documents/` (`tools/s00_common/paths.py`). Use
+another root only when the user names one. Never mix two roots in one run: they can hold
+different copies of the same document. If `ls -d tools/out/staged*/` shows
+other roots, mention them to the user as candidates to clean up.
 
 ## 1. Is there anything to promote?
 
 ```bash
-uv run python $D/delta.py > $S/delta.jsonl 2> $S/delta_summary.txt
-uv run python -m tools.s03_promote.promote --dry-run </dev/null > $S/dry_docs.txt 2>&1
-uv run python -m tools.s03_promote.promote --aircraft --dry-run </dev/null > $S/dry_aircraft.txt 2>&1
-uv run python -m tools.s03_promote.promote --deviations --dry-run </dev/null > $S/dry_deviations.txt 2>&1
-uv run python -m tools.s03_promote.promote --figures --dry-run </dev/null > $S/dry_figures.txt 2>&1
+uv run python $D/delta.py --staged $ST > $S/delta.jsonl 2> $S/delta_summary.txt
+P="uv run python -m tools.s03_promote.promote"
+$P --staged $ST/documents --dry-run </dev/null > $S/dry_docs.txt 2>&1
+$P --aircraft --staged $ST/aircraft --dry-run </dev/null > $S/dry_aircraft.txt 2>&1
+$P --deviations --staged $ST/deviations --dry-run </dev/null > $S/dry_deviations.txt 2>&1
+$P --figures --staged $ST/figures --dry-run </dev/null > $S/dry_figures.txt 2>&1
 ```
 
-If `delta.py` reports `0 files that would change`, **stop**. Tell the user
+If `delta.py` reports `0 files that would change` and `dry_figures.txt`
+writes nothing, **stop**. Tell the user
 there is nothing to promote, mention any orphans the dry runs list, and do
 nothing else. Don't write a log entry.
 
@@ -68,6 +77,7 @@ scalar `fields` changes and a `residual` flag (anything else changed).
 | `versions-removed` | why did it go? | you: find the reason (dry-run flag, `suppress` row) |
 | `markup-lost` | was data/'s markup wrong? | **hold back** unless reading shows it was |
 | `markup-only` / `layout-only` | words unchanged (machine-checked): is the new markup or layout right? | reader, diff mode, a sample |
+| `figure-lines` | the only word change is `[[figure <id>]]` marks added, removed or moved | `figcheck.py` (step 2d), no diff item |
 | `basis-lines` / `references` | is each added, removed or re-parsed line right? | reader, diff mode: every one |
 | `tcds-revision` | the TCB's revision, date or URL changed | `fields.py` for the fields; any basis change is `basis-lines` |
 | deviation `new-file` | is the record what its listing says? | `fields.py`, every field (and every field the listing prints that the record leaves out); readers get a sample of whole records plus field samples |
@@ -81,11 +91,14 @@ is the cached listing, not the PDF: for FAA the DRS listing entry
 EASA the detail page (`input/cache/easa_deviations/detail/{key}.html`). See
 `listing.py`.
 
-**Figures** (`data/figures/{issuer}/{document}/`, docs/DATA_FORMAT.md
-§Figures) are images, not text: `delta.py` doesn't see them. A word hunk that
-only adds or moves a `[[figure <id>]]` line is a figure change. Check figures
-separately (step 2d); a reader looks at each **new** figure (an id not in
-data/, listed as `NEW` in `dry_figures.txt`), never at text describing it.
+**Figures** (`$ST/figures/{issuer}/{document}/`: images plus
+`_figures.json`, docs/DATA_FORMAT.md §Figures) are images, not text:
+`delta.py` doesn't see the images. `figcheck.py` checks every one (step 2d),
+and readers look only at its flags and a sample: at the image itself, never
+at text describing it. A hunk that only adds or moves figure lines is
+`figure-lines`. A hunk where words go as a figure line comes in is `words`:
+the extractor removes the figure's printed labels from the text, and the
+diff reader checks that the removed words are the figure's labels.
 
 The dry runs flag `VERSIONS n → m` (also in
 `tools/out/reports/promote_version_counts.tsv`). Each one needs a reason (a
@@ -97,7 +110,7 @@ accept the file.
 **a. Field values.**
 
 ```bash
-uv run python $D/fields.py --delta $S/delta.jsonl > $S/fields.jsonl 2> $S/fields_summary.txt
+uv run python $D/fields.py --staged $ST --delta $S/delta.jsonl > $S/fields.jsonl 2> $S/fields_summary.txt
 ```
 
 Each line is one distinct check (the same value against the same source in
@@ -137,9 +150,9 @@ stay, as with promote) and build it. Build data/ as well for comparison:
 
 ```bash
 cp -r data $S/cand
-cp -r tools/out/staged/documents/. $S/cand/documents/
-[ -d tools/out/staged/aircraft ] && cp -r tools/out/staged/aircraft/. $S/cand/aircraft/
-[ -d tools/out/staged/deviations ] && mkdir -p $S/cand/deviations && cp -r tools/out/staged/deviations/. $S/cand/deviations/
+for t in documents aircraft deviations figures; do
+  [ -d $ST/$t ] && mkdir -p $S/cand/$t && cp -r $ST/$t/. $S/cand/$t/
+done
 uv run python build.py --data-dir $S/cand --out $S/cand.sqlite   # report: $S/cand_report.json
 uv run python build.py --out $S/base.sqlite                     # report: $S/base_report.json
 ```
@@ -151,8 +164,8 @@ Compare the two reports' row counts, and explain any big drop.
 **c. New damage.** Find hits the staged tree adds over data/:
 
 ```bash
-uv run python $A/checks.py --root tools/out/staged --baseline-root data > $S/new_checks.tsv
-uv run python -m scripts.scan_data --root tools/out/staged > $S/new_scan.tsv   # only hits not in the baseline
+uv run python $A/checks.py --root $ST --baseline-root data > $S/new_checks.tsv
+uv run python -m scripts.scan_data --root $ST > $S/new_scan.tsv   # only hits not in the baseline
 ```
 
 These cover documents and aircraft only; deviation records are covered by
@@ -165,25 +178,63 @@ items must-read. A confirmed one is a blocker for its file. Hits that are
 plainly expected (e.g. `regulation-no-refs` on a Part with no document in
 data/) can be noted and dismissed without reading.
 
-**d. Figures.** By script: every staged figure line names an image in its
-document's staged `_figures.json`, every image's SHA-256 and header size
-match its entry, and each `source_locator` names a page the source PDF has
-(`pdfinfo`). The build in 2b checks the first two again. Then for each new
-figure, render its source page (`pdftoppm -r 60 -f N -l N`) and give a
-reader both images and the provision's text around the figure line, asking:
-is the crop the whole figure (no part cut off, no body text or neighbouring
-figure inside), and is it where the text needs it? Log a crop that cuts the
-figure or swallows text as `major`; one in the wrong paragraph as
-`blocker`. Budget about 1.5k tokens per figure.
+**d. Figures.**
+
+```bash
+uv run python $D/figcheck.py --staged $ST --panels $S/panels \
+    > $S/figures.jsonl 2> $S/figures_summary.txt
+```
+
+One line per staged figure, checked against the documents promotion would
+leave (data/ with `$ST/documents` on top). For every figure: the image
+exists, its SHA-256 and header match its entry, a figure line places it, and
+it is `new`, `changed` or `same` as data/. New and changed figures cut from
+a PDF (`source_locator` `<file> p.N bbox …`) also get these checks: the page
+exists and the bbox is on it; `cut-<side>` (ink runs across the crop's edge,
+so the drawing is cut short); `text-crosses-edge` / `prose-inside` (the crop
+cuts a text line or holds body text); `placement` (the words before the
+figure line aren't on the pages up to N; checked once per run of
+consecutive figures). Web figures (FAA) must equal their cached download in
+`input/cache/figures/`. Page N is rendered at 50 dpi into `$S/panels/` for
+the readers.
+
+Verdicts: `error` (the build fails on it, so 2b fails too; a blocker for
+the document), `flag`, `unverifiable`, `ok`. Read `figures_summary.txt`
+before planning. Many flags of one kind in one PDF mean one extractor
+defect (2026-12-05: CS25-3/-7/-11 drawings cut into horizontal strips,
+about 90 figures). `batches.py` reads three of each such group and lists
+the rest as capped. The readers' verdict on those three decides the whole
+group.
+
+**e. Duplicate figures** (report only, never a reason to hold):
+
+```bash
+uv run python $D/figsimilar.py --staged $ST --items $S/batches/dup_figures.jsonl \
+    > $S/fig_similar.tsv 2> $S/fig_similar_summary.txt
+```
+
+This compares the new staged figures with each other and with data/figures/
+(what the database holds). `exact`: the same bytes in two documents. `near`:
+the same picture in different bytes (64-bit difference hash within 6 bits,
+aspect within 8%), such as one drawing re-cut from each amendment's PDF, or
+an EASA CS figure that FAA prints too. These are candidates for a later
+consolidation task. Don't merge, drop or rename anything here. When there
+are `near` clusters, `dup_figures.jsonl` holds up to 8 of them (clusters
+that span documents first). Dispatch it as one more figure-mode reader
+(after `batches.py`, which writes the same folder). It answers same figure
+or different for each member, which keeps the threshold honest. Its token use counts in
+the run's estimate.
 
 ## 3. Plan the reading, within a budget
 
 ```bash
-uv run python $D/batches.py --delta $S/delta.jsonl --fields $S/fields.jsonl \
+uv run python $D/batches.py --staged $ST --delta $S/delta.jsonl \
+    --fields $S/fields.jsonl --figures $S/figures.jsonl \
     --hits $S/new_checks.tsv --hits $S/new_scan.tsv --out-dir $S/batches
 ```
 
-It builds items in three modes (see `items.py`, and the modes in READER.md):
+It builds items in four modes (see `items.py`, `figitems.py`, and the modes
+in READER.md):
 
 - **field**: every field flag and unverifiable field, plus a sample of 20
   passes per verbatim/date field, stratified by manufacturer or document.
@@ -196,24 +247,30 @@ It builds items in three modes (see `items.py`, and the modes in READER.md):
 - **full**: new content (new or added versions, a TCB not in data/, a new
   deviation record with its listing excerpt). A new TCB that is
   byte-identical to one already in data/ is skipped.
+- **figure**: one new or changed figure: the image, its source page at 50
+  dpi with the bbox in pixels (or, for a web figure, the cached download),
+  figcheck's flags, and the text around the figure line.
 
 Always read: words, versions-added, basis-line diffs, new or added TCBs,
-field flags (deviation ones included), anything with a new hit. Sampled:
+field flags (deviation ones included), figure flags and unverifiable
+figures (at most 3 per source PDF and flag kind; the rest are listed in
+`plan.json` `figure_capped`), anything with a new hit. Sampled:
 field passes (20 per field; deviation `listed` fields share one pool of 20,
 and deviation stage, final and citations get 20 each; `cited` FR-cite
 passes get `--cite-sample 4`, since the rows were reviewed once already and
 the sample tests the script), layout-only and
 markup-only (8 each), new-file document versions (all when ≤24, else 24
 stratified), new deviation records (`--dev-sample 16`, stratified by issuer,
-kind and stage). Never read: verified fields beyond the sample, new
+kind and stage), figures that passed (`--fig-sample 12` per document,
+stratified by source PDF; at most 4 for web figures). Never read: verified fields beyond the sample, new
 deviation records beyond the sample, markup-lost (held), TCBs identical to
-data/.
+data/, `figure-lines` hunks, figures the same as in data/, figcheck errors.
 
 **Before dispatching**, read `$S/batches/plan.json` and tell the user in one
 line: items, batches, estimated tokens, and any downscale steps. The budget
 is `--budget 400000` (target), `--hard-stop 800000`. Over the budget,
-`batches.py` shrinks the samples (layout/markup, then field passes, then
-new documents, then deviation records, then FR cites). If the must-read alone is over the hard stop, it writes no
+`batches.py` shrinks the samples (layout/markup, then figures, then field
+passes, then new documents, then deviation records, then FR cites). If the must-read alone is over the hard stop, it writes no
 batches and exits 3. Then **stop and ask the user**: the change is
 pipeline-sized, and should be split (e.g. promote aircraft and documents
 separately, or one issuer at a time) or given an explicit larger budget.
@@ -226,7 +283,8 @@ general-purpose), at most 16 at once (`plan.json` `waves`; the harness
 allows 20). Start the next wave as readers finish. Prompt:
 
 > Read `.claude/skills/audit-data/reference/READER.md`: *Core*, *Output* and
-> the sections for **<mode> mode**. Your batch is `$S/batches/<name>.jsonl`:
+> the sections for **<mode> mode** (for a figure batch, only *Mode:
+> figure*). Your batch is `$S/batches/<name>.jsonl`:
 > staged changes about to be promoted into data/. Write your findings to
 > `$S/findings/<name>.jsonl`. Patterns already known (don't suggest them as
 > candidates): <the last run's Check candidates line from
@@ -252,6 +310,11 @@ Hold back a file when it has any of:
 - `markup-lost` that no reading justifies;
 - versions removed, or a `VERSIONS` flag, with no reason found;
 - a confirmed new hit from step 2c;
+- a figcheck `error` (the build fails), or a confirmed figure problem: a
+  figure in the wrong place (`blocker`), or one cut short or holding body
+  text (`major`, but new damage: hold it). Hold the files that place the
+  figure. In a capped flag group, two or more confirmed readings hold the
+  whole group, and none confirmed accepts it;
 - (deviation) a field a reader confirms the listing contradicts, when it
   misleads (wrong number, title, stage or `final` link).
 
@@ -290,16 +353,19 @@ uv run python -m tools.s03_promote.promote --aircraft --staged $S/approved/aircr
     --accept <relpath> ... </dev/null
 uv run python -m tools.s03_promote.promote --deviations --staged $S/approved/deviations \
     --accept <relpath> ... </dev/null
+uv run python $D/approved_figures.py --approved $S/approved --staged $ST \
+    > $S/approved_figures.txt                 # the --accept paths, one per line
 uv run python -m tools.s03_promote.promote --figures --staged $S/approved/figures \
-    --accept <issuer>/<document>/_figures.json </dev/null
+    $(sed 's/^/--accept /' $S/approved_figures.txt) </dev/null
 ```
 
 Figures go with their documents. The build fails both on a figure line whose
-image isn't in data/figures/ and on a listed image no figure line places, so
-the approved `figures/{issuer}/{document}/` folder must match the approved
-provisions: start from the staged folder, and for every figure that only a
-held-back file places (and data/ doesn't place already), drop its image and
-its `_figures.json` entry from the approved copy.
+image isn't in data/figures/ and on a listed image no figure line places.
+`approved_figures.py` writes each approved `figures/{issuer}/{document}/`
+to hold exactly the images that data/ plus the approved documents place
+(from `$ST/figures` or data/), with `_figures.json` to match. Run it once
+the approved documents are in place. Promote figures after documents and
+before the build.
 
 `--accept` paths are relative to `data/documents/` (or `data/aircraft/`,
 `data/deviations/`), one per changed file. New files need no `--accept`. The orphan list from a run
@@ -310,9 +376,9 @@ Afterwards:
 
 ```bash
 uv run python build.py                        # must pass, zero unresolved
-uv run python -m tools.s03_promote.promote --dry-run </dev/null   # only held-back files left
-uv run python -m tools.s03_promote.promote --deviations --dry-run </dev/null   # likewise
-uv run python -m tools.s03_promote.promote --figures --dry-run </dev/null   # likewise
+$P --staged $ST/documents --dry-run </dev/null   # only held-back files left
+$P --deviations --staged $ST/deviations --dry-run </dev/null   # likewise
+$P --figures --staged $ST/figures --dry-run </dev/null   # only held-back figures
 ```
 
 ## 6. Log and report
@@ -323,10 +389,16 @@ classes, what scripts checked (fields.py counts), what was read (items by
 reason, from `plan.json`, and what was sampled), estimated and actual
 subagent tokens, files promoted, files held back (each with its finding ID),
 and orphans left for the user. Then list the findings, grouped by cause.
+Duplicate figures go in as one `minor` finding (category `figure-table`):
+cluster counts from `fig_similar_summary.txt`, the reader's same/different
+tally, the largest clusters (members and locators), and the command
+that regenerates the full list (`figsimilar.py --staged …`), since `$S`
+doesn't last.
 
 Tell the user, briefly:
 - what was promoted and what was held back, and why;
-- how many findings were logged (blockers first);
+- how many findings were logged (blockers first), and the duplicate-figure
+  clusters found (for consolidation later);
 - estimated vs actual reading cost;
 - that the changes in `data/` (and `data/promotion.json`) are uncommitted
   and ready for them to review and commit.
@@ -342,9 +414,14 @@ Tell the user, briefly:
 | `cites.py` | `cited`: FR cites from a reviewed override, checked against the FR copy | `test_cites.py` |
 | `items.py` | builds field/diff/full items from a delta row (deviation records too); dedup | `test_batches.py` |
 | `batches.py` | selection, sampling, cost estimate, downscale, packing | `test_batches.py` |
+| `figcheck.py` | every staged figure: files, placement, PDF crop edges and text, web bytes; page panels | `test_figcheck.py` |
+| `figpdf.py` | poppler helpers for figcheck (page size, text boxes, ink across an edge, renders) | `test_figcheck.py` |
+| `figitems.py` | figure items from figures.jsonl: flags (capped per group) and the sample | `test_figcheck.py` |
+| `figsimilar.py` | exact and near-duplicate figures, staged and data/ (report only) | `test_figcheck.py` |
+| `approved_figures.py` | the approved figures tree, matching the approved documents | `test_figcheck.py` |
 
 ```bash
-uv run pytest .claude/skills/promote-staged/scripts/   # with PYTHONPATH as above
+uv run pytest .claude/skills/promote-staged/scripts/   # with PYTHONPATH as above; needs poppler, ImageMagick
 ```
 
 Cost constants (`READER_OVERHEAD`, `BASE` in `batches.py`) are estimates
