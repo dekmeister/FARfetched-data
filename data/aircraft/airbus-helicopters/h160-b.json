@@ -1,0 +1,485 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "H160-B",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.516",
+        "revision": "5",
+        "revision_date": "2025-04-22",
+        "source_url": "https://www.easa.europa.eu/en/downloads/116309/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "- Certification Specifications for Large Rotorcraft, CS-29 Amendment 3, dated 11 December 2012 except for the following:",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-3"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "- 29.917, 29.927, and 29.1585 of CS-29 Amdt. 5, dated 14 June 2018;",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-5",
+              "provisions": [
+                "917",
+                "927",
+                "1585"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "- 29.865 of CS-29 Amdt. 8, dated 24 June 2020 for external loads.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-8",
+              "provisions": [
+                "865"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 4,
+          "entry_type": "regulation",
+          "raw_reference": "- 29.801 (c)(2), 29.805 (c), 29.807 (d)(1), 29.807 (d)(2), 29.809 (c), 29.811 (h)(2), 29.1415 (b)(1), 29.1415 (b)(2), 29.1415 (c), 29.1555 (d)(2), 29.1561 (a)(c), and 29.1587 (c) of CS-29 Amdt. 11, dated 27 January 2023.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "801"
+              ],
+              "paragraph": "(c)(2)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "805"
+              ],
+              "paragraph": "(c)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "807"
+              ],
+              "paragraph": "(d)(1)(d)(2)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "809"
+              ],
+              "paragraph": "(c)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "811"
+              ],
+              "paragraph": "(h)(2)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "1415"
+              ],
+              "paragraph": "(b)(1)(b)(2)(c)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "1555"
+              ],
+              "paragraph": "(d)(2)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "1561"
+              ],
+              "paragraph": "(a)(c)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "1587"
+              ],
+              "paragraph": "(c)"
+            }
+          ]
+        },
+        {
+          "display_order": 5,
+          "entry_type": "special_condition",
+          "raw_reference": "SC B-03 - Search and Rescue (SAR) modes certification",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "special_condition",
+          "raw_reference": "SC E-01 - Extended Take-Off Power Duration",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "special_condition",
+          "raw_reference": "-SC F-01 - Protection from the effects of High Intensity Radiated Fields (HIRF)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 8,
+          "entry_type": "special_condition",
+          "raw_reference": "-SC F-13 - Non-rechargeable Lithium Battery Installations",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "special_condition",
+          "raw_reference": "-SC F-35 - Equipment, Systems and Network Information Security",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "other",
+          "raw_reference": "DEV D-21 - 29.735 (c)(2) - Electric Brake Slope Landing",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 11,
+          "entry_type": "other",
+          "raw_reference": "DEV D-23 - 29.865 (a), 29.1301 (d), 29.1309 (a), (b) - COLLINS AEROSPACE \u2018Population 2\u2019 Hoist System Installation. See Note 8.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 12,
+          "entry_type": "elos",
+          "raw_reference": "-ESF D-15 - 29.807 (c) - Passenger emergency exits / other than side-of-fuselage",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "807",
+              "paragraph": "(c)"
+            }
+          ]
+        },
+        {
+          "display_order": 13,
+          "entry_type": "elos",
+          "raw_reference": "-ESF D-16 - 29.807 (d)(2) and (d)(3) - Ditching emergency exit for passengers",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "807",
+              "paragraph": "(d)(2)(d)(3)"
+            }
+          ]
+        },
+        {
+          "display_order": 14,
+          "entry_type": "elos",
+          "raw_reference": "ESF D-19 - 29.807 (a)(4) - Passenger emergency exits",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "807",
+              "paragraph": "(a)(4)"
+            }
+          ]
+        },
+        {
+          "display_order": 15,
+          "entry_type": "elos",
+          "raw_reference": "ESF D-22 - 29.807 (c) - Use of flight crew emergency exits for passenger evacuation with the rotorcraft on its side. See Note 9.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "807",
+              "paragraph": "(c)"
+            }
+          ]
+        },
+        {
+          "display_order": 16,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-07 - 29.1203 (d) - Fire detection electrical circuit testability",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1203",
+              "paragraph": "(d)"
+            }
+          ]
+        },
+        {
+          "display_order": 17,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-28 - 29.1145 - Ignition Switches",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1145"
+            }
+          ]
+        },
+        {
+          "display_order": 18,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-29 - 29.1195 - Multipurpose Fire Extinguishing System",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1195"
+            }
+          ]
+        },
+        {
+          "display_order": 19,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-35 - 29.1191 - Backside Fire Ignition \u2013 except for configurations where direct compliance with 29.1191 was demonstrated. See Note 10.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1191"
+            }
+          ]
+        },
+        {
+          "display_order": 20,
+          "entry_type": "elos",
+          "raw_reference": "ESF F-03 - 29.1305, 29.1351, 29.1435 - Part time display of vehicle parameters",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1305"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1351"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1435"
+            }
+          ]
+        },
+        {
+          "display_order": 21,
+          "entry_type": "elos",
+          "raw_reference": "ESF F-04 - 29.1303 (g)(2), CS 29 App B VIII (a)(2) - Independent Power Source for Standby Attitude Instrument",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1303",
+              "paragraph": "(g)(2)"
+            }
+          ]
+        },
+        {
+          "display_order": 22,
+          "entry_type": "elos",
+          "raw_reference": "ESF F-05 - CS-29, Appendix B VIII c \u2013 Thunderstorm Lights",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 23,
+          "entry_type": "elos",
+          "raw_reference": "ESF FCD-01- CS-FCD T3 Evaluation Process",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 24,
+          "entry_type": "elos",
+          "raw_reference": "ESF G-03 - 29.1305, 29.1309, 29.1525, 29.1549 - Engine Training Mode",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1305"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1309"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1525"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1549"
+            }
+          ]
+        },
+        {
+          "display_order": 25,
+          "entry_type": "elos",
+          "raw_reference": "ESF G-05 - 29.1545, 29.1549 - Airspeed and Powerplant indicators green arcs",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1545"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1549"
+            }
+          ]
+        },
+        {
+          "display_order": 26,
+          "entry_type": "elos",
+          "raw_reference": "ESF G-06 - 29.1555 (c)(1) - Usable fuel capacity marking",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1555",
+              "paragraph": "(c)(1)"
+            }
+          ]
+        },
+        {
+          "display_order": 27,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN No. EASA.R.516",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        },
+        {
+          "display_order": 28,
+          "entry_type": "other",
+          "raw_reference": "Chapter 2 of Part II of Volume II, Third Edition (Amdt. 8) of ICAO Annex 16 to the Chicago Convention (as implemented in CS-34, Amdt. 2, dated 12 January 2016)",
+          "applicability": null,
+          "applicability_notes": "Emission Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

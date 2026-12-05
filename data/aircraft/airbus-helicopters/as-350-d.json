@@ -1,0 +1,55 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "AS 350 D",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.008",
+        "revision": "19",
+        "revision_date": "2025-12-11",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7945/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "normal"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "FAR Part 27, Amdts. 1 to 10 included",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "27",
+              "to": "27-10"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "special_condition",
+          "raw_reference": "Complementary and Special Conditions defined in DGAC FR letters 6518, dated 17 August 1976 and 6437, dated 28 July 1977",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 3,
+          "entry_type": "other",
+          "raw_reference": "see TCDSN EASA.R.008",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

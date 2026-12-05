@@ -25,7 +25,70 @@
           "raw_reference": "CS-VLA Amdt. 1, 5 May 2009 amended with CS 23.2605(b)(c) Amdt. 5 in addition, for aircraft embodying: MOD-BCV-22-013 \u201cTitanium Firewall\u201d: CS 23.2440 Amdt. 6; MOD-BCV-21-027 \u201cAutopilot \u2013 Garmin GFC 500\u201c: CS 23 Amdt. 5: 23.2205, 23.2225(a), 23.2300(a), 23.2500, 23.2510(a), 23.2520(a). CS-ACNS Issue 2, 30 April 2019.",
           "applicability": null,
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-5",
+              "provisions": [
+                "2605"
+              ],
+              "paragraph": "(b)(c)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-6",
+              "provisions": [
+                "2440"
+              ]
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-5",
+              "provisions": [
+                "2205",
+                "2500"
+              ]
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-5",
+              "provisions": [
+                "2225"
+              ],
+              "paragraph": "(a)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-5",
+              "provisions": [
+                "2300"
+              ],
+              "paragraph": "(a)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-5",
+              "provisions": [
+                "2510"
+              ],
+              "paragraph": "(a)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-5",
+              "provisions": [
+                "2520"
+              ],
+              "paragraph": "(a)"
+            }
+          ]
         },
         {
           "display_order": 2,

@@ -1,0 +1,55 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "SA 341 G",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.125",
+        "revision": "2",
+        "revision_date": "2017-02-14",
+        "source_url": "https://www.easa.europa.eu/en/downloads/16524/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "normal"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "FAR 27, edition dated 1 February 1965 (Amdt. 27-1 to 27-4 included) with the SGAC additional Special Conditions notified with letter SGAC n\u00b0 4986, dated 2 September 1971). For IFR version, it has been verified that the aircraft equipped according to Aerospatiale drawing ref 341 A/MR 0345 complies with document FAA EU 100 \u201cAcceptable criteria for compliance with FAR 27.141 and 29.141 Instrument flight\u201d, dated 15 February 1971.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "27",
+              "to": "27-4"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "special_condition",
+          "raw_reference": "Refer to \u00a71 certification basis (see II.2)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 3,
+          "entry_type": "other",
+          "raw_reference": "Complies with the essential requirements by virtue of early TC date, see also TCDSN N\u00b0 EASA.R.125",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

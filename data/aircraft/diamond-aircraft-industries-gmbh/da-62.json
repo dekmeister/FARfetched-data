@@ -117,7 +117,16 @@
           "raw_reference": "CS 23.573 Damage tolerance and fatigue evaluation of structures (CS 23, amendment 2)",
           "applicability": "FAA agrees with the EASA assessment for the changed product rule regarding the changes for this derivative model. The following are required regulations determined by the EASA that applicable due to the significantly changed areas",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-2",
+              "provisions": [
+                "573"
+              ]
+            }
+          ]
         },
         {
           "display_order": 12,
@@ -125,7 +134,16 @@
           "raw_reference": "CS 23.603 Materials and workmanship (CS 23, amendment 2)",
           "applicability": "FAA agrees with the EASA assessment for the changed product rule regarding the changes for this derivative model. The following are required regulations determined by the EASA that applicable due to the significantly changed areas",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-2",
+              "provisions": [
+                "603"
+              ]
+            }
+          ]
         },
         {
           "display_order": 13,
@@ -133,7 +151,16 @@
           "raw_reference": "CS 23.613 Material strength and properties and design values (CS 23, amendment 2)",
           "applicability": "FAA agrees with the EASA assessment for the changed product rule regarding the changes for this derivative model. The following are required regulations determined by the EASA that applicable due to the significantly changed areas",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-2",
+              "provisions": [
+                "613"
+              ]
+            }
+          ]
         },
         {
           "display_order": 14,
@@ -141,7 +168,16 @@
           "raw_reference": "CS 23.629 Flutter (CS 23, amendment 2)",
           "applicability": "FAA agrees with the EASA assessment for the changed product rule regarding the changes for this derivative model. The following are required regulations determined by the EASA that applicable due to the significantly changed areas",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-2",
+              "provisions": [
+                "629"
+              ]
+            }
+          ]
         },
         {
           "display_order": 15,
@@ -149,7 +185,16 @@
           "raw_reference": "CS 23.775 Windshields and windows (CS 23, amendment 4)",
           "applicability": "FAA agrees with the EASA assessment for the changed product rule regarding the changes for this derivative model. The following are required regulations determined by the EASA that applicable due to the significantly changed areas",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-4",
+              "provisions": [
+                "775"
+              ]
+            }
+          ]
         },
         {
           "display_order": 16,
@@ -157,7 +202,16 @@
           "raw_reference": "CS 23.1419 Ice protection (CS 23, amendment 4)",
           "applicability": "FAA agrees with the EASA assessment for the changed product rule regarding the changes for this derivative model. The following are required regulations determined by the EASA that applicable due to the significantly changed areas",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-4",
+              "provisions": [
+                "1419"
+              ]
+            }
+          ]
         },
         {
           "display_order": 17,
@@ -165,7 +219,16 @@
           "raw_reference": "CS 23.851 Fire extinguishers (CS 23, amendment 2)",
           "applicability": "Based on editorial changes or references to guidance material the following later amendments apply",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-2",
+              "provisions": [
+                "851"
+              ]
+            }
+          ]
         },
         {
           "display_order": 18,
@@ -173,7 +236,16 @@
           "raw_reference": "CS 23.909 Turbo charger system (CS 23, amendment 2)",
           "applicability": "Based on editorial changes or references to guidance material the following later amendments apply",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-2",
+              "provisions": [
+                "909"
+              ]
+            }
+          ]
         },
         {
           "display_order": 19,
@@ -181,7 +253,16 @@
           "raw_reference": "CS 23.0049 Stalling Speed (CS 23, amendment 1)",
           "applicability": "DAI elected to comply with the following requirements",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-1",
+              "provisions": [
+                "49"
+              ]
+            }
+          ]
         },
         {
           "display_order": 20,
@@ -197,7 +278,16 @@
           "raw_reference": "CS 23.562 Emergency landing dynamic conditions (CS 23, amendment 1)",
           "applicability": "DAI elected to comply with the following requirements",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-1",
+              "provisions": [
+                "562"
+              ]
+            }
+          ]
         },
         {
           "display_order": 22,
@@ -221,7 +311,16 @@
           "raw_reference": "CS 23.1326 Pitot heat indication system (CS 23, amendment 3)",
           "applicability": "DAI elected to comply with the following requirements",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-3",
+              "provisions": [
+                "1326"
+              ]
+            }
+          ]
         },
         {
           "display_order": 25,
@@ -229,7 +328,16 @@
           "raw_reference": "CS 23.1431 Electronic equipment (CS 23, amendment 3)",
           "applicability": "DAI elected to comply with the following requirements",
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-23",
+              "to": "CS23-3",
+              "provisions": [
+                "1431"
+              ]
+            }
+          ]
         },
         {
           "display_order": 26,

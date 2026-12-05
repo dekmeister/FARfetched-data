@@ -79,7 +79,150 @@
           "raw_reference": "FAR 23.1325 (b)(1)(ii)(iii)(2)(i) as amended through 23-50; FAR 23.1329 as amended through 23- 49; FAR 23.1337 (b)(1) as amended through 23-51; FAR 23.1351(a)(1)(2)(i) (b)(1)(2)(3) (c)(4)(d)(1) (g) as amended through 23-49; FAR 23.1353 (h) as amended through 23-49; FAR 23.1365 (a) (b) (d) (e) as amended through 23-49; FAR 23.1431 (a) (b) (d) (e) as amended through 23-49; FAR 23.1543 (b) (c) as amended through 23-50; FAR 23.1545 (a) (b)(1)(2)(3)(4) as amended through 23-50; FAR 23.1553 through amendment. 23-50; FAR 23.1555 (a) (b) (e)(2) as amended through 23-50; FAR 23.1563 (a) as amended through 23-50; FAR 23.1567 (a) as amended through 23-50; FAR 23.1581 (a) (b)(2)(3) (c) (f) as amended through 23-50; FAR 23.1583 (h) (m) (n) as amended through 23-50; FAR 23.1585 (j) through amendment. 23-50.",
           "applicability": null,
           "applicability_notes": null,
-          "references": []
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1325"
+              ],
+              "paragraph": "(b)(1)(ii)(iii)(2)(i)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1329"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-51",
+              "provisions": [
+                "1337"
+              ],
+              "paragraph": "(b)(1)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1351"
+              ],
+              "paragraph": "(a)(1)(2)(i) (b)(1)(2)(3) (c)(4)(d)(1) (g)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1353"
+              ],
+              "paragraph": "(h)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1365"
+              ],
+              "paragraph": "(a) (b) (d) (e)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-49",
+              "provisions": [
+                "1431"
+              ],
+              "paragraph": "(a) (b) (d) (e)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1543"
+              ],
+              "paragraph": "(b) (c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1545"
+              ],
+              "paragraph": "(a) (b)(1)(2)(3)(4)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1553"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1555"
+              ],
+              "paragraph": "(a) (b) (e)(2)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1563"
+              ],
+              "paragraph": "(a)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1567"
+              ],
+              "paragraph": "(a)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1581"
+              ],
+              "paragraph": "(a) (b)(2)(3) (c) (f)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1583"
+              ],
+              "paragraph": "(h) (m) (n)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "23",
+              "to": "23-50",
+              "provisions": [
+                "1585"
+              ],
+              "paragraph": "(j)"
+            }
+          ]
         },
         {
           "display_order": 6,
@@ -183,7 +326,7 @@
         {
           "display_order": 6,
           "entry_type": "special_condition",
-          "raw_reference": "CRI F-07 Software Aspects of Certification, Application",
+          "raw_reference": "CRI F-07 Software Aspects of Certification, Application of DO-178B Field Loadable Software and user modifiable Software",
           "applicability": null,
           "applicability_notes": null,
           "references": []
@@ -191,7 +334,7 @@
         {
           "display_order": 7,
           "entry_type": "special_condition",
-          "raw_reference": "of DO-178B Field Loadable Software and user modifiable Software",
+          "raw_reference": "CRI F-52 Protection from Effects of High Intensity Radiated Fields (HIRF)",
           "applicability": null,
           "applicability_notes": null,
           "references": []
@@ -199,7 +342,7 @@
         {
           "display_order": 8,
           "entry_type": "special_condition",
-          "raw_reference": "CRI F-52 Protection from Effects of High Intensity Radiated Fields (HIRF)",
+          "raw_reference": "CRI F-53 Protection from Effect of Lightning Strike - Direct Effects",
           "applicability": null,
           "applicability_notes": null,
           "references": []
@@ -207,21 +350,13 @@
         {
           "display_order": 9,
           "entry_type": "special_condition",
-          "raw_reference": "CRI F-53 Protection from Effect of Lightning Strike - Direct Effects",
-          "applicability": null,
-          "applicability_notes": null,
-          "references": []
-        },
-        {
-          "display_order": 10,
-          "entry_type": "special_condition",
           "raw_reference": "CRI F-54 Protection from Effect of Lightning Strike - Indirect Effects",
           "applicability": null,
           "applicability_notes": null,
           "references": []
         },
         {
-          "display_order": 11,
+          "display_order": 10,
           "entry_type": "other",
           "raw_reference": "ICAO Annex 16, Volume I, Part II (further details refer to TCDSN.IM.A.516)",
           "applicability": null,

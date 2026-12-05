@@ -1,0 +1,444 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "EC 225 LP",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.002",
+        "revision": "18",
+        "revision_date": "2025-10-07",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7955/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "JAR 29, Change 1 effective 1 December 1999",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "CS 29.1465 Amdt.3 - Vibration Health Monitoring for Airworthiness Credit (F-09), see Note 7",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-3",
+              "provisions": [
+                "1465"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "For helicopters equipped with MOD 07-53048 MGB modification, see Note 8.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 4,
+          "entry_type": "special_condition",
+          "raw_reference": "- Minimum in flight experience (B-01).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "special_condition",
+          "raw_reference": "- SAR (Search and Rescue) system (B-02).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "special_condition",
+          "raw_reference": "- Water Bombing System (B-05).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "special_condition",
+          "raw_reference": "- External loads, JAR 29.865 Amdt. 2 (D-06).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.865",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 8,
+          "entry_type": "special_condition",
+          "raw_reference": "- Protection from the effects of High Intensity Radiated Field (HIRF) (F-02).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "special_condition",
+          "raw_reference": "- Non-rechargeable Lithium Battery Installations (F-13).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "special_condition",
+          "raw_reference": "- Helicopter limited icing approval (O-01).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 11,
+          "entry_type": "exemption",
+          "raw_reference": "- JAR 29.562 Emergency dynamic landing conditions (C-02).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.562",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 12,
+          "entry_type": "exemption",
+          "raw_reference": "- JAR 29.952(a)(c)(d)(e)(f)(g) Fuel system crash resistance (E-01).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.952(a)(c)(d)(e)(f)(g)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 13,
+          "entry_type": "exemption",
+          "raw_reference": "- JAR 29.955(b) Fuel transfer (E-05).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.955(b)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 14,
+          "entry_type": "exemption",
+          "raw_reference": "- partial exemption: JAR 29.963(b) Fuel tanks: general; Puncture resistance (E-02).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.963(b)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 15,
+          "entry_type": "other",
+          "raw_reference": "- ADS-B Out Extended Squitter & EHS Installation with Transponder TDR-94D equipment (MOD 332P690408.05) (F-11).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 16,
+          "entry_type": "other",
+          "raw_reference": "- Reversion to FAR 29, Amdt. 24 as follows: \u2022 FAR 29.561 (b)(3) Emergency landing conditions- general (C-01).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 17,
+          "entry_type": "other",
+          "raw_reference": "- Partial reversions to FAR 29, Amdt. 24 as follows: \u2022 FAR 29.571 Fatigue evaluation of structure (C-03). \u2022 FAR 29.785 Seat, berth, safety belts, and harnesses (D-01).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 18,
+          "entry_type": "other",
+          "raw_reference": "- JAR 29.785 (a), Installation of side-facing seats (D-09).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 19,
+          "entry_type": "other",
+          "raw_reference": "- JAR 29.562 (a), Installation of side-facing seats (D-09).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 20,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.173, JAR 29.175 Static longitudinal Stability (B-03).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.173",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 29.175",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 21,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29 App B \u00a7IV IFR Static longitudinal Stability \u2013 Airspeed stability (B 04).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 22,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.571 Fatigue evaluation of structure for changed metallic PSE (C-04).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.571",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 23,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.807 (c)(1) Passenger emergency exits other than side-of-fuselage (D-02).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.807 (c)(1)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 24,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.813 (a), JAR 29.815 Emergency exit access - Main aisle width (D-03).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.813 (a)",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 29.815",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 25,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29. 807 (d)(2) Ditching emergency exits for passengers (D-07).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29. 807 (d)(2)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 26,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.601, JAR 29.603, JAR 29.605, JAR 29.865 Hoist installation (D-10)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.601",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 29.603",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 29.605",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 29.865",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 27,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.923 (a)(2) Rotor drive system and control mechanism tests (E-03).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.923 (a)(2)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 28,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1303 (j) VNE aural warning (F-01).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1303 (j)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 29,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1545 (b)(4) Airspeed indicators markings (G-01).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1545 (b)(4)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 30,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1549 (b) Powerplant instruments markings (G- 02).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1549 (b)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 31,
+          "entry_type": "elos",
+          "raw_reference": "- CS 29.923 and CS 29.927 Amdt. 4 (E-09), for helicopters equipped with MOD 07-53048.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "923",
+              "at": "CS29-4"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "927",
+              "at": "CS29-4"
+            }
+          ]
+        },
+        {
+          "display_order": 32,
+          "entry_type": "elos",
+          "raw_reference": "- CS 29.923 and CS 29.927 Amdt. 4 (E-10), for helicopters equipped with design change SP07.53069 or SP07.53070.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "923",
+              "at": "CS29-4"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "927",
+              "at": "CS29-4"
+            }
+          ]
+        },
+        {
+          "display_order": 33,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN EASA.R.002",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        },
+        {
+          "display_order": 34,
+          "entry_type": "other",
+          "raw_reference": "Compliant with ICAO Annex 16 Volume 2 - Fuel Discharge",
+          "applicability": null,
+          "applicability_notes": "Emission Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "manufacturer": "Airbus Helicopters Deutschland GmbH",
+  "manufacturer_group": "Airbus",
+  "model_designation": "MBB-BK117 D-3m",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.010",
+        "revision": "22",
+        "revision_date": "2026-06-22",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7941/en",
+        "holder": "Airbus Helicopters Deutschland GmbH"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "- For significantly affected areas with respect to MBB-BK117 D-2: CS-29 Amdt. 4 for the following requirements: CS 29.571, CS 29.573.",
+          "applicability": "For significantly affected areas with respect to MBB-BK117 D-2",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-4",
+              "provisions": [
+                "571",
+                "573"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "- For the remaining areas, systems, parts or appliances: CS 29.865 Amdt. 8;",
+          "applicability": "For the remaining areas, systems, parts or appliances",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-8",
+              "provisions": [
+                "865"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "CS 29.1465 Amdt. 5;",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-5",
+              "provisions": [
+                "1465"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 4,
+          "entry_type": "regulation",
+          "raw_reference": "CS-29 Amdt. 4 for the requirements listed below: CS 29.610, CS 29.631, CS 29.1316, CS 29.1317, CS 29.1501, CS 29.1593, CS 29 Appendix A 29.4;",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "regulation",
+          "raw_reference": "CS-29 Amdt. 2 for the requirements listed below: CS 29.1, CS 29.25, CS 29.59, CS 29.62, CS 29.67, CS 29.77, CS 29.81, CS 29.85, CS 29.143, CS 29.173, CS 29.175, CS 29.177, CS 29.351, CS 29.602, CS 29.923, CS 29.1323, CS 29.1329, CS 29.1351, CS 29.1359, CS 29.1457, CS 29.1459, CS 29.1587, CS 29 Appendix B.V, CS 29 Appendix B.VII;",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "regulation",
+          "raw_reference": "FAR 29 Amdt. 40 for all the other applicable requirements except for: For cockpit windscreens only FAR 29.631 Amdt. 40 is not applicable. For unaffected parts from BK117 C-1, FAR 29.863 Amdt. 16 is applicable. For FAR 29.1011 (b),(e), FAR 29.1019 and FAR 29.1021 (for MGB only) (see Note 5), FAR 29 Amdt. 16 is applicable.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "special_condition",
+          "raw_reference": "- 30 min Extended Power Rating",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 8,
+          "entry_type": "special_condition",
+          "raw_reference": "- Rechargeable Lithium Battery Installations",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "special_condition",
+          "raw_reference": "- Non-rechargeable Lithium Battery Installations",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "special_condition",
+          "raw_reference": "- Cybersecurity (For EASA Approval 10088708: certification basis for the original product amended by additional airworthiness requirements 29.1319 and A29.5 as CS 29 Amdt. 11.)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1319"
+            }
+          ]
+        },
+        {
+          "display_order": 11,
+          "entry_type": "other",
+          "raw_reference": "- CS 29.865(a), CS 29.1301(d), CS 29.1309(a)(b) Amdt. 8 for COLLINS AEROSPACE \u2018Population 2\u2019 Hoist System Installation",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 12,
+          "entry_type": "elos",
+          "raw_reference": "- FAR 29.807 (a)(4), (for emergency exit)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "807",
+              "paragraph": "(a)(4)"
+            }
+          ]
+        },
+        {
+          "display_order": 13,
+          "entry_type": "elos",
+          "raw_reference": "- FAR 29.1305, 29.1321 (e), 29.1351 (b)(6), 29.1435 (a)(3), (for part time display of vehicle parameters)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1305"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1321",
+              "paragraph": "(e)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1351",
+              "paragraph": "(b)(6)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1435",
+              "paragraph": "(a)(3)"
+            }
+          ]
+        },
+        {
+          "display_order": 14,
+          "entry_type": "elos",
+          "raw_reference": "- FAR 29.1545 (b)(4), 29.1549 (b), (for Airspeed & Powerplant indication green marking)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1545",
+              "paragraph": "(b)(4)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1549",
+              "paragraph": "(b)"
+            }
+          ]
+        },
+        {
+          "display_order": 15,
+          "entry_type": "elos",
+          "raw_reference": "- FAR 29.1305, 29.1309, 29.1549, (for OEI training mode)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1305"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1309"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1549"
+            }
+          ]
+        },
+        {
+          "display_order": 16,
+          "entry_type": "elos",
+          "raw_reference": "- CS 29.1457 (a), (c), (for CVR, communication during winch operation)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1457",
+              "paragraph": "(a)(c)"
+            }
+          ]
+        },
+        {
+          "display_order": 17,
+          "entry_type": "elos",
+          "raw_reference": "- Note: this Equivalent Safety Finding is not applicable for aircraft modified with Major Change E- 8194 (EASA approval 10084871)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 18,
+          "entry_type": "elos",
+          "raw_reference": "- CS/FAR 29.1555 (c)(1) (for usable fuel capacity marking)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1555",
+              "paragraph": "(c)(1)"
+            }
+          ]
+        },
+        {
+          "display_order": 19,
+          "entry_type": "elos",
+          "raw_reference": "- CS 29.1587 (a)(6) (for alternative Category A continued take-off and balked landing procedures)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "number": "1587",
+              "paragraph": "(a)(6)"
+            }
+          ]
+        },
+        {
+          "display_order": 20,
+          "entry_type": "other",
+          "raw_reference": "See EASA TCDSN EASA.R.010",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        },
+        {
+          "display_order": 21,
+          "entry_type": "other",
+          "raw_reference": "Fuel venting: ICAO Annex 16, Volume II, Amdt. 9, Part II, Chapter 2 (CS-34 Amdt. 2)",
+          "applicability": null,
+          "applicability_notes": "Emission Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

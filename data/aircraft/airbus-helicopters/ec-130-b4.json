@@ -1,0 +1,123 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "EC 130 B4",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.008",
+        "revision": "19",
+        "revision_date": "2025-12-11",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7945/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "normal"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "JAR 27, Issue 1, dated 6 September 1993, and Orange Paper Amdt. 27/98/1, effective 16 February 1998.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "Note: Administrative requirements (e.g. ANR) may apply.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "as above (2.1) with the following additional requirement of CS 27, Amdt. 10, dated 27 January 2023: 27.1587-b3",
+          "applicability": "For a/c equipped with Emergency Floatation System (EFS) (removable parts P/N / MPN: [217228-1 / 704A42690053] or [217227-1 // 704A42690054])",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-10",
+              "provisions": [
+                "1587"
+              ],
+              "paragraph": "(b)(3)"
+            }
+          ]
+        },
+        {
+          "display_order": 4,
+          "entry_type": "special_condition",
+          "raw_reference": "High intensity radiated field (HIRF) (F-01)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "exemption",
+          "raw_reference": "- Rear seat bench with regard to JAR 27.562(*) and JAR 27.785(*) (a),(b),(j) (C-01 and D-01)",
+          "applicability": null,
+          "applicability_notes": "(*) : see Note 2",
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 27.562",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 27.785",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 6,
+          "entry_type": "exemption",
+          "raw_reference": "- Fuel systems with regard to JAR 27.952 (a),(c),(d),(f),(g) (E-01)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 27.952 (a),(c),(d),(f),(g)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 7,
+          "entry_type": "elos",
+          "raw_reference": "- Main gearbox oil filter bypass (E-04)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 8,
+          "entry_type": "elos",
+          "raw_reference": "- Powerplant instrument markings (F-03)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "other",
+          "raw_reference": "see TCDSN EASA.R.008",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

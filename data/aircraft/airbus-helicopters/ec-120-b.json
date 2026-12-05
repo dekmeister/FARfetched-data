@@ -1,0 +1,83 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "EC 120 B",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.508",
+        "revision": "5",
+        "revision_date": "2024-10-31",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7911/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "normal"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "JAR 27, Issue 1, dated 6 September 1993, as defined in CRI A-01",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "As above (2.1) with the following additional requirement of CS 27, Amdt. 10, dated 27 January 2023: 27.1587-(b)(3)",
+          "applicability": "For a/c equipped with Emergency Floatation System (EFS)",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-10",
+              "provisions": [
+                "1587"
+              ],
+              "paragraph": "(b)(3)"
+            }
+          ]
+        },
+        {
+          "display_order": 3,
+          "entry_type": "special_condition",
+          "raw_reference": "HIRF (CRI E-09)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 4,
+          "entry_type": "elos",
+          "raw_reference": "- Main gear box oil filter bypass",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "elos",
+          "raw_reference": "- Powerplant instrument marking",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN EASA.R.508",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        }
+      ]
+    }
+  ]
+}

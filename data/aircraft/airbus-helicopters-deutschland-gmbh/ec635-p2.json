@@ -1,0 +1,204 @@
+{
+  "manufacturer": "Airbus Helicopters Deutschland GmbH",
+  "manufacturer_group": "Airbus",
+  "model_designation": "EC635 P2+",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.009",
+        "revision": "21",
+        "revision_date": "2026-10-16",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7943/en",
+        "holder": "Airbus Helicopters Deutschland GmbH"
+      },
+      "categories": [
+        "normal"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "- JAR 27, Issue 1, dated 6 September 1993",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "- For IFR Certification: JAR 27 Appendix B, Issue 1, dated 6 September 1993",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "- Category A Engine Isolation Requirements of JAR 29, Issue 1, dated 5 November 1993. Applicable paragraphs, selected from Appendix C to JAR 27, are: 29.861 (a) Fire Protection of Structure, controls, and other parts 29.901 (c) Powerplant: Installation 29.903 (b),(c),(e) Engines 29.908 (a) Cooling fans 29.917 (b),(c)(1) Rotor Drive System: Design 29.927 (c)(1) Additional tests 29.953 (a) Fuel system independence 29.1027 (a) Transmission and gearboxes 29.1045 (a)(1),(b),(c),(d),(f) Climb cooling test procedures 29.1047 (a) Take-off cooling test procedures 29.1181 (a) Designated fire zones: regions included 29.1189 (c) Shutoff means 29.1191 (a)(1) Firewalls 29.1193 (e) Cowling and engine compartment covering 29.1305 (a)(6),(b) Powerplant instruments 29.1309 (b)(2)(i),(d) Equipment, systems and installations 29.1331 (b) Instruments using power supply 29.1351 (d)(2) Electrical systems and equipment: General",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 4,
+          "entry_type": "regulation",
+          "raw_reference": "- For CAT A Certification: JAR 27 Appendix C, Issue 1, dated 6 September 1993",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "regulation",
+          "raw_reference": "- JAA Interim HIRF Policy (INT/POL/278.29-1, dated 1 June 1997) applies for: -- Dual Pilot IFR certification with 3-axis SAS, Pitch-Damper and Avionique Nouvelle CPDS and FCDS -- Single Pilot/ Dual Pilot IFR certification with AFCS and Avionique Nouvelle CPDS and FCDS",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "regulation",
+          "raw_reference": "- CS 27.1 (a) and CS 27.2 (b)(2)(i), initial issue",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "regulation",
+          "raw_reference": "- CS 27.25 (a) (1) and CS 27.143 (c)(1), Amdt. 2",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-2",
+              "provisions": [
+                "25"
+              ],
+              "paragraph": "(a) (1)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-2",
+              "provisions": [
+                "143"
+              ],
+              "paragraph": "(c)(1)"
+            }
+          ]
+        },
+        {
+          "display_order": 8,
+          "entry_type": "special_condition",
+          "raw_reference": "- No. SC 1 \"Primary Structures Designed with Composite Material\"",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "special_condition",
+          "raw_reference": "- No. SC 2 \"Protection for Electrical and Electronic Systems from High Intensity Radiated Fields\"; this Special Condition applies only for VFR and IFR certification with conventional instruments and for VFR certification with EFIS EFS 40.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "special_condition",
+          "raw_reference": "- No. SC 3 \"Electronic Flight Instrument Systems\"",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 11,
+          "entry_type": "special_condition",
+          "raw_reference": "- No. SC 4 \"Protection of air intake of EC135 against ingestion of foreign objects (Rain and Hail/Bird strike)\"",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 12,
+          "entry_type": "elos",
+          "raw_reference": "- Dual Pilot IFR certification concerning JAR 27 Appendix B, Para. IV (c) \u201cStatic Longitudinal Stability\u201d",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 13,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 27.1549(b) related to the installation of the Vehicle and Engine Multifunction Display (VEMD) in the CPDS variants.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 27.1549(b)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 14,
+          "entry_type": "elos",
+          "raw_reference": "- CS 27.865(c) related to dual activation device for the Primary Quick Release Subsystem (Cyclic Stick) for the Double Cargo Hook System",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "number": "865",
+              "paragraph": "(c)"
+            }
+          ]
+        },
+        {
+          "display_order": 15,
+          "entry_type": "elos",
+          "raw_reference": "- CS 27.601, 27.603, 27.865(a) for Hoist Installation on Helicopters",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "number": "601"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "number": "603"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "number": "865",
+              "paragraph": "(a)"
+            }
+          ]
+        },
+        {
+          "display_order": 16,
+          "entry_type": "other",
+          "raw_reference": "see TCDSN EASA.R.009",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

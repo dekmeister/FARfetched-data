@@ -1,0 +1,471 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "EC 155 B1",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.105",
+        "revision": "7",
+        "revision_date": "2021-12-10",
+        "source_url": "https://www.easa.europa.eu/en/downloads/16527/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "JAR 29, Issue 1, effective 5 November 1993. According to EC 155 B1 EASA Type Certification Basis and environmental requirements (EC 155 B1 A-01, Issue 7).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "CS 29.1465 Amdt. 5",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-5",
+              "provisions": [
+                "1465"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "Only for the affected areas related to the mentioned MOD, as above with the following CS 29 Amdt. 3, dated 11 December 2012 as replacement of the same numbered paragraph of JAR 29 issue 1, dated 5 November 1993: 29.29, 29.301, 29.303, 29.305, 29.307, 29.309, 29.337(a), 29.361, 29.549(c)(e), 29.561, 29.571, 29.601, 29.602, 29.603, 29.605, 29.607, 29.609, 29.610, 29.611, 29.613, 29.619, 29.621, 29.863, 29.901, 29.908, 29.917, 29.921, 29.923, 29.927, 29.935, 29.939, 29.1013, 29.1015, 29.1017, 29.1021, 29.1023, 29.1027, 29.1041, 29.1151, 29.1163, 29.1301, 29.1305, 29.1309, 29.1337, 29.1461, 29.1501, 29.1521, 29.1529, 29.1551, 29.1557, 29.1581, 29.1583 and 29.1585.",
+          "applicability": "For H/C incorporating: MOD 07.63C88 (MGB-R), 07.63C86 (right servo pump support), 07.63C89 (servo pump support), 07.63C90 (rotor brake)",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-3",
+              "provisions": [
+                "29",
+                "301",
+                "303",
+                "305",
+                "307",
+                "309",
+                "361",
+                "561",
+                "571",
+                "601",
+                "602",
+                "603",
+                "605",
+                "607",
+                "609",
+                "610",
+                "611",
+                "613",
+                "619",
+                "621",
+                "863",
+                "901",
+                "908",
+                "917",
+                "921",
+                "923",
+                "927",
+                "935",
+                "939",
+                "1013",
+                "1015",
+                "1017",
+                "1021",
+                "1023",
+                "1027",
+                "1041",
+                "1151",
+                "1163",
+                "1301",
+                "1305",
+                "1309",
+                "1337",
+                "1461",
+                "1501",
+                "1521",
+                "1529",
+                "1551",
+                "1557",
+                "1581",
+                "1583",
+                "1585"
+              ]
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-3",
+              "provisions": [
+                "337"
+              ],
+              "paragraph": "(a)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-3",
+              "provisions": [
+                "549"
+              ],
+              "paragraph": "(c)(e)"
+            }
+          ]
+        },
+        {
+          "display_order": 4,
+          "entry_type": "special_condition",
+          "raw_reference": "- HIRF (High Intensity Radiated Fields) (EC 155 B F-01)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "special_condition",
+          "raw_reference": "- Minimum In Flight Experience (EC 155 B1 B-01)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "special_condition",
+          "raw_reference": "- Ingestion of Hail (EC 155 B C-05)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "special_condition",
+          "raw_reference": "- Non-rechargeable Lithium Battery installations (F-12)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 8,
+          "entry_type": "special_condition",
+          "raw_reference": "- Loss of Oil from Gearboxes Utilising a Pressurized Lubrication System (EC 155 B1 E-06)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "exemption",
+          "raw_reference": "- FAR 29.561(b)(3), Amdt. 29-16 Emergency Landing Conditions \u2013 General (EC 155 B C-01)",
+          "applicability": null,
+          "applicability_notes": "Reversions to FAR 29",
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "561",
+              "paragraph": "(b)(3)",
+              "at": "29-16"
+            }
+          ]
+        },
+        {
+          "display_order": 10,
+          "entry_type": "exemption",
+          "raw_reference": "- FAR 29.571, Amdt. 29-16 (for metallic fuselage and mechanical components issued from previous AS 365 models only) Fatigue Evaluation of Structure (EC 155 B C-06)",
+          "applicability": null,
+          "applicability_notes": "Reversions to FAR 29",
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "571",
+              "at": "29-16"
+            }
+          ]
+        },
+        {
+          "display_order": 11,
+          "entry_type": "exemption",
+          "raw_reference": "- FAR 29.785, Amdt. 29-24 Seat, Safety belts and Harness (EC 155 B D-03)",
+          "applicability": null,
+          "applicability_notes": "Reversions to FAR 29",
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "785",
+              "at": "29-24"
+            }
+          ]
+        },
+        {
+          "display_order": 12,
+          "entry_type": "exemption",
+          "raw_reference": "- FAR 29.1305(a)(4)(i), Amdt. 29-16 Low Fuel Warning (EC 155 B F-02)",
+          "applicability": null,
+          "applicability_notes": "Reversions to FAR 29",
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1305",
+              "paragraph": "(a)(4)(i)",
+              "at": "29-16"
+            }
+          ]
+        },
+        {
+          "display_order": 13,
+          "entry_type": "exemption",
+          "raw_reference": "- JAR 29.562 Emergency dynamic Landing Conditions (EC 155 B C-02)",
+          "applicability": null,
+          "applicability_notes": "Exemption from JAR 29 first issue",
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.562",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 14,
+          "entry_type": "exemption",
+          "raw_reference": "- JAR 631 Bird Strike (for optional installations taken from previous AS 365 versions and to a certain extent for windshield) (specific to EC155B1 not equipped with serial Mod 07 56B32) (EC 155 B C-03)",
+          "applicability": null,
+          "applicability_notes": "Exemption from JAR 29 first issue",
+          "references": []
+        },
+        {
+          "display_order": 15,
+          "entry_type": "exemption",
+          "raw_reference": "- JAR 29.952 Fuel System Crash Resistance (EC 155 B E-01)",
+          "applicability": null,
+          "applicability_notes": "Exemption from JAR 29 first issue",
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.952",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 16,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.173-175 Static Longitudinal Stability (EC 155 B B-02)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.173-175",
+              "reason": "range_not_expanded"
+            }
+          ]
+        },
+        {
+          "display_order": 17,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.807(c) Passenger Emergency Exits (EC 155 B D-05)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.807(c)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 18,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.923(p)(1) Rotor Drive endurance Test (EC 155 B E-04)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.923(p)(1)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 19,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.923 and JAR 29.927(b)(2) Rotor Drive System and Control Mechanism Tests and Additional Tests (EC 155 B1 E-01)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.923",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 29.927(b)(2)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 20,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.923 and JAR 29.927(b)(2) Rotor Drive System and Control Mechanism Tests and Additional Tests (EC 155 B1 E-07)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.923",
+              "reason": "doc_not_in_dataset"
+            },
+            {
+              "cited": "JAR 29.927(b)(2)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 21,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.955(b) Fuel Transfer System (EC 155 B E-05)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.955(b)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 22,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1151 Rotor Brake Indication (EC 155 B E-03)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1151",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 23,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1303(j) VNE Aural Warning (EC 155 B F-05)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1303(j)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 24,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1401(d) Red Anticollision Light (EC 155 B/B1 F-09)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1401(d)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 25,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1545(b)(4) Airspeed Indicator Marking (EC 155 B F-07)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1545(b)(4)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 26,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29.1549(b) Power plant Instrument Marking (EC 155 B F-06)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "JAR 29.1549(b)",
+              "reason": "doc_not_in_dataset"
+            }
+          ]
+        },
+        {
+          "display_order": 27,
+          "entry_type": "elos",
+          "raw_reference": "- JAR 29 Appendix B \u00a7 IV for Speed Stability (EC 155 B B-03)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 28,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN EASA.R.105",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        },
+        {
+          "display_order": 29,
+          "entry_type": "other",
+          "raw_reference": "Pollution, Decree (French \u201cArr\u00eat\u00e9\u201d) dated February 19, 1987 (N1, N2, N3)",
+          "applicability": null,
+          "applicability_notes": "Emission Requirements",
+          "references": []
+        },
+        {
+          "display_order": 30,
+          "entry_type": "other",
+          "raw_reference": "ICAO recommendations for discharging fuel Annex 16, Volume 2, 2nd Part (N3).",
+          "applicability": null,
+          "applicability_notes": "Emission Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

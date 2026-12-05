@@ -305,6 +305,266 @@
           "applicability": "Special Conditions issued because experience from other products has shown that unsafe conditions may develop (21A.16B(a)3)",
           "applicability_notes": null,
           "references": []
+        },
+        {
+          "display_order": 33,
+          "entry_type": "other",
+          "raw_reference": "Dev D-11 Side Facing Seats/Divans (CS 25.785(b))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 34,
+          "entry_type": "other",
+          "raw_reference": "Dev D-20 Main Aisle Width (CS 25.815)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 35,
+          "entry_type": "elos",
+          "raw_reference": "Following Equivalent safety findings with airworthiness provisions were granted (21A.21(c)(2))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 36,
+          "entry_type": "elos",
+          "raw_reference": "ESF D-18 Emergency exit step down Distance (CS 25.807(a)(3))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "807",
+              "paragraph": "(a)(3)"
+            }
+          ]
+        },
+        {
+          "display_order": 37,
+          "entry_type": "elos",
+          "raw_reference": "ESF D-32 Flight Control System Failure Criteria (CS 25.671(c)(2))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "671",
+              "paragraph": "(c)(2)"
+            }
+          ]
+        },
+        {
+          "display_order": 38,
+          "entry_type": "elos",
+          "raw_reference": "ESF D-33 Pressurised cabins (CS 25.841(b)(1); 25.843 (b) (1))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "841",
+              "paragraph": "(b)(1)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "843",
+              "paragraph": "(b)(1)"
+            }
+          ]
+        },
+        {
+          "display_order": 39,
+          "entry_type": "elos",
+          "raw_reference": "ESF D-37 Lavatory Door \u2013 Compliance to CS 25.813(e)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "813",
+              "paragraph": "(e)"
+            }
+          ]
+        },
+        {
+          "display_order": 40,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-02 APU Fireproof Mounts (CS 25.865)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "865"
+            }
+          ]
+        },
+        {
+          "display_order": 41,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-10 Digital Only Display of Turbine Engine High Pressure Rotor Speed (N2)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 42,
+          "entry_type": "elos",
+          "raw_reference": "(CS 25.1305(c)(3); 25.1549)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1305",
+              "paragraph": "(c)(3)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1549"
+            }
+          ]
+        },
+        {
+          "display_order": 43,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-11 ATTCS lack of switch (CS 25 Appendix I 25.6 (c) (2))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "25.6 (c) (2)",
+              "reason": "section_not_in_document"
+            }
+          ]
+        },
+        {
+          "display_order": 44,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-12 2D nacelle area (Fire protection) (CS 25.867)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "867"
+            }
+          ]
+        },
+        {
+          "display_order": 45,
+          "entry_type": "elos",
+          "raw_reference": "ESF E-13 APU Filter Bypass (CS 25J1019)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 46,
+          "entry_type": "elos",
+          "raw_reference": "ESF F-30 Landing Light Switch (CS 25.1383(b))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1383",
+              "paragraph": "(b)"
+            }
+          ]
+        },
+        {
+          "display_order": 47,
+          "entry_type": "elos",
+          "raw_reference": "ESF F-49 Position and anti-collision lighting systems luminous intensity amendment",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 48,
+          "entry_type": "elos",
+          "raw_reference": "(CS 25.1389(b)(1),(b)(2),(b)(3), 25.1391; 25.1393; 25.1395; 25.1401(f))",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1389",
+              "paragraph": "(b)(1)(b)(2)(b)(3)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1391"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1393"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1395"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-25",
+              "number": "1401",
+              "paragraph": "(f)"
+            }
+          ]
+        },
+        {
+          "display_order": 49,
+          "entry_type": "other",
+          "raw_reference": "CS 34 Initial Issue - Certification Specifications for Aircraft Engine Emissions and Fuel Venting",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 50,
+          "entry_type": "other",
+          "raw_reference": "Noise: CS 36 Amdt. 2 - Certification Specifications for Aircraft Noise",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 51,
+          "entry_type": "other",
+          "raw_reference": "CS 36 Amdt. 4 - Certification Specifications for Aircraft Noise (applicable to DCA 0550-000-00100-2018)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
         }
       ]
     }

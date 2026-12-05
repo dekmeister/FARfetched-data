@@ -1,0 +1,97 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "SA 330 J",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.002",
+        "revision": "18",
+        "revision_date": "2025-10-07",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7955/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "According to DGAC letter 02827 SFACT/TC, dated 30 March 1978: FAR 29, Amdts. 29-1 to 29-9 inclusive and the addition of FAR 29.951 (c), 29.1183, 29.1305 (a)(16) of Amdt. 29-10 for SA 330 J equipped with white anti-collision light.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "to": "29-9"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "to": "29-10",
+              "provisions": [
+                "1183"
+              ]
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "to": "29-10",
+              "provisions": [
+                "951"
+              ],
+              "paragraph": "(c)"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "to": "29-10",
+              "provisions": [
+                "1305"
+              ],
+              "paragraph": "(a)(16)"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "special_condition",
+          "raw_reference": "DGAC-F CS n\u00b01 \u2013 Icing;",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 3,
+          "entry_type": "special_condition",
+          "raw_reference": "DGAC-F CS n\u00b02 \u2013 Lightning",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 4,
+          "entry_type": "other",
+          "raw_reference": "For SA 330 J fitted with red anti-collision light FAR 29 Amdt. 29-7 is excluded",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN EASA.R.002",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

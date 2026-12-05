@@ -1,0 +1,167 @@
+{
+  "manufacturer": "Airbus Helicopters Deutschland GmbH",
+  "manufacturer_group": "Airbus",
+  "model_designation": "MBB-BK117 C-1",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.010",
+        "revision": "22",
+        "revision_date": "2026-06-22",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7941/en",
+        "holder": "Airbus Helicopters Deutschland GmbH"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "- FAR 29 Amdts. 29-1 through 29-16, and including",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "to": "29-16"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "- FAR 29 Amdt. 29-17 for FAR 29.927, 29.1091, 29.1103, 29.1195",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "- FAR 29 Amdt. 29-21 for FAR 29.1 and 29.1517, 29.1587",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 4,
+          "entry_type": "regulation",
+          "raw_reference": "- FAR 29 Amdt. 29-24 for FAR 29.143",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "regulation",
+          "raw_reference": "- FAR 29 Amdt. 29-26 for FAR 29.901, 29.903, 29.908, 29.955, 29.961, 29.1041, 29.1043, 29.1045, 29.1047, 29.1093",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "regulation",
+          "raw_reference": "- FAR 29 Amdt 29-32 for FAR 29.2",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "regulation",
+          "raw_reference": "- JAR 29 (first Issue) for JAR 29.45 to JAR 29.87",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 8,
+          "entry_type": "special_condition",
+          "raw_reference": "- SC No. 1: Check Procedures",
+          "applicability": "LBA Special Conditions for MBB-BK117 helicopter, dated 10 December 1979, and revised on 3 January 1980, consisting of",
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "special_condition",
+          "raw_reference": "- SC No. 2: Engine Failure Warning System",
+          "applicability": "LBA Special Conditions for MBB-BK117 helicopter, dated 10 December 1979, and revised on 3 January 1980, consisting of",
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "special_condition",
+          "raw_reference": "- SC No. 3: Turbine Engine Bleed Air System",
+          "applicability": "LBA Special Conditions for MBB-BK117 helicopter, dated 10 December 1979, and revised on 3 January 1980, consisting of",
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 11,
+          "entry_type": "special_condition",
+          "raw_reference": "- SC No. 4: One Engine Inoperative Maximum Continuous Power",
+          "applicability": "LBA Special Conditions for MBB-BK117 helicopter, dated 10 December 1979, and revised on 3 January 1980, consisting of",
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 12,
+          "entry_type": "special_condition",
+          "raw_reference": "- SC No. 5: Lightning Protection of Structure and Occupants",
+          "applicability": "LBA Special Conditions for MBB-BK117 helicopter, dated 10 December 1979, and revised on 3 January 1980, consisting of",
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 13,
+          "entry_type": "elos",
+          "raw_reference": "- FAR 29.811 (h) (1) Emergency exit marking",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "811",
+              "paragraph": "(h)(1)"
+            }
+          ]
+        },
+        {
+          "display_order": 14,
+          "entry_type": "elos",
+          "raw_reference": "- FAR 29.1151 (b) Rotor brake controls",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "1151",
+              "paragraph": "(b)"
+            }
+          ]
+        },
+        {
+          "display_order": 15,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN EASA.R.010",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

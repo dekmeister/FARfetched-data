@@ -1,0 +1,47 @@
+{
+  "manufacturer": "Airbus Helicopters Deutschland GmbH",
+  "manufacturer_group": "Airbus",
+  "model_designation": "BO105 A",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.011",
+        "revision": "3",
+        "revision_date": "2017-07-04",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7939/en",
+        "holder": "Airbus Helicopters Deutschland GmbH"
+      },
+      "categories": [
+        "normal"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "FAR 27, first issue 1 February 1965, including Amdts. 27-1 through 27-3",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "27",
+              "to": "27-3"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN EASA.R.011",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

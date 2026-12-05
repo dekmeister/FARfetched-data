@@ -1,0 +1,315 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "AS 350 B3",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.008",
+        "revision": "19",
+        "revision_date": "2025-12-11",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7945/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "normal"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "FAR Part 27, Amdts. 1 to 10 included",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "27",
+              "to": "27-10"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "as above (2.1) with the following requirements of CS 27, first issue, dated 14 November 2003 to replace the same numbered paragraphs of FAR 27: 27.1; 27.21; 27.25; 27.27; 27.33; 27.45; 27.51; 27.65; 27.71; 27.73; 27.75; 27.79; 27.141; 27.143; 27.173; 27.175; 27.177; 27.241; 27.301; 27.303; 27.305; 27.307; 27.309; 27.321; 27.337; 27.339; 27.341; 27.351; 27.471; 27.473; 27.501; 27.505; 27.521; 27.547; 27.549; 27.563 (b); 27.571; 27.602; 27.661; 27.663; 27.695; 27.723; 27.725; 27.727; 27.737; 27.751; 27.753; 27.801 (b),(d); 27.927 (c); 27.1041; 27.1043; 27.1045; 27.1301; 27.1501; 27.1519; 27.1529; 27.1581; 27.1583; 27.1585; 27.1587; 27.1589.",
+          "applicability": "for a/c incorporating mod. OP-3369 (2 370 kg weight extension), and/or, mod. OP-4305 (Arriel 2D engine installation)",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-0",
+              "provisions": [
+                "1",
+                "21",
+                "25",
+                "27",
+                "33",
+                "45",
+                "51",
+                "65",
+                "71",
+                "73",
+                "75",
+                "79",
+                "141",
+                "143",
+                "173",
+                "175",
+                "177",
+                "241",
+                "301",
+                "303",
+                "305",
+                "307",
+                "309",
+                "321",
+                "337",
+                "339",
+                "341",
+                "351",
+                "471",
+                "473",
+                "501",
+                "505",
+                "521",
+                "547",
+                "549",
+                "571",
+                "602",
+                "661",
+                "663",
+                "695",
+                "723",
+                "725",
+                "727",
+                "737",
+                "751",
+                "753",
+                "1041",
+                "1043",
+                "1045",
+                "1301",
+                "1501",
+                "1519",
+                "1529",
+                "1581",
+                "1583",
+                "1585",
+                "1587",
+                "1589"
+              ]
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-0",
+              "provisions": [
+                "563"
+              ],
+              "paragraph": "(b)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-0",
+              "provisions": [
+                "801"
+              ],
+              "paragraph": "(b)(d)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-0",
+              "provisions": [
+                "927"
+              ],
+              "paragraph": "(c)"
+            }
+          ]
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "as above (2.2) with requirement CS 27.561 (c) Amdt. 3, dated 11 December 2012 replacing same numbered paragraph of FAR 27 for the following elements of the fuel tank lower structure, affected by this modification: cradles, longitudinal beams, X-stops and rods (C-03).",
+          "applicability": "for a/c incorporating mod. OP-4605 (installation of a fuel system improving crashworthiness)",
+          "applicability_notes": "CS 27.561(c) at CS-27 Amendment 3, for the fuel tank lower structure elements affected by mod. OP-4605; not referenced while the CS-27 text of 27.561 lacks a paragraph (c) (ETCDS-24).",
+          "references": []
+        },
+        {
+          "display_order": 4,
+          "entry_type": "regulation",
+          "raw_reference": "as above (2.3) amended by the following additional or alternative airworthiness requirements CS-27 Amdt. 3, dated 11 December 2012: 27.863, 27.901 (b)(5), 27.952, 27.963 (e)(f)(g)(h), 27.967, 27.973, 27.975 (b) for the fuel system and airframe structure/fuel system interfaces.",
+          "applicability": "for a/c incorporating mod. 07.20034 (installation of a fuel system crash resistance compatible with swing installation)",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-3",
+              "provisions": [
+                "863",
+                "952",
+                "967",
+                "973"
+              ]
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-3",
+              "provisions": [
+                "901"
+              ],
+              "paragraph": "(b)(5)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-3",
+              "provisions": [
+                "963"
+              ],
+              "paragraph": "(e)(f)(g)(h)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-3",
+              "provisions": [
+                "975"
+              ],
+              "paragraph": "(b)"
+            }
+          ]
+        },
+        {
+          "display_order": 5,
+          "entry_type": "regulation",
+          "raw_reference": "as above (2.4) with the following additional requirement of CS 27, Amdt. 10, dated 27 January 2023: 27.1587-b3",
+          "applicability": "For a/c equipped with Emergency Floatation System (EFS) (removable parts P/N / MPN: [223244-0 / 704A42690057])",
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-27",
+              "to": "CS27-10",
+              "provisions": [
+                "1587"
+              ],
+              "paragraph": "(b)(3)"
+            }
+          ]
+        },
+        {
+          "display_order": 6,
+          "entry_type": "special_condition",
+          "raw_reference": "- Complementary and special conditions defined in DGAC FR letter 971726, dated 3 April 1997.",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "special_condition",
+          "raw_reference": "- Rechargeable Lithium battery installations (F-24),",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 8,
+          "entry_type": "special_condition",
+          "raw_reference": "- Lightweight Data Recorder installation (F-25).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "special_condition",
+          "raw_reference": "as above (3.1)",
+          "applicability": "for a/c incorporating mod. OP-3369 (2 370 kg weight extension)",
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "special_condition",
+          "raw_reference": "- Part 21.A.21 (d) taking precedence over \"Complementary Condition\u201d CC 27.903 (a) in Appendix 1 to DGAC letter 971726,",
+          "applicability": "for a/c incorporating mod. OP-4305 (Arriel 2D engine installation) and/or mod. OP-4605 (installation of a fuel system improving crashworthiness) and/or mod. 07.20034 (installation of a fuel system crash resistance compatible with swing installation)",
+          "applicability_notes": "as above (3.2) and",
+          "references": [],
+          "citation_gaps": [
+            {
+              "cited": "27.903 (a)",
+              "reason": "document_undetermined"
+            }
+          ]
+        },
+        {
+          "display_order": 11,
+          "entry_type": "special_condition",
+          "raw_reference": "- Power plant control (E-02 (X1)) replacing Special Condition B.1. in Appendix 2 to DGAC letter 971726,",
+          "applicability": "for a/c incorporating mod. OP-4305 (Arriel 2D engine installation) and/or mod. OP-4605 (installation of a fuel system improving crashworthiness) and/or mod. 07.20034 (installation of a fuel system crash resistance compatible with swing installation)",
+          "applicability_notes": "as above (3.2) and",
+          "references": []
+        },
+        {
+          "display_order": 12,
+          "entry_type": "special_condition",
+          "raw_reference": "- Structure protection against lightning (D-01 (X1)) replacing Special Condition D.1. in Appendix 2 to DGAC letter 971726,",
+          "applicability": "for a/c incorporating mod. OP-4305 (Arriel 2D engine installation) and/or mod. OP-4605 (installation of a fuel system improving crashworthiness) and/or mod. 07.20034 (installation of a fuel system crash resistance compatible with swing installation)",
+          "applicability_notes": "as above (3.2) and",
+          "references": []
+        },
+        {
+          "display_order": 13,
+          "entry_type": "special_condition",
+          "raw_reference": "- Protection from effects of HIRF (F-01 (X1)) replacing Special Condition E1 in Appendix 3 to DGAC letter 971726,",
+          "applicability": "for a/c incorporating mod. OP-4305 (Arriel 2D engine installation) and/or mod. OP-4605 (installation of a fuel system improving crashworthiness) and/or mod. 07.20034 (installation of a fuel system crash resistance compatible with swing installation)",
+          "applicability_notes": "as above (3.2) and",
+          "references": []
+        },
+        {
+          "display_order": 14,
+          "entry_type": "special_condition",
+          "raw_reference": "- Immunity from effects of lightning (F-02 (X1)) replacing Special Condition E2 per Appendix 3 to DGAC letter 971726,",
+          "applicability": "for a/c incorporating mod. OP-4305 (Arriel 2D engine installation) and/or mod. OP-4605 (installation of a fuel system improving crashworthiness) and/or mod. 07.20034 (installation of a fuel system crash resistance compatible with swing installation)",
+          "applicability_notes": "as above (3.2) and",
+          "references": []
+        },
+        {
+          "display_order": 15,
+          "entry_type": "special_condition",
+          "raw_reference": "- Rotor drive system endurance test for HIP (E-01 (X1).",
+          "applicability": "for a/c incorporating mod. OP-4305 (Arriel 2D engine installation) and/or mod. OP-4605 (installation of a fuel system improving crashworthiness) and/or mod. 07.20034 (installation of a fuel system crash resistance compatible with swing installation)",
+          "applicability_notes": "as above (3.2) and",
+          "references": []
+        },
+        {
+          "display_order": 16,
+          "entry_type": "elos",
+          "raw_reference": "Powerplant Instrument Markings (G-01 (X1)) for a/c incorporating MOD OP-4305 (Arriel 2D engine installation)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 17,
+          "entry_type": "other",
+          "raw_reference": "see TCDSN EASA.R.008",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

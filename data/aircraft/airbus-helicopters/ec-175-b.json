@@ -1,0 +1,378 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "EC 175 B",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.150",
+        "revision": "12",
+        "revision_date": "2025-10-28",
+        "source_url": "https://www.easa.europa.eu/en/downloads/16512/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "CS 29, Amdt. 2 \u2013 Large Rotorcraft (EASA Decision 2008/010/R);",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-2"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "regulation",
+          "raw_reference": "- CS 29.1309 (a), (b)(2), (c), (d) Amdt. 4 as interpreted by F-39",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-4",
+              "provisions": [
+                "1309"
+              ],
+              "paragraph": "(a)(b)(2)(c)(d)"
+            }
+          ]
+        },
+        {
+          "display_order": 3,
+          "entry_type": "regulation",
+          "raw_reference": "- CS 29.610 Amdt. 4, limited to HELIONIX step 3.2 (MOD 99A05288-00 and 99A05289-00 and 99A05290-00), or later approved",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-4",
+              "provisions": [
+                "610"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 4,
+          "entry_type": "regulation",
+          "raw_reference": "- CS 29.1316 Amdt. 4, limited to HELIONIX step 3.2 (MOD 99A05288-00 and 99A05289-00 and 99A05290- 00), or later approved",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-4",
+              "provisions": [
+                "1316"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 5,
+          "entry_type": "regulation",
+          "raw_reference": "- CS 29.1317 Amdt 4, limited to HELIONIX step 3.2 (MOD 99A05288-00 and 99A05289-00 and 99A05290- 00), or later approved",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-4",
+              "provisions": [
+                "1317"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 6,
+          "entry_type": "regulation",
+          "raw_reference": "- CS 29.1465 Amdt. 5, when configured with: HUMS DMAU P/N: M313A10A1002 (or later approved), MFD and AMC HELIONIX V5.1 Step 2+ SW (or later approved), and/or, DMAU P/N: M313A10A1003 (or later approved), MFD and AMC HELIONIX V6.0 Step 3 SW (or later approved).",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-5",
+              "provisions": [
+                "1465"
+              ]
+            }
+          ]
+        },
+        {
+          "display_order": 7,
+          "entry_type": "regulation",
+          "raw_reference": "- CS29.1555(d)(2) Amd. 11 and CS29.811 (h)(2) Amd. 11, when configured with 99A04098-00-M-ECP / 01, 99A04099-00-M-ECP / 00, 99A04100-00-M-ECP / 00, and 99A04314-00-M-ECP / 00 (or later approved)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "1555"
+              ],
+              "paragraph": "(d)(2)"
+            },
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "811"
+              ],
+              "paragraph": "(h)(2)"
+            }
+          ]
+        },
+        {
+          "display_order": 8,
+          "entry_type": "regulation",
+          "raw_reference": "- CS29.1587(c) Amd. 11",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "EASA",
+              "document": "cs-29",
+              "to": "CS29-11",
+              "provisions": [
+                "1587"
+              ],
+              "paragraph": "(c)"
+            }
+          ]
+        },
+        {
+          "display_order": 9,
+          "entry_type": "regulation",
+          "raw_reference": "- Appendix E Amdt.4 limited to HELIONIX step 3.2 (MOD 99A05288-00 and 99A05289-00 and 99A05290- 00) or later approved",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "regulation",
+          "raw_reference": "- CS-ACNS, Initial Issue, dated 17 December 2013, Subpart A and D",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 11,
+          "entry_type": "special_condition",
+          "raw_reference": "- Extended Take-Off Power Duration (E-01)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 12,
+          "entry_type": "special_condition",
+          "raw_reference": "- HIRF Protection (F-01), except for HELIONIX step 3.2 (MOD 99A05288-00 and 99A05289-00 and 99A05290-00), or later approved",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 13,
+          "entry_type": "special_condition",
+          "raw_reference": "- SAR Modes Certification (B-02), see Note 8",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 14,
+          "entry_type": "special_condition",
+          "raw_reference": "- Helicopter Limited Icing Approval (F-30), see Note 9",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 15,
+          "entry_type": "special_condition",
+          "raw_reference": "- Non rechargeable lithium battery installations (F-13)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 16,
+          "entry_type": "other",
+          "raw_reference": "ADS-B Out Extended Squitter & EHS Installation with Transponder TDR-94D equipment (F-32), see Note 7",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 17,
+          "entry_type": "elos",
+          "raw_reference": "- Fatigue evaluation of structure (C-02)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 18,
+          "entry_type": "elos",
+          "raw_reference": "- Main aisle width (D-05)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 19,
+          "entry_type": "elos",
+          "raw_reference": "- Passenger emergency exits other than side of fuselage (D-06)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 20,
+          "entry_type": "elos",
+          "raw_reference": "- Ditching emergency exits (D-07)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 21,
+          "entry_type": "elos",
+          "raw_reference": "- Passenger emergency exit access (D-10)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 22,
+          "entry_type": "elos",
+          "raw_reference": "- Emergency exit marking (D-12)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 23,
+          "entry_type": "elos",
+          "raw_reference": "- Fire detector electrical circuit testability in flight (E-07)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 24,
+          "entry_type": "elos",
+          "raw_reference": "- Cigalhe system: part time display of vehicle parameters (F-03)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 25,
+          "entry_type": "elos",
+          "raw_reference": "- Independent power source for stand-by attitude indicator (F-04)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 26,
+          "entry_type": "elos",
+          "raw_reference": "- Airspeed and powerplant indicators green arc (G-01)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 27,
+          "entry_type": "elos",
+          "raw_reference": "- Powerplant instruments marking during Engine training mode (G-03)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 28,
+          "entry_type": "elos",
+          "raw_reference": "- Hoist Installation (D-14)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 29,
+          "entry_type": "elos",
+          "raw_reference": "- Green running man emergency exit pictogram (D-15)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 30,
+          "entry_type": "elos",
+          "raw_reference": "- Rotor drive system and control mechanism tests: Main gearbox endurance and additional test by closed loop test rig (E-09)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 31,
+          "entry_type": "other",
+          "raw_reference": "ICAO Annex 16, Volume I, Part II, Amdt. 10, Chapter 8 (EASA CS-36, Amdt. 3)",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        },
+        {
+          "display_order": 32,
+          "entry_type": "other",
+          "raw_reference": "ICAO Annex 16, Volume I, Part II, Amdt. 11B, Chapter 8 (EASA CS-36, Amdt. 4)",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        },
+        {
+          "display_order": 33,
+          "entry_type": "other",
+          "raw_reference": "For details see TCDSN EASA.R.150.",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        },
+        {
+          "display_order": 34,
+          "entry_type": "other",
+          "raw_reference": "Fuel venting: ICAO Annex 16, Volume II, Part II, Chapter 2 (CS-34)",
+          "applicability": null,
+          "applicability_notes": "Emission Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}

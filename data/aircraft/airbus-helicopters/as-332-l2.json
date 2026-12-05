@@ -1,0 +1,139 @@
+{
+  "manufacturer": "Airbus Helicopters",
+  "manufacturer_group": "Airbus",
+  "model_designation": "AS 332 L2",
+  "common_name": null,
+  "notes": null,
+  "tcb": [
+    {
+      "tcds": {
+        "issuer": "EASA",
+        "tcds_number": "EASA.R.002",
+        "revision": "18",
+        "revision_date": "2025-10-07",
+        "source_url": "https://www.easa.europa.eu/en/downloads/7955/en",
+        "holder": "Airbus Helicopters"
+      },
+      "categories": [
+        "transport"
+      ],
+      "notes": null,
+      "certification_basis": [
+        {
+          "display_order": 1,
+          "entry_type": "regulation",
+          "raw_reference": "FAR 29 with Amdts. 29-1 to 29-24 included According to DGAC letters 53445/SFACT/TC, dated 27 April 1989, and 53610/SFACT/N.HE, dated June 1991",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "to": "29-24"
+            }
+          ]
+        },
+        {
+          "display_order": 2,
+          "entry_type": "special_condition",
+          "raw_reference": "- Flight Endurance",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 3,
+          "entry_type": "special_condition",
+          "raw_reference": "- Bird and Foreign Object strikes",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 4,
+          "entry_type": "special_condition",
+          "raw_reference": "- Protection against external electro-magnetic disturbances",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 5,
+          "entry_type": "special_condition",
+          "raw_reference": "- 30 Sec and 2 Min contingency ratings",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 6,
+          "entry_type": "special_condition",
+          "raw_reference": "- Maintenance assistance system (not applicable to basic type design definition)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 7,
+          "entry_type": "other",
+          "raw_reference": "- reversion to FAR 29 original requirements (*) for FAR 29.605, FAR 29.671 and FAR 29.1323",
+          "applicability": null,
+          "applicability_notes": "(*): reversion to FAR29.1 original amendment removed by means of major change approved by EASA under reference 10079751 dated July, 21st 2022.",
+          "references": []
+        },
+        {
+          "display_order": 8,
+          "entry_type": "other",
+          "raw_reference": "- reversion to FAR 29 Amdt. 12 for FAR 29.603",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 9,
+          "entry_type": "other",
+          "raw_reference": "- reversion to FAR 29 Amdt. 14 for FAR 29.1303",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 10,
+          "entry_type": "other",
+          "raw_reference": "- reversion to FAR 29 Amdt. 14 for FAR 29.1309 regarding equipment used on previous AS 332 models",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": []
+        },
+        {
+          "display_order": 11,
+          "entry_type": "elos",
+          "raw_reference": "- FAR 29.923, FAR 29.927 Endurance and additional tests by test rig (E-03)",
+          "applicability": null,
+          "applicability_notes": null,
+          "references": [],
+          "citations": [
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "923"
+            },
+            {
+              "issuer": "FAA",
+              "document": "29",
+              "number": "927"
+            }
+          ]
+        },
+        {
+          "display_order": 12,
+          "entry_type": "other",
+          "raw_reference": "See TCDSN EASA.R.002",
+          "applicability": null,
+          "applicability_notes": "Noise Requirements",
+          "references": []
+        }
+      ]
+    }
+  ]
+}
