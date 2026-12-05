@@ -14,7 +14,7 @@ from certbuild.text.labels import (
     SECTION_HEADING_RE,
     LABEL_GROUP_RE,
     LABEL_TOKEN_RE,
-    heading_section,
+    HeadingRun,
     label_values,
 )
 from certbuild.text.markup import (
@@ -210,7 +210,7 @@ class _Parser:
         self.gaps = 0
         self.section: str | None = None
         self.sections: set[str] = set()
-        self.roman = 0  # the last roman section heading read (I = 1)
+        self.headings = HeadingRun()  # which section headings may come next
         self.table: _Table | None = None
 
     def line(self, n: int, raw: str) -> None:
@@ -309,14 +309,12 @@ class _Parser:
         """Rule 7: a section heading closes every open level. Return whether
         the line is one."""
         h = SECTION_HEADING_RE.match(content)
-        found = heading_section(h, self.roman + 1) if h else None
-        if h is None or found is None:
+        found = self.headings.take(h) if h else None
+        if found is None:
             return False
         if indent:
             raise TextFormatError(n, "a section heading must not be indented")
         self.section = found
-        if h.group("rom"):
-            self.roman += 1
         if found in self.sections:
             raise TextFormatError(n, f"section {found} repeats")
         self.sections.add(found)

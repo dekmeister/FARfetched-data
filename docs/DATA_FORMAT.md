@@ -263,6 +263,28 @@ Rules for a structured (multi-line) text, enforced by `build.py`:
    27/29 Appendix B). A `paragraph` qualifier is a run of bare labels,
    so it matches no path inside a sectioned text.
 
+   **Part headings.** An unindented line `Part II - Flammability …` is a
+   heading whose section number is the numeral, like a roman heading (paths
+   `II(a)(1)`). After the numeral comes ` - `, ` – `, `—` (with or without
+   spaces) or `. ` (14 CFR 25 App. F prints `Part V. Test Method …`), then a
+   capital. Part and roman headings share one run: each must be the next
+   numeral (`I` first). The text need not open with one. Used by 14 CFR 25
+   and CS-25 Appendices F and O, whose Parts restart their `(a)…` runs.
+
+   **Lettered sections.** An unindented line `Section K4 Noise Limits` (a
+   capital letter, then a number) is a heading for section `K4`, and
+   `K6.2 Takeoff Reference Procedure.` for subsection `K6.2`. Sections run
+   K1, K2, … with one letter. Subsections run K6.1, K6.2, … and count only
+   under section K6, ahead of the next section. Each is a section of its own:
+   `K6.1(d)`, which is how the regulation cites itself ("section K6.1(d) of
+   this appendix"). Either may end its line or be followed by a capital or `[`
+   (`K7.1 [Reserved]`). The text need not open with one (14 CFR 36
+   Appendix K opens with a list of its sections). Used by 14 CFR 36
+   Appendix K.
+
+   Any other line in these forms (out of order, another letter, a subsection
+   under the wrong section) is ordinary text.
+
    ```
    Sec. F23.1 Part I--Acceptable Test Procedure …
    (a) Conditioning. …

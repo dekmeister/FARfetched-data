@@ -24,7 +24,7 @@ read-only and check the contract version:
 ```python
 import sqlite3
 
-SUPPORTED_SCHEMA = 18
+SUPPORTED_SCHEMA = 19
 
 conn = sqlite3.connect("file:cert_basis.sqlite?mode=ro", uri=True)
 conn.execute("PRAGMA foreign_keys = ON")
@@ -42,7 +42,7 @@ in [certbuild/ddl.py](../certbuild/ddl.py).
 
 ### Contract metadata
 
-`PRAGMA user_version` is the schema version (currently **18**). It is bumped
+`PRAGMA user_version` is the schema version (currently **19**). It is bumped
 on every contract change, and consumers should refuse a DB whose version
 they don't know (see [SCHEMA_HISTORY.md](SCHEMA_HISTORY.md)). `build_info`
 is a single row: `schema_version`, `git_sha` of the data repo at build time
@@ -93,7 +93,7 @@ version of another provision.
 `(a)(1)(ii)`; for an unlabelled block, its enclosing item's path; NULL at top
 level), `section` and `heading`, and `text` (`''` for a label-only block such
 as `(c)` in `(c)(1)`). In a text with section headings (rule 7 of the text
-format), `section` is the section a block belongs to (`F23.2`; NULL before
+format), `section` is the section a block belongs to (`F23.2`, `IV`, `K6.1`; NULL before
 the first heading and in texts without one), `heading` is 1 on the heading
 block itself (top level, unlabelled), and every path starts with the section
 (`F23.2(b)(1)`), so paths stay unique within the version. CHECKs enforce

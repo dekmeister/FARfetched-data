@@ -738,6 +738,7 @@ Figures are collected after the end of the version's text instead of where the s
 - Suggested area: issues/ (FAA text layout)
 - Promotion: held back
 - Fixed 2026-12-06 for H36 only (tools 8952e74, staged, not promoted): confirmed `figure-moved-to-end`. A `Sec.` heading right after a table now counts as a heading, and reviewed `no_break` rows keep the source's second (e) in H36.3 at 36-14 and 36-24. H36's 3 figures sit where DRS prints them. 25-142 F25 and 36-29 K36 stay held (developer decision 2026-12-06): they restart labels under `Part II -` / `Section K4` headings the format can't express, now TEXT-18 (with CS-25 F25/O25). New check tools/s99_tests/figure_positions.py reports figures far from their extract mark.
+- Fixed 2026-12-06 for F25 and K36 (uncommitted; FAA 25/36 restaged, not promoted): rule 7 gains `Part II - …` and lettered `Section K4` / `K6.1` headings (schema v19, docs/DATA_FORMAT.md), so the restarted `(a)…` runs have sections and the figures sit where DRS prints them (figure_positions: no `far` in FAA). Seven reviewed `break_before` rows split K36's section titles from their text, and K6.3(d)(3). Also fixes FAA C25@25-140 (Part II was nested as `(c)(a)…`) and CS-25 C25, O25 and 8 of 11 F25 versions once EASA is restaged. CS25-6/-8/-12 F25 stay flat on extraction defects (EASA-14). TEXT-18 deleted.
 
 ### F-20261205-02 · blocker (judgement) · figure-table · stanag-4671 333 (Ed1, EdB-V1)
 

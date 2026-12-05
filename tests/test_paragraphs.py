@@ -260,6 +260,56 @@ class TestSectionHeadings:
     def test_indented_roman_heading_fails(self) -> None:
         assert "must not be indented" in error("I. One.\n(a) A.\n  II. Two.")
 
+    def test_part_headings_are_roman_sections(self) -> None:
+        # 14 CFR 25 App. F: `Part V.` with a full stop; CS-25: en and em dashes.
+        text = (
+            "Part I - Criteria\n(a) A.\nPart II – Seats\n(a) B.\n  (1) C.\n"
+            "Part III—Liners\n(a) D.\nPart IV. Smoke\n(a) E."
+        )
+        got = parse_paragraphs(text).paragraphs
+        assert [p.section for p in got if p.heading] == ["I", "II", "III", "IV"]
+        assert [p.path for p in got if p.path] == [
+            "I(a)",
+            "II(a)",
+            "II(a)(1)",
+            "III(a)",
+            "IV(a)",
+        ]
+
+    def test_part_heading_needs_its_turn_and_separator(self) -> None:
+        # Out of order, or a cross-reference: ordinary text.
+        text = "Intro.\nPart II - Seats\n(a) A.\nPart I of this Appendix applies."
+        assert [p.section for p in parse_paragraphs(text).paragraphs] == [None] * 4
+
+    def test_lettered_sections_and_subsections(self) -> None:
+        # 14 CFR 36 App. K: a list of contents, then K1 ..., K6.1 ... under K6.
+        text = (
+            "K1 General K2 Limits\nSection K1 General\nThis appendix applies.\n"
+            "Section K2 Limits\n(a) A.\nK2.1 Takeoff.\n(a) B.\n  (1) C.\n"
+            "K2.2\n[Reserved]\nSection K3 Tests\n(a) D."
+        )
+        got = parse_paragraphs(text).paragraphs
+        assert [p.section for p in got if p.heading] == [
+            "K1",
+            "K2",
+            "K2.1",
+            "K2.2",
+            "K3",
+        ]
+        assert [p.path for p in got if p.path] == [
+            "K2(a)",
+            "K2.1(a)",
+            "K2.1(a)(1)",
+            "K3(a)",
+        ]
+        assert got[0].section is None  # the list of contents
+
+    def test_lettered_heading_out_of_its_run_is_text(self) -> None:
+        # K3 before K2, a subsection under the wrong section, another letter.
+        for line in ("Section K3 Later", "K2.1 Wrong section.", "Section J2 Other"):
+            got = parse_paragraphs(f"Section K1 General\n(a) A.\n{line}").paragraphs
+            assert [p.section for p in got if p.heading] == ["K1"], line
+
     def test_indented_heading_fails(self) -> None:
         assert "must not be indented" in error("(a) A.\n  Sec. A23.1 General.")
 

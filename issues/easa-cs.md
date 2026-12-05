@@ -178,6 +178,13 @@ provisions above; then `^{(N)}` for the 143 footnotes.
 
 ### EASA-14. Extraction heuristics are layout-specific
 
+- CS-25 Appendix F stays flat at CS25-6, -8 and -12 (`flat-failed`, figures
+  moved after the text) although its `Part I –` headings are now read (rule 7,
+  v19): CS25-8 and -12 interleave the two columns around the Part VI figure
+  (`… left flange of the [[figure]] (6) Leave the burner … securing frame`),
+  and CS25-6's source prints no `Part III –` heading (p.199 opens at "(a)
+  Criteria for Acceptance"; none in the text layer or as an image), so no
+  heading rule can structure it. F-20261206-02.
 - Column order still fails where a figure splits a two-column page (CS25-8..10
   p. 1-C-4); fixed by an override, not in code.
 - `_header_lines`, the `listed` heuristic and the AMC heading pattern are

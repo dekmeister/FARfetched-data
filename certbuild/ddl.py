@@ -9,7 +9,7 @@ from __future__ import annotations
 
 
 # Bump on every change to the SQLite contract. Consumers require an exact match.
-SCHEMA_VERSION = 18
+SCHEMA_VERSION = 19
 
 
 SCHEMA_SQL = """

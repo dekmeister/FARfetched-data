@@ -148,29 +148,3 @@ check `caption-runon` (scripts/scan_checks.py) finds new ones.
 **To close:** carry captions on the figure line (`[[figure <id>]] Caption`,
 which the format allows) through layout: structure.py would need to know
 where a caption ends in flat text, e.g. a caption mark in tools only.
-
-### TEXT-18. Appendices divided by `Part II -` or `Section K4` headings stay flat
-
-Rule 7 (docs/DATA_FORMAT.md) knows two heading forms, `Sec. X.N` and roman
-`I.`. Some single-body appendices restart their `(a)…` labels under other
-headings, so the whole text fails the walk (`flat-failed`), and its figures
-are moved after the text (`figure-moved-to-end`, s00_common/structure.py
-`_flat_with_tables`), far from where the source prints them
-(F-20261205-01). Line breaks or override rows can't fix it: a restarted
-`(a)` fits no reading without a heading.
-
-- 14 CFR 25 Appendix F at 25-142 (DRS CFR_20161213_0025_apFpt25_000000):
-  `Part I - …` to `Part VII - …`, 32 figures.
-- 14 CFR 36 Appendix K at 36-29 (DRS CFR_20161213_0036_apKpt36_000000):
-  `Section K1 …` to `Section K7 …`, `K6.1 …`, 4 figures.
-- CS-25 Appendix F (CS25-6, -8, -11, -12, -17, -18, -19) and Appendix O
-  (CS25-16, -17, -18): the same Part headings.
-
-`tools/s99_tests/figure_positions.py` reports them (`far`). The three FAA
-files were held back on 2026-12-05 and stay held (developer decision
-2026-12-06).
-
-**To close:** extend rule 7 (certbuild/text, DATA_FORMAT, SCHEMA_HISTORY
-row, contract version) to an unindented `Part <roman> - …` / `Section
-K<n> …` heading, then lay these out by sections; or decide another
-placement rule.
