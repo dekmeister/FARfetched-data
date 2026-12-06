@@ -79,6 +79,22 @@ source by `layout_vs_source`; readers decided the rest. What was left:
   (the other reading fails later; a one-label lookahead in `_read` would drop
   them); CAR `dropped-break` counts a break a forced row now keeps (11
   versions).
+- **EASA appendices restructured on 2026-12-06** (F-20261206-01..03; read
+  against the PDFs, staged, not promoted):
+  - F25@CS25-0/-2/-4/-27: Part III `(7) Repeat (f)(1) …`, `(g) Test Procedure`
+    and `(h) Test Report` on one line (CS25-0 p.187), so (h)(1)-(4) sit under
+    (f)(7). Part IV (e)(3) breaks before `(1) An orifice meter`, a list
+    inside one sentence (`monitored by either: (1) … or by (2) …`, p.193):
+    a `no_break` row.
+  - F25@CS25-18/-19, -8 to -17: the Part VI and Part VII headings keep their
+    intro paragraph on the line (`… Insulation Materials Use this test
+    method …`, as TEXT-12). `TABLE 1.—CALIBRATION TABLE` ends the (e)(3)
+    line, not a line of its own.
+  - O25@CS25-17/-18: `(iii) … 45 minutes (3) Approach ice …` is one line
+    (CS25-17 p.298), so (3)'s items sit a level deep. `Part I—Meteorology`
+    and `(c) Horizontal extent` keep their paragraph on the heading line.
+  - C25@CS25-3/-7/-16: Part I `(c) Takeoff maximum icing`, printed `c)`
+    without its opening bracket, ends line (b).
 - **Stacked paths** in K25 (`(c)(c)(e)(e)(i)`) point at a structure problem
   in that appendix. A36's are gone with the v20 outline headings.
 
@@ -108,6 +124,9 @@ Schema v10 has inline markup (docs/DATA_FORMAT.md §Inline markup): FAA (DRS
 `_{…}`/`^{…}`, and a `$$ … $$` formula line comes from an override row. Only
 CS-25/14 CFR 25.331 (c)(2)(i) has formula rows so far (GitHub #4). Left:
 
+- F25 Part IV (f)(1)-(2) (heat release rate, CS25-8 to -19) and CS 25.109's
+  Figure 2 curve equations (CS25-0: the 300 psi tail `V 3 V 2 V + 0⋅614`
+  still ends paragraph (i)) are stacked-glyph scrambles (F-20261206-02).
 - Display formulas in about 150 provision files are still running text,
   often scrambled (a stacked fraction read in row order, `πV ω = 2V A`), e.g.
   the rest of 25.331 ((c)(2)(iii): δ(t), t_{1}, t_{2}), 25.341, 25.343,

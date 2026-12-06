@@ -230,6 +230,13 @@ mapping from those labels to ids was rebuilt from the reader's description
 (tiltrotor vs helicopter, the extra bubble), because that run's cluster file
 is gone.
 
+The 2026-12-06 EASA run (F-20261206-09) compared 429 figures: 49 near
+clusters, 0 exact, 6 spanning documents. A reader on 8 clusters found 7 to
+be one figure each. Also keep apart: easa/cs-23 `dd79e970843c694e` and
+nato/stanag-4671 `64355014ce83ee94` (cluster D.05), which are redraws, not
+the same image. Cluster D.02's images carry issuer-specific captions.
+Regenerate with `figsimilar.py --staged tools/out/staged --items <file>`.
+
 **To close:** decide whether consolidation is wanted (the build stores one
 file per distinct image already; near-duplicates differ in bytes). If yes,
 a reviewed list of clusters to merge, never by distance alone.

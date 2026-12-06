@@ -108,6 +108,52 @@ the earlier PDF's, which for re-typeset issues is often the worse reading
 **To close:** decide whether a cleaner re-typeset reading may replace the text
 without a new version.
 
+### EASA-28. CS29-0 and CS29-1 text layers split words throughout
+
+F-20261206-08 (C29: `cont inuous`, `m aximum i cing) i s defined by t he
+vari ables`) is not one appendix. In the staged tree, split-word patterns
+(`t he`, `th e`, `wi th`, `m ust`, …) occur 2,326 times in 277 CS29-0
+provisions and 179 times in 8 CS29-1 ones; no other EASA PDF has them. In
+both PDFs, short fragments make up more than 10% of the words on most pages
+(CS29-0 p.111: the gap inside a word is 2.6 pt, the gap between words
+2.9 pt), so geometry can't separate them. CS29-2, -3 and -5 are clean (2, 2
+and 7 pages over 10%).
+
+A join based on the document's own vocabulary was tried on 2026-12-06 and
+dropped: with almost no clean pages, the fragments (`th`, `e`, `lo`, `ad`)
+look like words, and only part of each page was fixed (p.111 kept
+`t he`, `l iquid`, `wat er`).
+
+**To close:** join a pair `a b` where `ab` occurs in a clean later CS-29
+amendment and `a` or `b` doesn't, on pages over the fragment threshold.
+That makes extract read a second PDF, so it needs a deterministic choice
+of vocabulary source. Then have readers check about 280 provisions against
+the PDF. Or OCR the two PDFs.
+
+### EASA-29. CS25-27 Appendix F ends after Part IV
+
+F25@CS25-27 (in data/ and staged) stops at `FIGURE 5. THERMOCOUPLE
+POSITION`: Parts V-VII are missing. From Amendment 27 the PDF prints each
+Part's AMC after it, and the parser ends the appendix at the first such
+heading (`AMC to Appendix F, Part IV – …`, p.1192; Part V starts p.1193).
+Found by a reader on 2026-12-06. CS25-28 is not checked.
+
+**To close:** in extract, skip the `AMC to Appendix F, Part …` blocks and
+carry on with the next Part; re-stage; check F25@CS25-27/-28 against the
+PDF.
+
+### EASA-30. A figure redrawn without a wording change gets no version
+
+CS25-27 Appendix C redraws Figures 1-6 in colour; Figure 4's note reads
+"Dashed lines indicate possible extent of limits" where CS25-3 to -16
+read "Dotted lines". The words are unchanged, so emit makes no CS25-27
+version and the app shows the CS25-16 charts (reader, 2026-12-06,
+F-20261206-06). data/ still has a CS25-27 version from the old logo bug,
+which the next promote removes.
+
+**To close:** the developer decides whether a changed figure image alone
+should make a version.
+
 ## Titles and grouping
 
 ### EASA-6. Titles have no canonical source
@@ -153,9 +199,15 @@ E29@CS29-11/12) and 17 `suppress` plus 16 `replace_text` rows. Left:
 - **`table_unread`** (extraction report): grids with a figure or formula
   inside, kept as words: CS-23 A23, C23 (CS23-0..4), CS 29.815 (CS29-6..9),
   and a few figure frames (CS 25.331).
-- **Sub-rows inside one cell**: a Word cell holding several lines
-  (397(c) `Aileron: Stick / Wheel*`, 1435 item 2, 509's load numbers) is one
-  cell; the lines aren't paired across columns.
+- **Sub-rows inside one cell**: since 2026-12-06 a ruled band whose
+  first-column lines each have a numeric value on their row is split into
+  sub-rows (`pdf_tables._stacked_rows`; K25, L25, 1391, 1395, 1435, 1453,
+  397(c) aileron rows read against the PDFs). Left as one cell: 397(c)'s
+  elevator `Stick` and `Wheel (symmetrical)` (CS25-0) and the whole
+  pilot-forces table at CS25-18 (445 N under three labels); CS 23.143's
+  table (CS23-0 p.21), whose wrapped values sit between the row labels;
+  807's first table (seating by Type I-IV, CS25-0/-4), one row with its
+  empty cells lost; 509's load numbers.
 - **Layout falls back to flat**: 143@CS25-13..27 and N25 (3 versions) hit a
   label sequence break, and flat text can't hold a table (structure report
   `table-flattened`). The 143 footnote marks `(1)`–`(3)` after the table are
@@ -178,13 +230,16 @@ provisions above; then `^{(N)}` for the 143 footnotes.
 
 ### EASA-14. Extraction heuristics are layout-specific
 
-- CS-25 Appendix F stays flat at CS25-6, -8 and -12 (`flat-failed`, figures
-  moved after the text) although its `Part I –` headings are now read (rule 7,
-  v19): CS25-8 and -12 interleave the two columns around the Part VI figure
-  (`… left flange of the [[figure]] (6) Leave the burner … securing frame`),
-  and CS25-6's source prints no `Part III –` heading (p.199 opens at "(a)
-  Criteria for Acceptance"; none in the text layer or as an image), so no
-  heading rule can structure it. F-20261206-02.
+- CS-25 Appendix F stays flat at CS25-6 (`flat-failed`): its source prints
+  no `Part III –` heading (p.199 opens at "(a) Criteria for Acceptance";
+  none in the text layer or as an image), so no heading rule can structure
+  it. Figures now stay near their marks (`figure-shifted`), but two are
+  off (reader, 2026-12-06): Part VI Figure 8 sits after `(3) Report the
+  flame propagation distance.`, about four paragraphs before its place
+  between (5) and (6); the five Part II seat-cushion figures (p.194-198)
+  follow the end of Part III's text. A `break_before` row for the missing
+  heading's place, or accept. CS25-8 and -12 are structured since the
+  2026-12-06 column fixes (F-20261206-02).
 - Column order still fails where a figure splits a two-column page (CS25-8..10
   p. 1-C-4); fixed by an override, not in code.
 - `_header_lines`, the `listed` heuristic and the AMC heading pattern are
