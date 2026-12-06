@@ -44,7 +44,7 @@ else is medium or low; each item carries its own rating.
 | [TCDS-13](issues/faa-tcds.md) | 60% of aircraft regulation lines have no references | L |
 | [FAA-30](issues/faa-regs.md), [TEXT-11](issues/text-layout.md) | symbols and formulas missing or scrambled in 150+ provisions | L |
 | [EASA-17](issues/easa-cs.md), [EASA-28](issues/easa-cs.md) | flat tables; split words in 285 CS-29 provisions | L |
-| [CAR-6](issues/car.md), [CAR-11](issues/car.md), [CAR-12](issues/car.md), [CAR-13](issues/car.md) | CAR 3 missing text, wrong revision dates and boundaries | L |
+| [CAR-6](issues/car.md), [CAR-16](issues/car.md) | CAR 3: four CAR3-0 gaps; promote the compiled CAB versions after the resolution check | M |
 | [PROC-10](issues/tooling.md), [ETCDS-1](issues/easa-tcds.md) | `input/` (irreplaceable EASA files) has no backup | S |
 | [PROC-15](issues/tooling.md) | NATO and EASA reuse terms unresolved in a public repo | L |
 

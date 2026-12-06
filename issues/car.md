@@ -101,41 +101,16 @@ and 3.109 at CAR3R-0 (F-20261112-04). Read the scan, not the OCR letter: CAB
 **To close:** `replace_text` rows writing `V_{d}` etc., checked against the
 scans (`input/Regs/CAR/3/CAR3R-*.pdf`, the CAA retype `CAR3-*_full.pdf`).
 
-### CAR-6. 73 `TEXT MISSING` versions are untracked
+### CAR-6. Four CAR3-0 versions are TEXT MISSING
 
-**Importance:** high · **Scope:** 73 TEXT MISSING versions (57 reached by a certification basis) · **Effort:** L
-
-CAR holds 73 of the dataset's 104 `TEXT MISSING` versions (CAB reissue 63, CAA
-10, 2026-11-07), none with a `provenance_notes` reason, and no issue lists
-them. 57 are reached by a certification basis: 51 CAB versions on 27 models
-and 6 CAA versions on 16 models. The CAR parser emits the marker for a section
-it can't find, so some may be parser misses rather than absent text.
-
-**To close:** record why each is missing, then recover the text from the scans
-with a parser fix or `replace_text` rows.
-
-8 of them were whole-section deletions (CSV title "[Deleted.]"), now
-`deleted: true` versions through `tools/overrides/car.tsv` (2026-11-11). One
-"[Deleted.]" row is not a deletion: CAR3R-7 deleted only §3.681(b)
-(`CAR3R-7.raw.txt`:863-864), so §3.681 at CAR3R-7 needs its amended text, and
-`input/regs.csv` titles it wrongly. The emitter warns about it on every run.
-
-3 were parser misses, recovered 2026-11-13 (F-20261112-03): CAB 3.84a@CAR3R-0,
-3.85a@CAR3R-0 and 3.85a@CAR3R-7. The splitter took no letter-suffixed heading
-(`§3.85a`), so 3.84 and 3.85 swallowed them. 3.86a@CAR3R-0 is a manifest
-error (CAR-13).
-
-6 were bracketed sections the splitter missed (CAR-9), recovered 2026-11-14:
-CAA 11@CAR3-12, 12@CAR3-3, 330@CAR3-14, 364@CAR3-7, 668@CAR3-7, 771@CAR3-13.
-Recovered 2026-11-14 by extractor fixes: 113@CAR3R-0 and 186@CAR3R-0 (an
-OCR mark before the title, `§3.113 | Generali.`, `§ 3.186 ' Maneuvering`, so
-the text sat in 112 and 185), 606@CAR3R-5 (`§ 3.606 _ Induction`; the text
-sat in 551) and 700@CAR3R-1 (a page-number line `~2-` glued to its heading).
-Two contents-list texts became `TEXT MISSING` the same day: CAA 3.791@CAR3-0
-(the CAR3-1 reprint the baseline is read from prints 3-1's new "Identification
-plate", `CAR3-1.raw.txt`:22; the 1949 "Name plate" text is only in the
-CAR3-0 scans) and CAB 3.241@CAR3R-0 (its text was the "§§ 3.241 through
-3.257" cross-reference in §3.364).
+Every TEXT MISSING version now has a `missing` row in
+`tools/overrides/car.tsv`; the reason is in `provenance.notes`, and emit
+reports any gap without a row as `untracked`. The rest were recovered
+(extractor fixes, page sidecars for CAR3R-0 pp. 14/15/17, compile rows).
+Left: §§3.268, 3.269, 3.270 and 3.791 @CAR3-0. The CAR3-1 copy lacks the
+page with §§3.268-3.270 and prints §3.791 as CAR3-1 amended it. The CAR3-0
+scans `CAR3-00c/d_full.pdf` have no OCR sidecar: OCR them
+(`s00_common/ocr.py`) and point the CAR3-0 extract at them.
 
 ### CAR-7. Section boundaries are wrong in sampled CAR texts
 
@@ -214,98 +189,6 @@ these are dropped. Found 2026-11-13 while fixing the CAR publication cites
 on every version of the revision, with the narrative line as evidence; check
 the other narratives for the same sentence.
 
-### CAR-11. CAA revision dates are adoption dates, not effective dates
-
-**Importance:** high · **Scope:** 8 of 13 CAA revisions, some CAB; decides TCDS resolution · **Effort:** M
-
-`caa/car-3/_document.json` `effective_date` comes from the `Effectivity Date`
-column of `input/regs.csv`. For 8 of 13 amendments that column is the
-adoption date printed on the narrative PDF
-(`input/Regs/CAR/3/CAR3-N.raw.txt`, "Adopted:" / "Effective:" header):
-CAR3-1 (data 1949-11-02, effective 1949-12-07), CAR3-3, -8, -10, -11, -12,
--13, -14 (CAR3-14: data 1956-02-07, effective 1956-03-13). CAR3-5, -6, -7, -9
-are one day early (CAR3-7: data 1952-03-04, "Effective: March 5, 1952"), and
-CAR3-2 is a month early (1950-01-06 vs 1950-02-06). The CAB reissue mostly
-matches (CAR3R-1, -3, -6 effective; CAR3R-4 is the adoption date; the rest have
-no header to compare). Found 2026-11-13 while looking up FR cites
-(F-20261112-05). The dates order revisions and decide which one a TCDS date
-resolves to, so a basis dated between adoption and effectiveness picks the
-wrong revision.
-
-**To close:** take each revision's date from the narrative header (an override
-column, or a CAR revisions table with evidence), check the reissue dates
-against the FR text in `input/Regs/CAR/FR/`, re-emit, and check that TCDS
-resolution doesn't change unexpectedly.
-
-### CAR-12. CAB amendment versions hold amendment instructions, not sections
-
-**Importance:** high · **Scope:** 40 of 91 CAB amendment versions; format decision · **Effort:** L
-
-The CAB reissue amendments (CAR3R-1 to CAR3R-8) are Federal Register
-narratives. They print only the changed paragraphs, between `* * *`
-elisions and "By amending § 3.NN …" instructions. The extractor slices the
-narrative at section headings, so a CAR3R-N version is that slice, not the
-section as amended. 40 of 91 non-deleted CAB amendment versions contain
-`* * *`, "By amending" or "to read as follows" (2026-11-13). Examples:
-120@CAR3R-5 is only the new (g), OCR-damaged ("* * * s a (g) * . 8 )"), and
-it runs on into "8. By amending § 3.384"; 85a@CAR3R-7 and 1@CAR3R-7 each end
-in the next item's instructions. CAR-3 (narrative instructions read as text)
-and CAR-7 (CAR3R-2 §3.75 and §3.383) are instances. Found by the 2026-11-12
-audit (F-20261112-03).
-
-Since 2026-11-14 the extractor cuts each slice at the next instruction
-(`§ 3.86 [Amendment]`, `5. By amending …`, a `§§ 3.124-1, 3.124-2
-[Deletion]` heading, the closing `(Secs. …)` authority and `[F.R. Doc. …]`
-filing lines) and ignores headings in a narrative's preamble (before "In
-consideration of the foregoing"). That removed 207 `amendment-text` scan
-hits from the CAB versions. What is left is the decision above, plus:
-
-- **Instruction-only amendments stay `TEXT MISSING`.** 86@CAR3R-5 ("By
-  amending § 3.86(a)(1) by deleting '1.3Vs1' and inserting in lieu thereof
-  '1.5Vs1'", `CAR3R-5.raw.txt`:117-120) and 86@CAR3R-7 ("by deleting the
-  words 'true indicated' and inserting in lieu thereof 'calibrated'",
-  `CAR3R-7.pdf` p. 2 col. 3) print no text of §3.86, only the instruction.
-  So do 184@R7 and 779@R7, and 396@R2 is named only in the preamble. These
-  four held preamble or instruction text in `data/` before.
-- **Partial versions.** 700@CAR3R-1 now holds only its new (a); item 2 of
-  the same narrative deletes (e) and redesignates (f), which the version
-  doesn't show. 85a@CAR3R-7 is the elision, (b) and the new (b)(2): it stays
-  flat, because the elided (1) breaks the label sequence (a `break_before`
-  row goes `flat-failed`).
-- **Text the cut drops.** An instruction that quotes the new wording
-  ("7. By amending § 3.343 by inserting … a new sentence to read as
-  follows: …", `CAR3R-2.raw.txt`:101-104; §3.124(a)@R7; §3.690@R7) is
-  no longer in the section before it, and is in no version: 343@CAR3R-2 is
-  `TEXT MISSING`.
-
-**To close:** decide what a CAB amendment version should hold. Either
-compile the amended section (the previous version with the instructions
-applied, checked against the narrative), or mark the version as a partial
-amendment, which needs a format change (docs/DATA_FORMAT.md).
-
-### CAR-13. `input/regs.csv` misses or misnumbers CAR sections
-
-**Importance:** high · **Scope:** 2 manifest errors (3.86a, CAR3-4) · **Effort:** M
-
-The CAR manifest is hand-compiled, and the extractor keeps only sections it
-lists (baselines) or writes nothing for the rest (amendments). Found
-2026-11-13 while fixing F-20261112-03:
-
-- **CAB 3.86a is §3.87.** The reissue has no §3.86a. It prints "§ 3.87
-  Landing requirements; airplanes of 6,000 lbs. or less" (`CAR3R-0.raw.txt`
-  contents line 86, heading line 1722; line 1499 cites "§§ 3.84a, 3.85a, 3.87").
-  So `86a.json` is `TEXT MISSING` and 3.86@CAR3R-0 carries all of §3.87's text.
-- **CAA amendment 3-4 is missing.** regs.csv has no 3-4 rows and
-  `caa/car-3/_document.json` has no CAR3-4 revision, though
-  `input/Regs/CAR/3/CAR3-4_Part{1,2}_full.pdf` exist. CAR3-4 is the first CAA
-  compilation to print §§3.84a, 3.85a and 3.87, so 3-4 probably added them and
-  amended 3.84 to 3.86. CAA has no 3.84a, 3.85a or 3.87 at all, though
-  compilations 3-4 to 3-14 print them.
-
-**To close:** a reviewed manifest correction, kept in git with evidence (an
-override table, since regs.csv is a gitignored local file). Then re-extract,
-re-emit, and check TCDS resolution for CAR 3 dates between 3-3 and 3-5.
-
 ### CAR-14. CAR headings still mis-split from their text
 
 **Importance:** medium · **Scope:** about 60 titles and sections · **Effort:** M
@@ -356,3 +239,35 @@ don't have (`source_url: null`).
 then find regions from the OCR word boxes (page areas with no reliable
 words next to a `FIG.` caption) or write figures.tsv rows, and drop the
 junk lines inside each region.
+
+### CAR-16. Follow-ups from CAR-11/12/13 (2026-12-07)
+
+The manifest corrections (`car_manifest.tsv`), effective dates
+(`car_revisions.tsv`) and compile rows (`car_amendments.tsv`, 115 rows, 75
+versions) are in tools and the tree is re-staged, but not promoted. Still
+to do:
+
+- **Resolution drop.** Building `data/` with the staged CAR 3 tree in place
+  resolves 71499 TCDS references, down from 71782 (283 fewer). Find out which
+  refs moved before promoting. Likely causes: the revision dates changed
+  (CAR-11), CAR3-4 versions were inserted (CAR-13), or §3.86a became §3.87.
+- **compare_stages can't diff the staged tree.** The committed emitter
+  fails on the new override files. The extract diffs were reviewed: only
+  sections that no longer swallow the next section, or contents junk that
+  was dropped.
+- **Compiled texts inherit base OCR.** §3.184 "crutsing"; §3.124 "1%" for
+  1½; §3.702 and §3.705 figure and table OCR (see CAR-3). A
+  `replace_text` fix on the base version carries into the compiled ones.
+  `break_before` hints don't carry over, so §3.11 at CAR3R-6/-7 needed its
+  own.
+- **Figures.** New figures (3-13 at CAR3R-5, 3-12(b) at CAR3R-7) aren't
+  cut (CAR-15). §3.244@CAR3R-7 is `unchanged` text.
+- **Read the compiled versions against the scans.** The rows were checked
+  against page images by hand, but no Sonnet read has been done yet.
+- **Module size.** `s02_emit/car/emit.py` is 397 lines, over the ~350
+  limit. Split it.
+- **regs.csv still titles §3.681@CAR3R-7 "[Deleted.]".** R7 deleted only
+  paragraph (b). The emitter keeps the previous title, but the warning still
+  prints.
+- **Docs.** Document the three new tables and the `missing` action in
+  `tools/s00_docs/CAR.md`.
