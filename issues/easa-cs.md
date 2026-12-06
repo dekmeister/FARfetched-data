@@ -59,6 +59,21 @@ It gives two versions (added at 27, removed at 28).
 
 **To close:** ask EASA or check the ED Decisions.
 
+### EASA-34. CS-27 Amdt 10 Appendix D Table I has no 30–100 MHz row
+
+**Importance:** low · **Scope:** 1 version (D27@CS27-10) · **Effort:** S
+
+CS27-10.pdf p. 254 (page image read 2026-12-07) prints HIRF environment
+Table I from `2–30 MHz | 100 | 100` straight to `100–400 MHz | 100 | 100`;
+CS27-9 and the CS-29 tables have `30–100 MHz | 50 | 50` between them, and
+Table II on the same page keeps its 30–100 MHz row. D27@CS27-10 is a
+version only because of it, and reads as published (developer decision
+2026-12-07).
+
+**To close:** find whether ED Decision 2023/001/R meant to delete the row
+(its explanatory note or CRD) or it is a publishing slip; if a slip, decide
+whether to keep the printed table or `suppress` the version.
+
 ## Missing or wrong text
 
 ### EASA-21. CS-29 Appendix B at Amdt 11 has no `IV.` heading
@@ -122,6 +137,10 @@ renumber, or a note), and teach `tcds_refs` the `25J…` form.
 
 Also unmarked V-speed subscripts: `VSI` for `VS1` in CS 23.161@CS23-0 (the
 source's text layer), and only 22 of 449 CS-23 files use `V_{` (F-20261112-07).
+Since 2026-12-07 (tools, not yet re-extracted) a subscript up to 0.85 of its
+base counts when it drops below the base: about 2,550 more pairs
+(`VSR1` 742, `Uσ`, `n1`, `VS0`, `VCLMAX`, …) over the four books, all real in
+a scan of every pair. `VSI` (an `I` in the text layer) is not touched.
 The CS-29 case is now EASA-28.
 
 **To close:** a careful de-spacing pass, or accept it.
@@ -250,50 +269,49 @@ E29@CS29-11/12) and 17 `suppress` plus 16 `replace_text` rows. Left:
 - **`table_unread`** (extraction report): grids with a figure or formula
   inside, kept as words: CS-23 A23, C23 (CS23-0..4), CS 29.815 (CS29-6..9),
   and a few figure frames (CS 25.331).
-- **Sub-rows inside one cell**: since 2026-12-06 a ruled band whose
-  first-column lines each have a numeric value on their row is split into
-  sub-rows (`pdf_tables._stacked_rows`; K25, L25, 1391, 1395, 1435, 1453,
-  397(c) aileron rows read against the PDFs). Left as one cell: 397(c)'s
-  elevator `Stick` and `Wheel (symmetrical)` (CS25-0) and the whole
-  pilot-forces table at CS25-18 (445 N under three labels); CS 23.143's
+- **Sub-rows inside one cell**: a ruled band whose first-column lines each
+  have a numeric value on their row is split into sub-rows
+  (`pdf_tables._stacked_rows`, 2026-12-06). Since 2026-12-07 (tools, not yet
+  re-extracted) a band is also split at the lines of a column of numbers
+  when every other column starts a line level with each, wrapped lines
+  joining the row above (`_anchored_rows`), and a one-block first-column
+  label over such value rows spans them (`_spanned_rows`, `{rN}`). A page
+  scan of every CS PDF, old rule against new, shows the rows of 1391 (`L and
+  R … {r3}`), 1393, 1401, 415, 815 (CS-25), 853 and the light tables
+  (CS-27/29), 815 (CS-23) and the CS-23 VMC example split. Left as one
+  cell: 397(c)'s elevator `Stick` and `Wheel (symmetrical)` (CS25-0: the
+  second label sits 11 pt above its values) and the pilot-forces table at
+  CS25-18 (445 N under three labels); CS27-10's light table (`L and R` and
+  `A (rear white)` in one band, `A` midway between two rows); CS 23.143's
   table (CS23-0 p.21), whose wrapped values sit between the row labels;
   807's first table (seating by Type I-IV, CS25-0/-4), one row with its
   empty cells lost; 509's load numbers.
-- **Layout falls back to flat**: 143@CS25-13..27 and N25 (3 versions) hit a
-  label sequence break, and flat text can't hold a table (structure report
-  `table-flattened`). The 143 footnote marks `(1)`–`(3)` after the table are
-  superscript in print. Written as `(N)`, layout reads them as labels, so
-  they need `^{(N)}` or `no_break` rows.
 - **Title-only change**: 1093's retitling at CS25-27 ("Powerplant Icing" to
   "Air intake system de-icing and anti-icing provisions") showed only
   because table noise made a version there. Emit doesn't version a title
   change on its own: EASA-32.
-- **Table cells lose their subscripts and rows collapse (2026-12-06
-  reads of the staged tables, F-20261206e-02, -05, -06, -08):** the new
-  25.143(h) table writes `V2`, `VFTO`, `VREF` where data/ had `V_{2}` etc.
-  (CS25-0 to -26; the PDF prints subscripts; the footnote `(2)` also stands
-  before `V_{2} + xx`, the source puts it after, and the header row is marked
-  `|` not `!`), which holds `143.json`. Bodies still collapse several source
-  rows into one row (space-joined cells) in 397, 415, 807, 815, 1391, 1393,
-  1395, 1401 (CS-25), 621 and 1401 (CS-27), 621, 815, 853, 1391..1395
-  (CS-29), 143, 815 (CS-23) and N25; N25 Table 4 at CS25-6 has a spurious
-  empty second column, Table 2 a `From | To` sub-header as a body row, and
-  `1000 0` for `10000` (pre-existing); a wrapped cell continuation `(c) and
-  (e) 29.908(a) …` in CS-27 C27@CS27-9 is read as a label and put on its own
-  line (held); a `TABLE n` caption stays in running text before the table
-  (25.1453); hyphen-space joins in cells (`ferro- magnetic`). 25.415 was
-  called a regression by one reader (data/ had its six K rows in order as
-  flat text).
+- **Left from the 2026-12-06 reads (F-20261206e-02, -05, -06, -08):** the
+  25.143(h) table's header row is marked `|` not `!` (next bullet). N25
+  Table 4 at CS25-6 has a spurious empty second column, Table 2 a `From |
+  To` sub-header as a body row, and `1000 0` for `10000` (pre-existing); a
+  wrapped cell continuation `(c) and (e) 29.908(a) …` in CS-27 C27@CS27-9 is
+  read as a label and put on its own line (held). Fixed in tools on
+  2026-12-07, not yet re-extracted: the lone `V2`, `VFTO`, `VREF` cells
+  (subscript 0.82 of the `V` but dropped below it), the raised `(2)` after
+  `V_{2} + xx`, line-end hyphens in cells (`ferro-magnetic`), and
+  `TABLE 1` as the 25.1453 caption, and a raised `o` after a number as `°`
+  (developer decision 2026-12-07: 178 in CS-23 Amdt 0-4 and CS-25 Amdt
+  0-28, running text too, e.g. `3 o path`, `-70 o C`). Emit compares letters
+  and digits, so where one PDF printed `°` and the next a raised `o`, the
+  re-extract may remove spurious versions: check its `VERSIONS n → m` lines. 143@CS25-13..27 and N25 are no longer
+  `table-flattened` (structure report, 2026-12-07).
 - Header rows of a ruled grid are marked only when a top-row cell spans
   rows; shaded tables mark them by fill.
-- D27@CS27-10 is a version because the CS27-10 PDF leaves out Table I's
-  `30–100 MHz | 50 | 50` row (CS27-9 and the CS-29 tables have it). It reads
-  as printed. Whether that is a publishing omission (a `suppress` row) is
-  the developer's call.
 
-**To close:** a borderless reader (aligned word columns inside a body, or
-dot-leader rows), or `replace_text` rows writing the table, for the
-provisions above; then `^{(N)}` for the 143 footnotes.
+**To close:** re-extract all four books with the 2026-12-07 fixes, re-stage
+and check 143, 397, 415, 815, 853, 1391-1401 and 1453 against the PDFs; then
+a borderless reader (aligned word columns inside a body, or dot-leader
+rows), or `replace_text` rows writing the table, for the provisions above.
 
 ### EASA-14. Extraction heuristics are layout-specific
 
