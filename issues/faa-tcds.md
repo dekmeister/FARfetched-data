@@ -97,6 +97,64 @@ points at `reviews/DATA_FINDINGS.md` entries that no longer exist.
 (or republish the DA 40), and rewrite the `reason` column to name TCDS-21 /
 ETCDS-27 to -29.
 
+### TCDS-23. Boeing 737 (A16WE Rev 82) is partly built and not selected
+
+**Importance:** medium · **Scope:** 17 models, one TCDS · **Effort:** L
+
+The multi-model work (shared basis lines copied to the models their scope
+names; decisions D1–D7 in `docs/DATA_FORMAT.md` and `docs/SCHEMA_HISTORY.md`)
+is promoted for A2NM (757) and A16NM. For A16WE, the 737 Classic (-100 … -500,
+six models) and NG Section VII parts A–D (-600/-700/-800) are built and
+committed (tools `858927e`) but not read and not promoted. A16WE is not in
+`overrides/faa_tcds_selection.tsv`, so a rebuild stages none of it. Don't add
+it until the first point below is decided.
+
+- **Part E (737-800BCF) parses wrongly.** Its three grid tables (Section/Amdt/
+  Applies To, the 25-0 thru 25-138 exceptions table, SC/exemption/ELOS) are
+  vertically centred cells. Text parsing glues 20+ rows per entry, duplicates
+  one, and drops rows 25.1301–36.103 and the "25-0 through 25-138 with
+  exceptions" headline. **Decision needed:** build grid parsing now
+  (`pdf_grid.py`), or hold the -800 back until it exists.
+- **Sections VIII–X (-700C, -900, -900ER)**, the same pass as part A. The
+  scratch build fails on 25.853(d)(3) at 25-72 (-700C, -900; as A2NM:
+  `references: []` plus a note row) and on 25.831(a)(g) at 25-41 (-900ER);
+  one 3,595-character glued ESF entry on the -900; about 30 unreferenced
+  regulation lines each on -700C and -900.
+- **737 MAX (Table A-1)** is a grid with merged cells across models.
+  `pdftotext` can't tell a merged cell from a single one; the PDF draws real
+  cell rules that `pdftocairo -svg` exposes. A prototype on pp. 72–106
+  recovered 600 rows, 90 varying by model. Plan: a reusable extractor plus a
+  second method (cell tiling from word centres) that fails loud on
+  disagreement. Per cell: an amendment gives an entry with a scoped ref
+  `to: 25-N`; `NA` gives `references: []`; `N/A` (D4, recommended: an `other`
+  entry with `references: []`); blank gives no entry; System/Area and Notes go
+  to `applicability`. The 737-8 whole-part headline gets `references: []` (D5,
+  recommended). Appendix rows (`F25.3`) map to the single `F25` provision, so
+  `references: []` at first. D6, how much of the 600 rows readers check:
+  proposed all 90 varying rows, a 5% sample of the rest, every `NA`,
+  `(See Note)` and appendix row.
+- **A16WE golden test** for all staged models; extend `test_a16we_classic.py`
+  for the NG rules; document the NG rules in `tools/s00_docs/FAA_TCDS.md`;
+  then Sonnet reading of Classic and NG; then add to the selection list.
+- **Split `s02_emit/faa/tcds/segments.py`** (about 620 lines, limit about 350).
+- **Two minor reading findings, unlogged:** SPX/G100 ESF entry 22 glues the
+  25.1203(a) ESF to the lead-in of 23-24; entry 25 glues the optional-
+  requirements intro and its two rows.
+- **Before promoting anything from A16WE:** scratch build (copy `data/` to the
+  scratchpad, add the staged models, `build.py --data-dir … --out …`) and read
+  the levels in `cert_basis_resolved`. Goldens pin no provisions, so only the
+  build catches a missing paragraph.
+- **Related, not started:** EASA port of the shared-block rules (IM.A.503
+  C90A/GT/GTi, then IM.A.071 and IM.A.188; `scope`/`copy` are fatal in the EASA
+  parse today), which closes ETCDS-6 (its TBM 700 example is wrong: that TCDS
+  keys its basis by variant in B.II) and narrows ETCDS-7 and TCDS-5. Parts 26
+  and 34 aren't in the dataset, so 737 lines citing them stay unresolved
+  (TCDS-13).
+
+**To close:** the part E decision, the steps above, and promotion of the 737
+models. The full handover is in git:
+`git log -- reviews/2026-11-10-multi-model-tcds-proposal.md`.
+
 ## Parser gaps
 
 ### TCDS-14. Model heading numerals that skip a value

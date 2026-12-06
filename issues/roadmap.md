@@ -79,9 +79,21 @@ Non-FAA issuers beyond EASA (TCCA, …), SFARs, and JAR (low priority).
   Part 23 Amdt 23-64 former-to-new table (tools/s00_docs/FAA_XREF.md). Still
   to load: the CS-23 Amdt 5 equivalent, FAA/EASA SSD lists (a new `kind`), the
   1965 CAR 3 to Part 23 recodification, MIL-HDBK-516 merges and splits, 516B's
-  14 CFR lines, DOD-2 and NATO-3; notes on each in
-  [reviews/PROMPT_confirmed_relations.md](../reviews/PROMPT_confirmed_relations.md).
-  The computed half is `provision_similarity` (v5).
+  14 CFR lines, DOD-2 and NATO-3. Per source, locate it and confirm its form
+  before designing around it. The relation kinds differ: renumbered, merged,
+  split and removed ("became", for the 23-64 table, CS-23 Amdt 5 and the 1965
+  recodification), against SSD "differs significantly" lists, which are nearly
+  the opposite of equivalence and need their own `kind`, never `succession`.
+  A source names one revision per side (an SSD list holds for one pair of
+  amendment levels); rows keep the printed cells; dangling targets are
+  `to_gaps`, not rows. Each source needs a docs/RIGHTS.md entry (the Federal
+  Register is a US Government work; the SSD lists and EASA's table need
+  checking), and a source file in `input/` extracted by the pipeline, never a
+  hand-typed table (tools/s00_docs/FAA_XREF.md is the model). The 1965 source
+  is a derivation/distribution table with its recodification rule. The full
+  lineage view (D in the design handoff, `design/farfetched-frontend-handoff/
+  docs/views/D-lineage.md` in the app repo) is a later task. The computed half
+  is `provision_similarity` (v5).
 - Reviewed "related references" on TCDS entries. Schema v11 holds what ELOS,
   special condition and exemption lines cite, as computed citations. A reviewed
   statement that a deviation applies to a section remains open.

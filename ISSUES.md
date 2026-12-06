@@ -59,7 +59,7 @@ Cross-cutting groups:
   ETCDS-27, ETCDS-28, ETCDS-29; waiting to promote: ROADMAP-13.
 - **Check candidates and cost:** PROC-18, PROC-21, PROC-22.
 - **Part 36 references on aircraft:** TCDS-12 (FAA), ETCDS-15 (EASA).
-- **Certification-basis coverage:** BUILD-12, TCDS-13, ETCDS-26, ETCDS-29,
+- **Certification-basis coverage:** BUILD-12, TCDS-13, TCDS-23, ETCDS-26, ETCDS-29,
   FAA-29.
 - **Paragraph breaks and flat text:** TEXT-6, TEXT-12, TEXT-13, TEXT-16,
   TEXT-20, DOD-4, NATO-7, NATO-8.
