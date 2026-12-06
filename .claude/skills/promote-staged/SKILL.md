@@ -23,8 +23,12 @@ readers get only the changes and new content, with source slices.
   Don't fetch anything. The staged tree is what it is. If it's broken, log it
   and stop.
 - Only `tools.s03_promote.promote` writes `data/`. Never copy files into
-  `data/` yourself, and never pass `--delete-orphans`. Orphans are listed for
-  the user.
+  `data/` yourself, and never pass `--delete-orphans` (that run also copies
+  staged files). Orphans are listed for the user. The one exception: after
+  the promotion, delete the figure images `figorphans.py` calls SAFE, with
+  plain `rm` of those exact paths (step 5, "Figure orphans"). UNSAFE figure
+  orphans, `_figures.json` files and every orphan of documents, aircraft,
+  deviations and relations stay list-only.
 - Never `git add`, `commit` or `push`. The user commits.
 - The only repo file you write is `reviews/DATA_FINDINGS.md` (append only;
   see `.claude/skills/audit-data/reference/LOG.md`). Keep everything else in
@@ -375,11 +379,47 @@ orphans from step 1.
 Afterwards:
 
 ```bash
-uv run python build.py                        # must pass, zero unresolved
 $P --staged $ST/documents --dry-run </dev/null   # only held-back files left
 $P --deviations --staged $ST/deviations --dry-run </dev/null   # likewise
-$P --figures --staged $ST/figures --dry-run </dev/null   # only held-back figures
+mkdir -p $S/after
+$P --figures --staged $ST/figures --dry-run --reports-dir $S/after </dev/null \
+    > $S/after/dry_figures.txt 2>&1          # only held-back figures; fresh orphan list
 ```
+
+**Figure orphans.** The new `_figures.json` drops figures a
+re-stage no longer places, but their image files stay, and the build fails on
+each one ("a file the manifest does not list"). Classify the orphan list from
+the full-tree dry run just above (not step 1's, not the approved-tree run's),
+after documents and figures are promoted, so a figure the new data/ manifest
+dropped counts as unreferenced:
+
+```bash
+uv run python build.py --check 2> $S/after/check1.txt   # see below
+uv run python $D/figorphans.py --orphans $S/after/promote_orphans_figures.tsv \
+    --staged $ST > $S/after/fig_orphans.tsv 2> $S/after/fig_orphans.txt
+awk -F'\t' '$1=="SAFE"{print $2}' $S/after/fig_orphans.tsv > $S/after/safe.txt
+```
+
+An orphan is SAFE only if its id appears in no data/ `_figures.json`, no
+data/ document and no staged JSON (documents, aircraft, figures); everything
+else is UNSAFE, with the files that reference it (typically figures of held
+files, which data/ documents still use).
+
+`check1.txt` must be clean apart from `a file the manifest does not list`
+lines, each naming a path in `safe.txt`. Any other fault, or that fault on an
+UNSAFE path: delete nothing, stop and report it. Otherwise delete exactly the
+SAFE paths and check again:
+
+```bash
+xargs -d '\n' -r rm -- < $S/after/safe.txt
+uv run python build.py --check                # must pass
+uv run python build.py                        # must pass, zero unresolved
+```
+
+Report the deleted SAFE paths and the `build.py --check` result. List the
+UNSAFE ones (from `fig_orphans.txt`, with their reasons) for the user,
+unchanged. Never delete an orphan of documents, aircraft, deviations or
+relations: those stay list-only.
 
 ## 6. Log and report
 
@@ -388,7 +428,8 @@ Append one run to `reviews/DATA_FINDINGS.md` in the format in
 classes, what scripts checked (fields.py counts), what was read (items by
 reason, from `plan.json`, and what was sampled), estimated and actual
 subagent tokens, files promoted, files held back (each with its finding ID),
-and orphans left for the user. Then list the findings, grouped by cause.
+SAFE figure orphans deleted, and orphans left for the user (UNSAFE
+figure orphans with their reasons, and all other orphans). Then list the findings, grouped by cause.
 Duplicate figures go in as one `minor` finding (category `figure-table`):
 cluster counts from `fig_similar_summary.txt`, the reader's same/different
 tally, the largest clusters (members and locators), and the command
