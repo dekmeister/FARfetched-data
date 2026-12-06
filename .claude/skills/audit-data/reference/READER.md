@@ -10,12 +10,15 @@ output file you were given.
 
 | Batch | Mode | Also read |
 |---|---|---|
+| `batch_NN_<modes>.jsonl` (promote-staged) | one or more of the four below, joined by `+` (`diff+field`): read the section of each mode present | each mode's sections |
 | `batch_NN_field.jsonl` | field | *Mode: field* (skip the error catalogue) |
 | `batch_NN_diff.jsonl` | diff | *Mode: diff*, *Error catalogue* |
 | `batch_NN_full.jsonl`, and every audit-data batch | full | *Mode: full*, *Error catalogue* |
 | `batch_NN_figure.jsonl` | figure | *Mode: figure* (skip the error catalogue) |
 
-Each item says its `mode` too.
+Each item says its `mode` too. A promote-staged batch can mix modes: it holds
+one source family's items (one document, manufacturer group or issuer), so
+open each source once and read it for every item that cites it.
 
 ## Core
 
@@ -93,7 +96,11 @@ holds word hunks `{before, data, staged, after}` or line hunks `{before,
 data, staged}`) or a changed TCB (`changed` holds `lines_added`,
 `lines_removed` and `lines_changed` (`{old, new}`), each with its
 `source_context`). `hunks_total` or `unchanged_lines` says how much was left
-out.
+out. An item with `also` is one change made in several versions of one
+document (`family_size` in all): `designator` is the first, `also` lists the
+others by `relpath` and designator, and `source_context` holds slices from the
+first and the last. Check the first and last; if the change is wrong in one,
+say it is wrong in all `family_size`.
 
 - Judge **only what changed**. For each hunk or line: does the staged side
   match the source (a fix), or move away from it (a regression), or neither?

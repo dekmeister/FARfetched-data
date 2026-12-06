@@ -12,6 +12,9 @@ Three modes, each with its own section in READER.md:
   field  a field value fields.py could not confirm, or a sampled pass
          (built in batches.py from fields.jsonl).
 
+The same change in several versions of one document is one item too
+(`merge_same_hunks`: `also` lists the other versions).
+
 Each item has `reason` (why it is here), `group` (for stratified sampling:
 the document or manufacturer directory) and `source_key` (items with the same
 source are packed into one batch, so one PDF serves them all). Identical
@@ -342,6 +345,43 @@ def dedup(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         else:
             merged[key] = it
     return list(merged.values())
+
+
+def merge_same_hunks(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One item for the same change made in several versions of one document
+    (a layout fix applied to every CS-25 amendment, say). The first member
+    keeps its own source slices and gains the last member's; `also` lists the
+    other versions (relpath, designator) and `family_size` counts all."""
+    fam: dict[str, list[dict[str, Any]]] = {}
+    out: list[dict[str, Any]] = []
+    for it in items:
+        if it["mode"] != "diff" or "designator" not in it or "changed" not in it:
+            out.append(it)
+            continue
+        key = json.dumps(
+            [it["group"], it["reason"], it["changed"], it["hunks_total"]],
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+        if key not in fam:
+            fam[key] = [it]
+            out.append(it)
+        else:
+            fam[key].append(it)
+    for members in fam.values():
+        if len(members) == 1:
+            continue
+        first, last = members[0], members[-1]
+        first["also"] = [
+            {"relpath": m["relpath"], "designator": m["designator"]}
+            for m in members[1:]
+        ]
+        first["family_size"] = len(members)
+        first["relpaths"] = sorted({r for m in members for r in m["relpaths"]})
+        first["source_context"] = first["source_context"] + [
+            s for s in last["source_context"] if s not in first["source_context"]
+        ]
+    return out
 
 
 def field_excerpt(source: str | None, needle: str) -> dict[str, Any] | None:

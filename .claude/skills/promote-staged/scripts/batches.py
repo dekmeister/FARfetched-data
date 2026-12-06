@@ -43,17 +43,24 @@ assumed: READER_OVERHEAD went 20k -> 40k, BASE["full-doc"] 3k -> 8k and
 BASE["diff"] 3.4k -> 2k, so big diff batches stay near actual.
 Figure batches recalibrated 2026-12-06 (EASA figures): five 10-item batches
 ran 75k-94k (mean 82k) against ~59k: BASE["figure"] 1.5k -> 3.7k.
-Batches are packed per mode, by source, up to --batch-tokens. If the total
+Batches are packed by source family across modes (packing.py: one reader gets
+a document's, a manufacturer group's or an issuer's field, diff, full and
+figure items) up to --batch-tokens (110k since 2026-12-07; MAX_ITEMS weights
+the item count per mode). The same change in several versions of one document
+is one item (items.merge_same_hunks). If the total
 is over --budget, the optional samples shrink step by step (DOWNSCALE). If
 the must-read alone is over --hard-stop, nothing is written and the exit
 code is 3: the change is pipeline-sized, so ask the user to split it.
+When the whole tree costs more than --budget (also then), scopes.py splits it
+into runs that each fit: OUT_DIR/scopes.json and a table on stderr. Run one
+with `--scope scopes.json:N` (delta.py takes the same flag).
 
     PYTHONPATH=.:.claude/skills/audit-data/scripts uv run python \\
         .claude/skills/promote-staged/scripts/batches.py \\
         --delta $S/delta.jsonl --fields $S/fields.jsonl \\
         --hits $S/new_checks.tsv --hits $S/new_scan.tsv --out-dir $S/batches
 
-Writes OUT_DIR/batch_NN_<mode>.jsonl, OUT_DIR/plan.json (counts, estimate,
+Writes OUT_DIR/batch_NN_<modes>.jsonl (modes joined by +), OUT_DIR/plan.json (counts, estimate,
 downscale steps, batches, dispatch waves) and OUT_DIR/not_read.tsv (every
 changed file no item covers, and why). Summary on stderr. Read-only outside
 OUT_DIR.
@@ -76,25 +83,25 @@ from items import (  # noqa: E402
     deviation_item,
     document_items,
     field_excerpt,
+    merge_same_hunks,
     tcb_index,
+)
+from packing import (  # noqa: E402,F401
+    BASE,
+    DEFAULT_BATCH_TOKENS,
+    MAX_ITEMS,
+    MODES,
+    READER_OVERHEAD,
+    est,
+    modes_of,
+    pack,
+    total,
 )
 from sample import round_robin  # noqa: E402
 
 import figitems  # noqa: E402
+import scopes  # noqa: E402
 
-READER_OVERHEAD = 40_000
-# full-tcds: a whole basis against the PDF; full-doc: one new provision
-# full-dev: one deviation record against its listing entry
-BASE = {
-    "field": 3_000,
-    "diff": 2_000,
-    "full-tcds": 8_000,
-    "full-doc": 8_000,
-    "full-dev": 1_500,
-    "figure": 3_700,  # two images (crop + 50 dpi page) and the text around
-}
-MAX_ITEMS = {"field": 30, "diff": 12, "full": 6, "figure": 16}
-MODES = ("field", "diff", "full", "figure")
 WAVE = 16  # readers dispatched at once (the harness allows 20)
 ALWAYS = {
     "words",
@@ -126,19 +133,6 @@ DOWNSCALE = [
     ("new_docs", 0),
     ("dev_sample", 0),
 ]
-
-
-def est(item: dict[str, Any]) -> int:
-    mode = item["mode"]
-    if mode == "full":
-        mode = (
-            "full-tcds"
-            if "tcds" in item
-            else "full-dev"
-            if "deviation" in item
-            else "full-doc"
-        )
-    return BASE[mode] + len(json.dumps(item, ensure_ascii=False)) // 4
 
 
 def load_hits(paths: list[Path]) -> dict[tuple[str, str], list[str]]:
@@ -232,29 +226,6 @@ def select(pools: dict[str, Any], s: dict[str, int], seed: int) -> list[dict]:
     return picked
 
 
-def pack(items: list[dict], target: int) -> list[list[dict]]:
-    batches: list[list[dict]] = []
-    for mode in MODES:
-        cur: list[dict] = []
-        size = READER_OVERHEAD
-        for it in sorted(
-            (i for i in items if i["mode"] == mode), key=lambda i: i["source_key"]
-        ):
-            cost = est(it)
-            if cur and (size + cost > target or len(cur) >= MAX_ITEMS[mode]):
-                batches.append(cur)
-                cur, size = [], READER_OVERHEAD
-            cur.append(it)
-            size += cost
-        if cur:
-            batches.append(cur)
-    return batches
-
-
-def total(batches: list[list[dict]]) -> int:
-    return sum(READER_OVERHEAD + sum(est(i) for i in b) for b in batches)
-
-
 def build_pools(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict], dict]:
     rows = [
         json.loads(ln) for ln in args.delta.read_text(encoding="utf-8").splitlines()
@@ -283,7 +254,7 @@ def build_pools(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict], d
         "figure_errors": fig_errors,
         "figure_capped": fig_capped,
     }
-    for it in dedup(items) + flags + fig_must:
+    for it in dedup(merge_same_hunks(items)) + flags + fig_must:
         loc = it.get("designator", "") if it["relpath"].startswith("documents/") else ""
         if found := [h for rel in it["relpaths"] for h in hits.get((rel, loc), [])]:
             it["hits"] = found
@@ -296,7 +267,29 @@ def build_pools(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict], d
             pools["must"].append(it)
         else:
             pools["optional"][it["reason"]].append(it)
+    if args.scope:
+        entries = scopes.load_scope(args.scope)
+        pools = apply_scope(pools, entries)
+        keep = scopes.prefixes_of(entries)
+        rows = [r for r in rows if scopes.matches(r["relpath"], keep)]
     return pools, rows, notes
+
+
+def apply_scope(pools: dict[str, Any], entries: list[dict]) -> dict[str, Any]:
+    """Keep the pool items that belong to the scope (path and part)."""
+
+    def keep(its: list[dict]) -> list[dict]:
+        return [i for i in its if scopes.allows(i, entries)]
+
+    return {
+        **pools,
+        "must": keep(pools["must"]),
+        "fields": {k: keep(v) for k, v in pools["fields"].items()},
+        "optional": defaultdict(
+            list, {k: keep(v) for k, v in pools["optional"].items()}
+        ),
+        "figures": {k: keep(v) for k, v in pools["figures"].items()},
+    }
 
 
 def _why(rel: str, cls: set[str], failed: set[str], notes: dict) -> str:
@@ -348,7 +341,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--staged", type=Path, default=Path("tools/out/staged"))
     p.add_argument("--data", type=Path, default=Path("data"))
-    p.add_argument("--batch-tokens", type=int, default=60_000)
+    p.add_argument("--batch-tokens", type=int, default=DEFAULT_BATCH_TOKENS)
+    p.add_argument("--scope", metavar="scopes.json:N", help="read only scope N")
     p.add_argument("--budget", type=int, default=400_000)
     p.add_argument("--hard-stop", type=int, default=800_000)
     p.add_argument("--field-sample", type=int, default=20)
@@ -361,10 +355,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     return p.parse_args(argv)
 
 
-def plan_batches(
-    args: argparse.Namespace, pools: dict
-) -> tuple[list[list[dict]], dict, list[str]]:
-    s = {
+def default_settings(args: argparse.Namespace) -> dict[str, int]:
+    return {
         "field_sample": args.field_sample,
         "cite_sample": args.cite_sample,
         "class_sample": args.class_sample,
@@ -372,6 +364,12 @@ def plan_batches(
         "dev_sample": args.dev_sample,
         "fig_sample": args.fig_sample,
     }
+
+
+def plan_batches(
+    args: argparse.Namespace, pools: dict
+) -> tuple[list[list[dict]], dict, list[str]]:
+    s = default_settings(args)
     steps: list[str] = []
     batches = pack(select(pools, s, args.seed), args.batch_tokens)
     for name, value in DOWNSCALE:
@@ -413,17 +411,35 @@ def main(argv: list[str] | None = None) -> int:
         "batches": [
             {
                 "n": n,
-                "mode": b[0]["mode"],
+                "mode": "+".join(modes_of(b)),
                 "items": len(b),
                 "est": READER_OVERHEAD + sum(est(i) for i in b),
             }
             for n, b in enumerate(batches, 1)
         ],
         "waves": -(-len(batches) // WAVE),
+        "scope": args.scope,
         "figure_errors": len(pools["figure_errors"]),
         # flag group -> figures not read: decided with the group's readings
         "figure_capped": pools["figure_capped"],
     }
+    if (
+        not args.scope
+        and total(
+            pack(select(pools, default_settings(args), args.seed), args.batch_tokens)
+        )
+        > args.budget
+    ):
+        split = scopes.build(
+            select(pools, default_settings(args), args.seed),
+            rows,
+            args.budget,
+            args.batch_tokens,
+        )
+        (args.out_dir / "scopes.json").write_text(
+            json.dumps(split, indent=1) + "\n", encoding="utf-8"
+        )
+        print(scopes.table(split), file=sys.stderr)
     (args.out_dir / "plan.json").write_text(
         json.dumps(plan, indent=1) + "\n", encoding="utf-8"
     )
@@ -434,7 +450,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 3
     for n, b in enumerate(batches, 1):
-        with (args.out_dir / f"batch_{n:02}_{b[0]['mode']}.jsonl").open(
+        with (args.out_dir / f"batch_{n:02}_{'+'.join(modes_of(b))}.jsonl").open(
             "w", encoding="utf-8"
         ) as fh:
             for i, item in enumerate(b, 1):

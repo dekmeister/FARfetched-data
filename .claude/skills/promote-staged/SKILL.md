@@ -10,6 +10,9 @@ The bar is **"no worse than data/, and no major new damage"**, not
 perfection. Problems that don't block go in the findings log for a later
 session.
 
+A tree too big for one session is split into scopes (step 3) and promoted one
+scope at a time; each scope is a complete run of every step below.
+
 The question is always **"what did this promotion change, and is the change
 right?"** Pre-existing problems don't block promotion, so readers don't
 look for them: whole-tree auditing is the `audit-data` skill's job. Scripts
@@ -45,6 +48,7 @@ D=.claude/skills/promote-staged/scripts
 A=.claude/skills/audit-data/scripts
 export PYTHONPATH=.:$A
 ST=tools/out/staged     # the staged root: documents/ aircraft/ deviations/ figures/
+SCOPE=                  # empty, or scopes.json:N once step 3 has split the run
 ```
 
 `$ST` is where the emitters write: `tools/out/staged`, with figures in
@@ -56,7 +60,8 @@ other roots, mention them to the user as candidates to clean up.
 ## 1. Is there anything to promote?
 
 ```bash
-uv run python $D/delta.py --staged $ST > $S/delta.jsonl 2> $S/delta_summary.txt
+uv run python $D/delta.py --staged $ST ${SCOPE:+--scope $SCOPE} > $S/delta.jsonl 2> $S/delta_summary.txt
+# $SCOPE stays empty on a first look; set it for a scoped run (step 3)
 P="uv run python -m tools.s03_promote.promote"
 $P --staged $ST/documents --dry-run </dev/null > $S/dry_docs.txt 2>&1
 $P --aircraft --staged $ST/aircraft --dry-run </dev/null > $S/dry_aircraft.txt 2>&1
@@ -234,7 +239,8 @@ the run's estimate.
 ```bash
 uv run python $D/batches.py --staged $ST --delta $S/delta.jsonl \
     --fields $S/fields.jsonl --figures $S/figures.jsonl \
-    --hits $S/new_checks.tsv --hits $S/new_scan.tsv --out-dir $S/batches
+    --hits $S/new_checks.tsv --hits $S/new_scan.tsv --out-dir $S/batches \
+    ${SCOPE:+--scope $SCOPE}
 ```
 
 It builds items in four modes (see `items.py`, `figitems.py`, and the modes
@@ -247,7 +253,9 @@ in READER.md):
 - **diff**: each changed version or TCB, with only the changed hunks or
   lines, the data/ side, and a source slice (page and lines) for each.
   Identical changes across files (one TCDS shared by many models) are one
-  item.
+  item, and so is the same change in several versions of one document (a
+  layout fix applied to every amendment): the item lists the other versions
+  (`also`) and gives source slices from the first and the last.
 - **full**: new content (new or added versions, a TCB not in data/, a new
   deviation record with its listing excerpt). A new TCB that is
   byte-identical to one already in data/ is skipped.
@@ -275,20 +283,46 @@ line: items, batches, estimated tokens, and any downscale steps. The budget
 is `--budget 400000` (target), `--hard-stop 800000`. Over the budget,
 `batches.py` shrinks the samples (layout/markup, then figures, then field
 passes, then new documents, then deviation records, then FR cites). If the must-read alone is over the hard stop, it writes no
-batches and exits 3. Then **stop and ask the user**: the change is
-pipeline-sized, and should be split (e.g. promote aircraft and documents
-separately, or one issuer at a time) or given an explicit larger budget.
+batches and exits 3.
+
+**Scopes.** Whenever the whole tree (at the full sample sizes) costs more
+than the budget, `batches.py` also writes `$S/batches/scopes.json` and prints
+a table (`scopes.py`): the tree split into runs of at most the budget, from
+units that can't be split without losing context: a document with its figures,
+an aircraft manufacturer group (new and changed files apart), a deviation
+issuer. Documents come first, then aircraft, then deviations (a record that
+cites a document goes after that document's scope; a held-back final record
+holds back every proposed record naming it, wherever that sits). A unit over
+the budget is split into `[main]` (the must-read) and `[samples]`; a unit
+still over the budget is listed as too big. In that case, or after the exit
+3, **ask the user** with AskUserQuestion: run scope 1 (name what it covers and
+its estimate), pick another scope, or give an explicit larger `--budget`
+(never above the hard stop) for a too-big unit. Don't make the choice for
+them. Then run the whole procedure for that scope only:
+`delta.py --scope $S/batches/scopes.json:N` (set `SCOPE=$S/batches/scopes.json:N`;
+the step 1 and step 3 commands take it, and `fields.py` follows the filtered
+delta), keeping `$S`. Steps 2b–2e check the whole tree, so run them once and
+reuse their output across scopes. Log the scopes still to run in the header
+line of the findings entry ("Next: scope 2 of 5: Bell, ~310k") so the next
+session picks up from there; the staged tree and `scopes.json` must be
+re-made then, since promoted files leave the delta.
 
 `$S/batches/not_read.tsv` lists every changed file no item covers, and why.
 That goes in the log.
+
+**Batches** hold one source family's items across modes (a document with its
+figures, a manufacturer group, an issuer), up to `--batch-tokens` 110000, so
+one reader opens each source once. A batch file is named for its modes
+(`batch_03_diff+field.jsonl`). Small leftovers of different families share a
+batch.
 
 Dispatch one **Sonnet** subagent per batch (`model: "sonnet"`,
 general-purpose), at most 16 at once (`plan.json` `waves`; the harness
 allows 20). Start the next wave as readers finish. Prompt:
 
 > Read `.claude/skills/audit-data/reference/READER.md`: *Core*, *Output* and
-> the sections for **<mode> mode** (for a figure batch, only *Mode:
-> figure*). Your batch is `$S/batches/<name>.jsonl`:
+> the sections for the modes in your batch: **<modes, from the file name>**
+> (a figure-only batch reads only *Mode: figure*). Your batch is `$S/batches/<name>.jsonl`:
 > staged changes about to be promoted into data/. Write your findings to
 > `$S/findings/<name>.jsonl`. Patterns already known (don't suggest them as
 > candidates): <the last run's Check candidates line from
@@ -455,6 +489,8 @@ Tell the user, briefly:
 | `cites.py` | `cited`: FR cites from a reviewed override, checked against the FR copy | `test_cites.py` |
 | `items.py` | builds field/diff/full items from a delta row (deviation records too); dedup | `test_batches.py` |
 | `batches.py` | selection, sampling, cost estimate, downscale, packing | `test_batches.py` |
+| `packing.py` | cost estimate, family packing across modes, weighted item limits | `test_batches.py` |
+| `scopes.py` | splits an over-budget tree into scopes; scope filters for delta.py and batches.py | `test_batches.py` |
 | `figcheck.py` | every staged figure: files, placement, PDF crop edges and text, web bytes; page panels | `test_figcheck.py` |
 | `figpdf.py` | poppler helpers for figcheck (page size, text boxes, ink across an edge, renders) | `test_figcheck.py` |
 | `figitems.py` | figure items from figures.jsonl: flags (capped per group) and the sample | `test_figcheck.py` |
@@ -465,6 +501,8 @@ Tell the user, briefly:
 uv run pytest .claude/skills/promote-staged/scripts/   # with PYTHONPATH as above; needs poppler, ImageMagick
 ```
 
-Cost constants (`READER_OVERHEAD`, `BASE` in `batches.py`) are estimates
-calibrated on the 2026-11-13 run. When a run's actual tokens differ from the
+Cost constants (`READER_OVERHEAD`, `BASE` in `packing.py`) are estimates
+calibrated on the 2026-11-13 run; the 110k batches and the family packing
+(2026-12-07) have not had a real run yet, so the first one recalibrates them
+(ISSUES PROC-22). When a run's actual tokens differ from the
 estimate by more than a third, say so in the log so they can be adjusted.

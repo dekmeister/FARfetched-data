@@ -37,6 +37,8 @@ too: citations, citation_gaps), where "file". A new record lists every key
 it has plus, as new None, each key listing.CHECK_ABSENT expects the listing
 may print, so fields.py can catch a dropped value. Changed records are
 fields-only; new ones are new-file.
+`--only PREFIX` (repeatable) and `--scope scopes.json:N` (scopes.py) limit the
+walk to the relpaths of one scope, so a scoped run checks only its own files.
 stderr: counts by class. Read-only.
 """
 
@@ -53,6 +55,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).parent))
 from listing import CHECK_ABSENT  # noqa: E402
+from scopes import load_scope, matches, prefixes_of  # noqa: E402
 
 from certbuild.text import FORMULA_MARK, TABLE_OPEN, TextFormatError, plain_text
 
@@ -343,11 +346,15 @@ def deviation_delta(old: dict[str, Any] | None, new: dict[str, Any]) -> dict[str
 WALKERS = {"document": document_delta, "aircraft": aircraft_delta}
 
 
-def walk(staged: Path, data: Path, kind: str) -> list[dict[str, Any]]:
+def walk(
+    staged: Path, data: Path, kind: str, only: list[str] | None = None
+) -> list[dict[str, Any]]:
     fn = WALKERS.get(kind, deviation_delta)
     rows = []
     for path in sorted(staged.rglob("*.json")):
         rel = path.relative_to(staged)
+        if only and not matches(f"{data.name}/{rel.as_posix()}", only):
+            continue
         new = json.loads(path.read_text(encoding="utf-8"))
         target = data / rel
         old = (
@@ -367,14 +374,30 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--staged", type=Path, default=Path("tools/out/staged"))
     p.add_argument("--data", type=Path, default=Path("data"))
+    p.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        metavar="PREFIX",
+        help="limit to relpaths with this prefix, e.g. documents/easa/cs-25/ "
+        "(a trailing / matches a directory); repeatable",
+    )
+    p.add_argument(
+        "--scope", metavar="scopes.json:N", help="limit to scope N of scopes.py"
+    )
     return p.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    rows = walk(args.staged / "documents", args.data / "documents", "document")
-    rows += walk(args.staged / "aircraft", args.data / "aircraft", "aircraft")
-    rows += walk(args.staged / "deviations", args.data / "deviations", "deviation")
+    only = args.only + (prefixes_of(load_scope(args.scope)) if args.scope else [])
+    rows: list[dict[str, Any]] = []
+    for kind, tree in (
+        ("document", "documents"),
+        ("aircraft", "aircraft"),
+        ("deviation", "deviations"),
+    ):
+        rows += walk(args.staged / tree, args.data / tree, kind, only)
     counts: Counter[str] = Counter()
     for row in rows:
         print(json.dumps(row, ensure_ascii=False))

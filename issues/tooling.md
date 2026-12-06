@@ -351,8 +351,12 @@ overrun. `fields.py` has no verifier for `provenance` notes, so every
 override row's note ("unverifiable") is a must-read; a 47-file CAR run read
 37 of them. Readers mostly compare against pdftotext copies, not page images.
 
-**To close:** recalibrate `BASE` and `READER_OVERHEAD` in
-`.claude/skills/promote-staged/scripts/batches.py` against the last three runs
-(figure and diff/full batches separately); decide whether a provenance note
-that quotes its evidence page can be checked by script.
+The 2026-12-07 change (110k batches packed by source family across modes, one
+item for the same change in several versions) has not had a real run: its
+constants are still the old ones.
 
+**To close:** after the first run with scopes, recalibrate `BASE`,
+`READER_OVERHEAD` and `MAX_ITEMS` in
+`.claude/skills/promote-staged/scripts/packing.py` against it and the last
+three runs (figure and diff/full batches separately); decide whether a provenance note
+that quotes its evidence page can be checked by script.
