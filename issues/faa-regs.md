@@ -8,6 +8,8 @@
 
 ### FAA-1. 23-56 and 23-60 are undeclared and unexplained
 
+**Importance:** low · **Scope:** 2 amendments (23-56, 23-60) · **Effort:** S
+
 DRS has no document for either. A Federal Register full-text search found no
 rule naming them, and eCFR and the DRS CSV don't list them. That is absence
 of evidence, not proof they were never issued. A TCDS citing either as a
@@ -21,6 +23,8 @@ rules from 2002-03..2007-08 (23-56) and 2008-12..2011-08 (23-60) read by hand.
 
 ### FAA-4. 25-118 is a DRS `Sec. 0.0` "inadvertently skipped" number
 
+**Importance:** low · **Scope:** 1 amendment (25-118) · **Effort:** S
+
 It is deliberately not declared. A TCDS citing "through 25-118" needs a human
 decision (probably 25-117).
 
@@ -29,11 +33,15 @@ appears.
 
 ### FAA-5. 27-41 and 29-48 have no DRS document
 
+**Importance:** low · **Scope:** 2 amendments (27-41, 29-48) · **Effort:** S
+
 Both are undeclared. Same question as FAA-1.
 
 **To close:** as FAA-1.
 
 ### FAA-6. Part 36 numbering above 36-32 is unconfirmed
+
+**Importance:** low · **Scope:** Part 36 gap list 36-33..36-54 · **Effort:** S
 
 The manifest assumes contiguous numbering, so its Part 36 gap list runs
 36-33..36-54 (36-32 is from 2022). None has a DRS document and they probably
@@ -45,6 +53,8 @@ then stop listing the gap.
 ## Dates and citations
 
 ### FAA-3. Part 23 Appendix E at 23-2 has no confirmed date
+
+**Importance:** low · **Scope:** 1 version (E23@23-2) · **Effort:** S
 
 DRS gives 07/08/1965 for Appendix E at 23-2 (regs.csv agrees), while §23.25 of
 the same amendment says 1965-08-01. Until an override with evidence exists,
@@ -73,6 +83,8 @@ matter.
 
 ### FAA-12. Amendment-level FR cites point at the rule's first page
 
+**Importance:** low · **Scope:** every manifest-level FR cite · **Effort:** M
+
 Where a section has no eCFR CITA cite, the cite comes from the amendment
 manifest (`fr_cite_source=manifest_amendment`): the rule's first page, not
 the section's own page.
@@ -80,6 +92,8 @@ the section's own page.
 **To close:** refine per section if needed.
 
 ### FAA-16. `faa_rules_published()` can miss FR documents
+
+**Importance:** low · **Scope:** 1 version plus the lookup · **Effort:** S
 
 The daily FAA listing missed FR doc 96-2082 (61 FR 5171, Amdt 23-50,
 1996-02-09), although the FR API serves it by docket. Separately,
@@ -90,6 +104,8 @@ the 1996 wording.
 PROC-3); decide whether §23.573@23-48 needs the original wording.
 
 ### FAA-20. Amendment-level cites for 25-148 and 25-151 are the corrections'
+
+**Importance:** low · **Scope:** 2 amendment cites (25-148, 25-151) · **Effort:** S
 
 The manifest gives 88 FR 2813 and 88 FR 44032 (the corrections); the rules are
 87 FR 75704 and 88 FR 39152. Section-level CITA cites are right. Related to
@@ -102,6 +118,8 @@ and fix the amendment cite.
 
 ### FAA-10. `TEXT MISSING` that DRS cannot supply
 
+**Importance:** low · **Scope:** 2 versions · **Effort:** S
+
 - §G25.1@25-141: DRS's "Appendix G--Reserved" stub with no text; not in
   data/ (no version is emitted for it).
 - Part 36 Appendix C@36-24 (no DRS text; the version is dropped by the
@@ -111,6 +129,8 @@ and fix the amendment cite.
 
 ### FAA-15. Part 23 versions not emitted or `TEXT MISSING`
 
+**Importance:** low · **Scope:** 3 versions · **Effort:** S
+
 - B23.1/B23.11@23-42 are not emitted.
 - §1567@23-13 (DRS has no 23-13 document) and §903@23-54 (`skip_human`) are
   `TEXT MISSING`.
@@ -118,6 +138,8 @@ and fix the amendment cite.
 **To close:** a source for each, or a recorded decision that they stay.
 
 ### FAA-18. `TEXT MISSING` in Parts 25, 27 and 29
+
+**Importance:** medium · **Scope:** about 14 versions, 3 recoverable stubs · **Effort:** M
 
 No DRS document and the date predates eCFR point-in-time data:
 
@@ -136,6 +158,8 @@ worklist now fetches a kept `csv_duplicate` row.
 the three stubs; the rest need another source.
 
 ### FAA-23. Part 36 gaps
+
+**Importance:** medium · **Scope:** 8 Part 36 versions · **Effort:** M
 
 Eight versions are `TEXT MISSING`, none recoverable from DRS:
 
@@ -158,12 +182,16 @@ decision on whether pre-2002 Appendix C should be planned.
 
 ### FAA-11. Part 23 must be manifested with `--as-of 2017-08-29`
 
+**Importance:** low · **Scope:** Part 23 manifest only · **Effort:** S
+
 The default is the newest eCFR date, which is the post-rewrite Part 23. The
 docs say so, but `manifest.py` defaults to `latest_date()` regardless.
 
 **To close:** enforce the date for Part 23 in code.
 
 ### FAA-25. Tables that DRS has only as images are missing
+
+**Importance:** medium · **Scope:** about 12 tables in Parts 23, 26, 36 · **Effort:** M
 
 No image is cached under `input/`, so these tables have a caption or
 introducer but no cells: J23@23-57 (both HIRF tables), A23.13 Table 2 (all
@@ -178,6 +206,8 @@ the image as evidence.
 
 ### FAA-26. Old DRS tables mark no header row
 
+**Importance:** low · **Scope:** all old DRS tables without a header row · **Effort:** S
+
 rgl-era DRS tables have no `<th>` (25.1393@25-0 "Angle above or below the
 horizontal plane: | Intensity"), so their first row is a data row; the
 eCFR-rendered versions of the same tables have a header. A DRS-to-eCFR
@@ -187,6 +217,8 @@ version pair then differs in markup as well as words.
 may be marked a header, or leave it.
 
 ### FAA-35. Figure images that can't be fetched or placed
+
+**Importance:** low · **Scope:** 3 figures, 2 unplaced images · **Effort:** S
 
 FAA figures are DRS/eCFR images fetched from the Internet Archive
 (tools/s00_docs/FAA_REGS.md §Figures). Left, listed in
@@ -204,6 +236,8 @@ links where the DRS page has one), fetched into the cache by URL.
 
 ### FAA-33. Plain-text (dash-ruled) DRS tables are flattened into prose
 
+**Importance:** medium · **Scope:** 7 DRS documents · **Effort:** M
+
 Some rgl-era DRS records give a table as preformatted text, not `<table>`: a
 centred caption, rows of dashes and one line per row. Extract only knows
 HTML tables, so caption, rules and cells run onto the paragraph before them.
@@ -219,6 +253,8 @@ have such tables (2026-11-14 survey, a run of 30+ dashes before `<br>`):
 
 ### FAA-27. 25.725 and 25.727 re-extract as `deleted`
 
+**Importance:** low · **Scope:** 2 sections · **Effort:** S
+
 A `--redo --offline` re-extract (2026-11-07) stages both as `deleted: true`
 (titles "Limit drop tests." / "Reserve energy absorption drop tests.") where
 `data/` has a `Reserved.` text version. The change comes from the stub rules
@@ -226,7 +262,9 @@ A `--redo --offline` re-extract (2026-11-07) stages both as `deleted: true`
 
 **To close:** review which is right and promote separately.
 
-### FAA-29. Part 23 from 23-64: restaged against `23-amdt64`, not promoted
+### FAA-29. Part 23 from 23-64: loose ends after promotion
+
+**Importance:** low · **Scope:** loose ends after promotion · **Effort:** M
 
 The rewrite (§23.2005 onward) is its own document `23-amdt64` (23-64, 23-65,
 69 sections; not read against the source beyond a whole-tree word check
@@ -238,13 +276,10 @@ upstream check watches eCFR Part 23 as `23-amdt64`. A prototype build of
 `data/` with the new refs (35 entries, 13 aircraft files) passed with 130 more
 resolved rows.
 
-Still open:
+Promoted: the 13 aircraft files and two deviation records on 2026-11-15, the
+`23-amdt64` document on 2026-12-06. Still open (several of those aircraft
+are now unpublished, TCDS-21):
 
-- Promote. Restaged 2026-11-14 (FAA TCDS parse, assemble, FAA deviations
-  emit): only `references` changed, on 35 entries in 13 aircraft files (SR20,
-  SR22, SR22T, E1000, PC-12/47G, PC-24, PA-44-180T, PA-46-350P, PA-46-600TP,
-  172S, 525, 525B, T206H). Two FAA deviation records now cite `23-amdt64`
-  (§2400, §2225) where they had a gap. The staged tree builds.
 - `tools/s99_tests/compare_stages.py` stages no `23-amdt64`, so it shows these
   lines as `doc_not_in_dataset`, not resolved. Add the series to its FAA
   stages.
@@ -256,6 +291,8 @@ Still open:
   today. If one appears, the interpreter should add an exclude ref on `23`.
 
 ### FAA-30. Symbols that DRS has only as images are missing from the text
+
+**Importance:** high · **Scope:** 1,692 images in 406 versions of 141 sections · **Effort:** L
 
 Where DRS prints a symbol or formula as an image, the text keeps the words
 around a gap: "must not be less than ; and" (23.51), "a power-off glide at
@@ -280,6 +317,10 @@ a decision between `replace_text` rows per symbol (above) and an extractor
 that keeps a small image as an inline figure (a contract change: figure marks
 are line-only today).
 
+Fractions are the same loss: "no more than inch thickness" (F23@23-49),
+"nominal inch I.D." (23-34) and "nearest -inch" (F25@25-32) lost their
+fraction images (F-20261113-06, still in `data/`).
+
 **To close:** `replace_text` rows writing the symbols (`1.4 V_{S1}`) and
 formula lines, checked against the Federal Register or eCFR text, then answer
 GitHub #24.
@@ -287,6 +328,8 @@ GitHub #24.
 ## Groupings
 
 ### FAA-36. H36.113 at 36-25/30 keeps the paragraph its amendment replaced
+
+**Importance:** low · **Scope:** 2 versions (H36.113 at 36-25, 36-30) · **Effort:** S
 
 The DRS copy of H36.113 at Amdt 36-25 (D6760A267C7B4A6D86256EC40068ECD7)
 prints the new `[(iii) The temperature and relative humidity measured at 33
@@ -301,6 +344,8 @@ that the second `(iii)` was replaced, a `replace_text` row removing it at
 36-25 and 36-30 in place of the `no_break` rows.
 
 ### FAA-31. FAA `grouping_at_time` is the present-day DRS label
+
+**Importance:** low · **Scope:** every FAA section (needs a source) · **Effort:** L
 
 DRS stamps today's `Subpart/Appendix` label on every historical version of a
 section, so FAA `grouping_at_time` is present-day, not "the subpart at this
@@ -318,6 +363,8 @@ then override rows per rename, if ever wanted.
 
 ### FAA-32. Part 36 reserved-subpart placeholders and §36.1100
 
+**Importance:** low · **Scope:** 7 placeholder documents plus 36.1100 · **Effort:** S
+
 36.400, .900, .1000, .1100, .1200, .1300 and .1400 are DRS "Subpart X is
 reserved." documents (Initial, 1969) in force in `data/`; eCFR has no such
 sections. Each is its own one-item `Subpart X — Reserved` group. §36.1100
@@ -333,6 +380,8 @@ GitHub #19.
 placeholders are provisions at all.
 
 ### FAA-34. Part 23 cross-reference rows whose title names 23.2615
+
+**Importance:** low · **Scope:** 4 relation rows · **Effort:** S
 
 The FAA's former-to-new table (81 FR 96684–96685, `data/relations/faa/part23-amdt64.json`)
 prints the new title "Flight, navigation, and powerplant instruments" (23.2615)

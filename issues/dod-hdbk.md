@@ -7,11 +7,15 @@ Reports: `tools/out/reports/dod_hdbk_extract_report.tsv` and
 
 ### DOD-2. The 516/516A appendix cross-reference table is not ingested
 
+**Importance:** low · **Scope:** one table (516/516A appendix) · **Effort:** M
+
 It maps each criterion to JSSG paragraphs and 14 CFR sections (after NOTES).
 
 **To close:** ingest it as input for cross-document links (ROADMAP-4).
 
 ### DOD-3. Section and subsection intros are not provisions
+
+**Importance:** medium · **Scope:** 37-139 intros per edition, all editions · **Effort:** L
 
 The section text, the "TYPICAL CERTIFICATION SOURCE DATA" lists, and 516D's
 subsection intros (`4.1 Operational usage.` + several paragraphs) sit under
@@ -28,6 +32,8 @@ data on purpose, not lost (checked for F-20261205-05).
 **To close:** a grouping-level text field (contract change).
 
 ### DOD-4. 516D MoC items whose numbering restarts stay flat
+
+**Importance:** medium · **Scope:** 18 flat 516D versions; 2,144 method names in 892 versions · **Effort:** L
 
 Under each method (Examination, Analysis, Test) the `(1)` list restarts and
 continues in the next phase: 18 versions are `flat-failed` (sequence break at
@@ -54,6 +60,8 @@ parent.
 
 ### DOD-5. Titles of 516-516B are first sentences
 
+**Importance:** low · **Scope:** all titles of 516 to 516B · **Effort:** S
+
 Those editions print no paragraph titles; `title_at_revision` is the
 criterion's first sentence. A provision that lives into 516C takes its 516C
 title as `canonical_title`; one deleted earlier keeps the sentence.
@@ -63,6 +71,8 @@ title source.
 
 ### DOD-6. Superscripts are lost
 
+**Importance:** low · **Scope:** 23 places in 516C/516D · **Effort:** S
+
 The text layer gives `10-7 per flight hour` for 10⁻⁷ (23 places in
 516C/516D).
 
@@ -70,6 +80,8 @@ The text layer gives `10-7 per flight hour` for 10⁻⁷ (23 places in
 schema v10, docs/DATA_FORMAT.md §Inline markup).
 
 ### DOD-7. Limits of the continuity review
+
+**Importance:** medium · **Scope:** 816 continuity rows; 516D new keys · **Effort:** M
 
 816 decision rows.
 
@@ -86,3 +98,15 @@ schema v10, docs/DATA_FORMAT.md §Inline markup).
 
 **To close:** a second review pass on 516D new keys; the merge and grouping
 points follow ROADMAP-4.
+
+### DOD-8. Stacked cell lines join into one cell
+
+**Importance:** low · **Scope:** one cell (516D Table II); other tables unchecked · **Effort:** S
+
+516D TABLE II (4.3.3-516d), Fungus row: the source prints "Natural" and
+"Induced" on two stacked lines; the data has `Natural Induced` in one cell.
+The words match, the meaning is ambiguous (F-20261114b-02; low confidence;
+MIL-HDBK-516D p. 51). Other tables in 516D may do the same.
+
+**To close:** check the table against the page and, if two rows, write it with
+a `text.tsv` row; scan the other 516D tables for stacked labels.

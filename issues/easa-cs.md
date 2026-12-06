@@ -9,6 +9,8 @@ CS-23, CS-25, CS-27 and CS-29 from the EASA PDFs. Pipeline:
 
 ### EASA-1. CS-29 Amdt 10 exists only as a corrigendum
 
+**Importance:** low · **Scope:** 1 version (CS-29 Amdt 10) · **Effort:** S
+
 ED Decision 2021/016/R. It is promoted with the corrigendum text and the
 effective date 2021-12-18 borrowed from CS-27 Amdt 9.
 
@@ -17,17 +19,23 @@ confirm the date.
 
 ### EASA-2. CS-23 Amdt 2 ED Decision number conflicts
 
+**Importance:** low · **Scope:** 1 decision number · **Effort:** S
+
 The website says 2010/007/R; the CS-23 Amdt 6 preamble says 2010/008/R.
 
 **To close:** establish which is right.
 
 ### EASA-3. The CS-23 Amdt 1 PDF prints page 1–E–25 twice
 
+**Importance:** low · **Scope:** CS 23.1199 to 23.1203 at CS23-1 · **Effort:** S
+
 Extract drops the repeat.
 
 **To close:** check CS 23.1199–23.1203 at CS23-1 against the PDF.
 
 ### EASA-4. CS 23.851 at CS23-3 is said to change but doesn't
+
+**Importance:** low · **Scope:** 1 section · **Effort:** S
 
 The preamble says it was amended, but the extracted text is identical
 (probably only the AMC reference changed). No version is emitted.
@@ -36,12 +44,16 @@ The preamble says it was amended, but the extracted text is identical
 
 ### EASA-7. CS-23 Amdt 5 and 6 texts come from republished files
 
+**Importance:** medium · **Scope:** CS-23 Amdt 5 and 6, whole texts · **Effort:** M
+
 They come from AMC/GM republications and have not been verified against the
 original 2017/2023 files.
 
 **To close:** compare with the originals.
 
 ### EASA-13. CS 25.807(k) appears only in the Amdt 27 PDF
+
+**Importance:** low · **Scope:** 1 section (25.807(k)) · **Effort:** S
 
 It gives two versions (added at 27, removed at 28).
 
@@ -50,6 +62,8 @@ It gives two versions (added at 27, removed at 28).
 ## Missing or wrong text
 
 ### EASA-21. CS-29 Appendix B at Amdt 11 has no `IV.` heading
+
+**Importance:** low · **Scope:** 1 version (B29@CS29-11) · **Effort:** S
 
 The CS29-11 PDF prints `III. Trim` and then `(a) General. The helicopter must
 possess positive static longitudinal control force stability` with no
@@ -72,6 +86,8 @@ for CS29-12 once it's checked. If no, accept the flat III-IX.
 
 ### EASA-8. CS 25.773 at Amdt 16 is `TEXT MISSING`
 
+**Importance:** medium · **Scope:** 1 version (25.773@CS25-16) · **Effort:** S
+
 The heading sits on a two-column page and the body isn't extracted, but the
 text is in the PDF (CS25-17.pdf, `pdftotext -layout` line 7177).
 
@@ -79,12 +95,16 @@ text is in the PDF (CS25-17.pdf, `pdftotext -layout` line 7177).
 
 ### EASA-9. `manifest_change_not_in_text` not reviewed
 
+**Importance:** low · **Scope:** 24 manifest changes (CS-25 20, CS-27 2, CS-29 2) · **Effort:** M
+
 CS-25 has 20 (mostly Amdt 28, AMC-only or sub-word changes); CS-27 and CS-29
 have 2 each.
 
 **To close:** check each one.
 
 ### EASA-22. CS-25 Subpart J is not linked across its renumbering
+
+**Importance:** medium · **Scope:** CS-25 Subpart J and its TCDS citations · **Effort:** M
 
 Subpart J was split on 2026-11-08 into provisions keyed as printed: `A…` and
 `B…` at Amdt 0 show as deleted at Amdt 1, where `J…` appear, because nothing
@@ -96,17 +116,27 @@ renumber, or a note), and teach `tcds_refs` the `25J…` form.
 
 ### EASA-11. Letter-spaced text in old CS-29 PDFs
 
+**Importance:** medium · **Scope:** old CS-29 PDFs (see EASA-28), CS-23 V-speeds · **Effort:** L
+
 "m ight", "t he" are stored as printed. Display and search suffer.
+
+Also unmarked V-speed subscripts: `VSI` for `VS1` in CS 23.161@CS23-0 (the
+source's text layer), and only 22 of 449 CS-23 files use `V_{` (F-20261112-07).
+The CS-29 case is now EASA-28.
 
 **To close:** a careful de-spacing pass, or accept it.
 
 ### EASA-12. Group headings run into the preceding paragraph in CS25-0
+
+**Importance:** low · **Scope:** a few CS25-0 headings · **Effort:** S
 
 E.g. "Emergency Landing Conditions" at the end of 25.519. Cosmetic.
 
 **To close:** a heading rule for CS25-0, or accept it.
 
 ### EASA-20. Collapsed spurious versions keep the older text
+
+**Importance:** low · **Scope:** 12 versions · **Effort:** S
 
 The 2026-11-07 cell fixes removed 12 versions that existed only because cells
 were lost (CS-25 109, 1401, 562, 851 @CS25-27; 1731 @CS25-26; CS-27 397, 562,
@@ -118,6 +148,8 @@ the earlier PDF's, which for re-typeset issues is often the worse reading
 without a new version.
 
 ### EASA-28. CS29-0 and CS29-1 text layers split words throughout
+
+**Importance:** high · **Scope:** 277 CS29-0 and 8 CS29-1 provisions · **Effort:** L
 
 F-20261206-08 (C29: `cont inuous`, `m aximum i cing) i s defined by t he
 vari ables`) is not one appendix. In the staged tree, split-word patterns
@@ -141,6 +173,8 @@ the PDF. Or OCR the two PDFs.
 
 ### EASA-29. CS25-27 Appendix F ends after Part IV
 
+**Importance:** medium · **Scope:** F25@CS25-27 and -28 · **Effort:** M
+
 F25@CS25-27 (in data/ and staged) stops at `FIGURE 5. THERMOCOUPLE
 POSITION`: Parts V-VII are missing. From Amendment 27 the PDF prints each
 Part's AMC after it, and the parser ends the appendix at the first such
@@ -152,6 +186,8 @@ carry on with the next Part; re-stage; check F25@CS25-27/-28 against the
 PDF.
 
 ### EASA-30. A figure redrawn without a wording change gets no version
+
+**Importance:** low · **Scope:** 1 version, 6 figures · **Effort:** S
 
 CS25-27 Appendix C redraws Figures 1-6 in colour; Figure 4's note reads
 "Dashed lines indicate possible extent of limits" where CS25-3 to -16
@@ -167,6 +203,8 @@ should make a version.
 
 ### EASA-6. Titles have no canonical source
 
+**Importance:** low · **Scope:** titles across EASA (count unknown) · **Effort:** M
+
 Appendix titles that wrap keep half a title unless the first line ends in a
 dangling word. Capitalised headings (CS-25 Amdt 27+) keep the earlier
 mixed-case title, some titles are table headers (L25 "Strength Value"), and
@@ -175,6 +213,8 @@ wrapped paragraph titles keep only their first line.
 **To close:** spot-check `canonical_title` and fix the cases found.
 
 ### EASA-16. A subpart renamed without a new version keeps its old name
+
+**Importance:** low · **Scope:** 16 CS-25 Subpart H provisions · **Effort:** S
 
 The grouping style is done (`Subpart D — Design and Construction`;
 rule in docs/DATA_FORMAT.md §Grouping labels). Left: `grouping_at_time`
@@ -190,6 +230,8 @@ revision (a contract change; rejected for now in the review).
 ## Tables and extraction robustness
 
 ### EASA-17. Tables the geometry reader doesn't build
+
+**Importance:** high · **Scope:** dozens of provisions with flat tables, all four CS · **Effort:** L
 
 Extract now finds tables on every page from geometry (`cs_tables.py`,
 tools/s00_docs/EASA_CS.md §Tables): ruled grids in the 2003-2012 PDFs and
@@ -225,7 +267,23 @@ E29@CS29-11/12) and 17 `suppress` plus 16 `replace_text` rows. Left:
 - **Title-only change**: 1093's retitling at CS25-27 ("Powerplant Icing" to
   "Air intake system de-icing and anti-icing provisions") showed only
   because table noise made a version there. Emit doesn't version a title
-  change on its own.
+  change on its own: EASA-32.
+- **Table cells lose their subscripts and rows collapse (2026-12-06
+  reads of the staged tables, F-20261206e-02, -05, -06, -08):** the new
+  25.143(h) table writes `V2`, `VFTO`, `VREF` where data/ had `V_{2}` etc.
+  (CS25-0 to -26; the PDF prints subscripts; the footnote `(2)` also stands
+  before `V_{2} + xx`, the source puts it after, and the header row is marked
+  `|` not `!`), which holds `143.json`. Bodies still collapse several source
+  rows into one row (space-joined cells) in 397, 415, 807, 815, 1391, 1393,
+  1395, 1401 (CS-25), 621 and 1401 (CS-27), 621, 815, 853, 1391..1395
+  (CS-29), 143, 815 (CS-23) and N25; N25 Table 4 at CS25-6 has a spurious
+  empty second column, Table 2 a `From | To` sub-header as a body row, and
+  `1000 0` for `10000` (pre-existing); a wrapped cell continuation `(c) and
+  (e) 29.908(a) …` in CS-27 C27@CS27-9 is read as a label and put on its own
+  line (held); a `TABLE n` caption stays in running text before the table
+  (25.1453); hyphen-space joins in cells (`ferro- magnetic`). 25.415 was
+  called a regression by one reader (data/ had its six K rows in order as
+  flat text).
 - Header rows of a ruled grid are marked only when a top-row cell spans
   rows; shaded tables mark them by fill.
 - D27@CS27-10 is a version because the CS27-10 PDF leaves out Table I's
@@ -239,6 +297,8 @@ provisions above; then `^{(N)}` for the 143 footnotes.
 
 ### EASA-14. Extraction heuristics are layout-specific
 
+**Importance:** low · **Scope:** ongoing watch · **Effort:** S
+
 - CS-25 Appendix F stays flat at CS25-6 (`flat-failed`): its source prints
   no `Part III –` heading (p.199 opens at "(a) Criteria for Acceptance";
   none in the text layer or as an image), so no heading rule can structure
@@ -246,7 +306,15 @@ provisions above; then `^{(N)}` for the 143 footnotes.
   off (reader, 2026-12-06): Part VI Figure 8 sits after `(3) Report the
   flame propagation distance.`, about four paragraphs before its place
   between (5) and (6); the five Part II seat-cushion figures (p.194-198)
-  follow the end of Part III's text. A `break_before` row for the missing
+  follow the end of Part III's text. Also at CS25-6, about 16 Part V/VI
+  figures sit between a run-in heading and its body (`(b) Test apparatus (1)
+  Radiant panel test chamber.` / `(2) Radiant heat source.`, Pilot Burner,
+  Thermocouples, Test burner, Nozzle; the figure precedes the heading, CS25-6
+  pp.213-214); at CS25-11 the caption numbers `3` and `4` (Part II,
+  pp.198-199) and `4.` (Part IV, p.213) are dropped as if they were figure
+  labels (F-20261206e-01), and the running header `Appendix F (continued`
+  stays before a figure. CS27-10's 573 opens with its wrapped title line
+  `Rotorcraft Structures` as text (see EASA-6). A `break_before` row for the missing
   heading's place, or accept. CS25-8 and -12 are structured since the
   2026-12-06 column fixes (F-20261206-02).
 - Column order still fails where a figure splits a two-column page (CS25-8..10
@@ -259,6 +327,8 @@ manifest entry when new PDFs are added.
 
 ### EASA-15. Small extract/emit improvements
 
+**Importance:** low · **Scope:** 2 small tooling items · **Effort:** S
+
 - discover should record the corrigendum Decision (2022/010/R) in the
   catalogue notes.
 - `amdt_markers` are unused by emit, but could cross-check versions.
@@ -266,6 +336,8 @@ manifest entry when new PDFs are added.
 **To close:** implement both.
 
 ### EASA-24. Control characters in CS-27 C27 at CS27-6
+
+**Importance:** low · **Scope:** 1 version (C27@CS27-6) · **Effort:** S
 
 Garbled PDF extraction: the text reads `(See AC 29-2C Change \x1a dated
 \x17\x03)HEUXDU\\\x03\x15\x13\x14\x19 and AMC material to CS–29)`. The search
@@ -275,6 +347,8 @@ wrong in `text` too. Found while building search (schema v12).
 **To close:** correct the text with an override row, against the PDF.
 
 ### EASA-26. Text of another section mixed into a provision
+
+**Importance:** medium · **Scope:** 3 versions · **Effort:** M
 
 Three versions stay `flat-failed` (TEXT-6) because extract put another
 section's words into them, found by the TEXT-5/6 source check (2026-11-14):
@@ -287,6 +361,8 @@ section's words into them, found by the TEXT-5/6 source check (2026-11-14):
 re-stage and check the three versions against their pages.
 
 ### EASA-31. Text past an appendix's last section stays in that section
+
+**Importance:** medium · **Scope:** 2 versions (A23@CS23-0, S25@CS25-27) · **Effort:** S
 
 Found reading CS-23 A23 and CS-25 S25 against their PDFs (TEXT-19,
 2026-12-06):
@@ -304,6 +380,8 @@ top-level lines).
 
 ### EASA-27. CS 27.561: paragraph (c) glued to (b)(3)(v), one version only
 
+**Importance:** medium · **Scope:** 1 provision (27.561) · **Effort:** S
+
 `cs-27/561.json` has one version, CS27-0, and its text runs "(v) Rearward –
 1.5 g (c) The supporting structure must be designed …" and "(5) Rearward –
 1.5 g (d) Any fuselage structure …" on one line each, so (c) and (d) are
@@ -313,3 +391,34 @@ ETCDS-24). Whether CS-27 Amendment 3 changed 27.561 isn't checked.
 
 **To close:** fix the layout, check 27.561 at CS27-3 against the source,
 re-stage CS-27.
+
+### EASA-32. The spurious-version collapse drops a title change
+
+**Importance:** medium · **Scope:** 1 provision held (25.1093@CS25-27); others unchecked · **Effort:** S
+
+The collapse of versions that differ only by table markup, figure ids or wrap
+hyphens (2026-12-06; 145, 397, 509, 511, C25, R25, E29 were promoted) compares
+words and the title. Staged `1093.json` drops the CS25-27 version and sets
+`canonical_title` to "Powerplant Icing", though CS25-27 and CS25-28 print "Air
+intake system de-icing and anti-icing provisions" (data/'s CS25-27 has it).
+The text is word-identical, so the collapse is right for the words and wrong
+for the title (F-20261206e-03). The other seven collapses kept their title.
+
+**To close:** make emit keep the later title when it removes a version, or keep
+the version when the title differs (with EASA-30's rule on figures); re-stage
+1093 and promote. Check candidate: a staged version list that isn't a superset
+of data/'s unless the removed version is text- and title-identical (PROC-21).
+
+### EASA-33. Figure crops that include the neighbouring caption
+
+**Importance:** low · **Scope:** 3 crops in held files (CS-25 O25, F25@CS25-11) · **Effort:** S
+
+O25 figures `8b84ae15efee01a4` and Fig 1 clip the top of the caption word
+"Content"; two F25@CS25-11 crops carry the printed footer "FIGURE 3"
+(`43e941e522592d27`, CS25-11.pdf p. 198) and "FIGURE 4" (`ea988e227ec5f279`,
+p. 199) inside the image (F-20261206e-09). Placement of the figures on 34.01,
+34.02 and one more batch was checked by script and crop only.
+
+**To close:** tighten those crops (the `figure_pixels.py` border rule covers
+only ink touching the edge) or add figures.tsv bbox rows; re-stage with
+F25/O25.

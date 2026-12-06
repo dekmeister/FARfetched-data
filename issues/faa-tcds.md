@@ -9,6 +9,8 @@ overrides: `tools/overrides/aircraft_links.tsv`, `aircraft_holds.tsv`.
 
 ### TCDS-12. Part 36 lines the re-parse left without references
 
+**Importance:** medium · **Scope:** 16 lines, about 10 models · **Effort:** M
+
 The re-parse landed in b3ca90c: 69 models and 88 entries gained `references`.
 On the 2026-11-08 `data/`, these FAA lines still cite Part 36 and have none
 (16 entries, more than the 7 first listed):
@@ -25,9 +27,81 @@ On the 2026-11-08 `data/`, these FAA lines still cite Part 36 and have none
 "as amended on the date of certification" is agreed. Fix the rest in the parser
 or with a reviewed `tools/overrides/tcds_entries.tsv` row.
 
+### TCDS-21. FAA aircraft unpublished for a confirmed blocker
+
+**Importance:** high · **Scope:** 13 FAA TCDS, about 24 models · **Effort:** L
+
+The 2026-12-05 TCDS review unpublished 150 aircraft files, one row each in
+`tools/overrides/aircraft_holds.tsv` (the model list is there). On the FAA
+side a reader found, against the local TCDS PDF, one of these (most with high
+confidence):
+
+- **Basis stops early or lines are lost.** A00003SE T240 (SC 23-160-SC, ELOS
+  ACE-99-02 and Exemption 10605 after the S/N T24002049 line, p. 12);
+  A00018AT HA-420 (six ELOS: ACE-15-09, -10, -11, -15, AT15774AT-A-F-1,
+  AT16447AT-A-A-1, p. 6-7; the same TCDS also lost operational statements);
+  A00072CE PC-24 (item 8 ditching cut after one line, so 23.807 and
+  23.1415(a)(b) are lost, p. 7-8); A00059SE E1000 (ELOS memo number
+  TC11773SE-A-F-1 lost and typed `regulation`; the second ELOS A-F-2
+  missing); A00012NY DA 62 (the last ELOS merged with the separate
+  "Exemption:" section, so Exemption 17927 has no line of its own).
+- **A paragraph list read as one paragraph.** 3A12 172R/172S: 23.562 (a),
+  (b)(2), (c)(1)-(3), (c)(4) at 23-44 parse as (c)(4) only.
+- **Option and serial scopes nested wrongly.** A25SO PA-46-350P/500TP/600TP/
+  701TP (11 defects: options nested under the SB1195B antenna serials, the
+  Avidyne list split across a page and its tail shown as basic basis,
+  non-Halon extinguisher scoped to NXi, ELOS memo numbers shifted by one,
+  model-wide items under the landing-gear warning inhibit option, a
+  whole-Part 23 reference that ignores the stated 23.562/23.573 exclusion);
+  A19SO PA-44-180T (PA-44-180 option lines attributed to the T); A37CE 208
+  (one runaway special-condition line with no references, the G1000 S/N scope
+  lost on 23-20..23-57, the 208B/G1000/PT6A-140 additions missing); A60EU
+  TBM 700 (#19-22 take the preceding ENVIRO heading's applicability); A1WI
+  525B (the "Exceptions" line has no references, so the excepted sections
+  resolve at the wrong amendment; basis stops after the ELOS).
+
+Related: TCDS-1, TCDS-3, TCDS-7, TCDS-12, TCDS-16 (same causes, not yet
+fixed). The EASA side of the same hold is ETCDS-27.
+
+**To close:** fix each cause in the FAA TCDS parser or with reviewed
+`tcds_entries.tsv` rows, re-stage, read the TCDS against the PDF, delete the
+model's hold row, then `promote --aircraft`. Two shared causes cover most
+files: scope nesting (A25SO, A19SO, A37CE, A60EU) and a basis that ends early
+(A00003SE, A00018AT, A00072CE, A00059SE, A00012NY).
+
+### TCDS-22. Hold review: policy calls and untriaged findings on kept aircraft
+
+**Importance:** medium · **Scope:** 212 kept aircraft, 248 findings · **Effort:** L
+
+The same 2026-12-05 review read the 271 other published files (212 kept) and
+made these calls, which can be revisited:
+
+- A verbatim line with no `references` was not a blocker, even a reversion or
+  override line, so kept models can show a later amendment than the TCDS
+  requires.
+- A category the TCDS gives but we don't publish *was* a blocker (12 files
+  are out for that alone; readers had rated it major): ETCDS-28.
+- Basis content deferred to notes elsewhere in the TCDS counted as missing.
+
+Not done: the kept files' own findings (200 major, 48 minor, counted per
+model) were not triaged. Their text is only in
+`tools/out/tcds_review_2026-12-05/` (gitignored, so local: back it up with
+PROC-10). The earlier per-run findings on aircraft that are still published
+(2026-11-12 to 2026-12-02) are subsumed by this review plus ETCDS-23, -25
+and -26. Also: the tools test `test_da40_golden_is_the_promoted_file` fails
+while the DA 40 is unpublished, and the `reason` column of every hold row
+points at `reviews/DATA_FINDINGS.md` entries that no longer exist.
+
+**To close:** triage the 248 findings by manufacturer into the items above
+(or fix them), settle the hold policy, make the DA 40 test follow the hold
+(or republish the DA 40), and rewrite the `reason` column to name TCDS-21 /
+ETCDS-27 to -29.
+
 ## Parser gaps
 
 ### TCDS-14. Model heading numerals that skip a value
+
+**Importance:** low · **Scope:** 22 unselected TCDS · **Effort:** M
 
 After the 2026-11-11 heading fixes, 22 aircraft TCDS still have numerals that
 skip, run backwards or start after I (engine TCDS left out). The sequence
@@ -48,6 +122,8 @@ shapes, and leave a true numbering to the guard's warning.
 
 ### TCDS-1. Cirrus-style "additions" layered on a base line
 
+**Importance:** medium · **Scope:** Cirrus family and others; decision · **Effort:** M
+
 A00009CH SR20/22/22T and others. The scoped additions ("For aircraft
 equipped with Garmin G1000 …: 14 CFR 23.1308 thru Amendment 23-57") are
 separate entries, with the equipment/serial scope as verbatim
@@ -58,6 +134,8 @@ separate entries, with the equipment/serial scope as verbatim
 
 ### TCDS-3. A designation appears twice on one TCDS
 
+**Importance:** medium · **Scope:** 49 TCDS · **Effort:** M
+
 A19SO `PA-44-180`, A37CE `208B`; 49 TCDS in the corpus. Such models are not
 staged. Some are continuation pages repeating a multi-model heading (A3EU).
 
@@ -66,15 +144,22 @@ staged. Some are continuation pages repeating a multi-model heading (A3EU).
 
 ### TCDS-4. EASA CS-23 citations on FAA TCDS are unresolved
 
+**Importance:** low · **Scope:** 1 TCDS (A57CE) · **Effort:** S
+
 A57CE DA 62 (17 lines, "Significant Regulatory Differences … CS-23"). The
 interpreter now reads `CS 23.573 Damage tolerance … (CS 23, amendment 2)`
 and `(CS 23, Initial issue)` as a section at that level, and `CS 23.0049` as
 23.49 (tools, 2026-11-13); `data/` still has `references: []` on those lines.
 The "equivalent to 14 CFR Part 23 … through 23-55" line stays FAA.
 
+The DA 62 is unpublished (TCDS-21: A00012NY's exemption), so this closes
+only with that fix.
+
 **To close:** re-parse A57CE, restage the aircraft and promote.
 
 ### TCDS-5. Cover models not matched to headings
+
+**Importance:** medium · **Scope:** 397 TCDS, 1,151 designations · **Effort:** L
 
 397 TCDS and 1,151 designations (as of 2026-11-01), e.g. 1A2/1A4 PA-18/PA-20
 variants, 1G1/1G10, 1H11. Top skip reasons: no category on heading 227, no
@@ -104,12 +189,18 @@ Detail: `reviews/2026-11-12-multi-model-blockers.md` Q1, in git at acadefc.
 
 ### TCDS-6. 3A12 "Equivalent Safety Items" header-row serials
 
+**Importance:** low · **Scope:** 1 TCDS, 3 serials · **Effort:** S
+
 17261445, 17261578, 17265685 are applied to both items under the row. It
 isn't clear whether they scope both items or only the airspeed one.
 
-**To close:** check the PDF when the 172 is reviewed.
+The 172R and 172S are unpublished (TCDS-21: 23.562 parsed as (c)(4) only).
+
+**To close:** check the PDF when the 172 is re-staged.
 
 ### TCDS-7. Citation 525-family parse gaps
+
+**Importance:** medium · **Scope:** Citation 525 family, 3 models · **Effort:** M
 
 - Serial applicability isn't picked up when combined with an "except the
   following paragraphs applicable for Engines and FADECs" list, or with
@@ -125,9 +216,13 @@ isn't clear whether they scope both items or only the airspeed one.
 
 ### TCDS-8. `tcds.source_url` is not filled for FAA TCDS
 
+**Importance:** low · **Scope:** all FAA TCDS · **Effort:** S
+
 **To close:** fill it in the FAA parser.
 
 ### TCDS-9. Restricted-category TCDS without a certification-basis field
+
+**Importance:** low · **Scope:** 7 restricted-category TCDS · **Effort:** S
 
 Air Tractor A17SW; 7 of 201. Reported and not staged; the schema can't
 represent them, by decision.
@@ -135,6 +230,8 @@ represent them, by decision.
 **To close:** revisit only if they are wanted.
 
 ### TCDS-15. Part 26 compliance outside the basis blocks: only A2NM's form is read
+
+**Importance:** low · **Scope:** 7 TCDS · **Effort:** M
 
 A Part 26 field label in a "Data Pertinent to …" section is now a basis block
 for that section's models (tools `s02_emit/faa/tcds/part26.py`,
@@ -168,6 +265,8 @@ as the test.
 
 ### TCDS-16. A paragraph excluded from the basis can't be expressed
 
+**Importance:** low · **Scope:** about 12 TCDS; contract change · **Effort:** L
+
 An `exclude` reference takes no `paragraph` (docs/DATA_FORMAT.md). A2NM 757-300
 "25.858(a) Cargo Compartment Fire Detection System — not part of the TC basis":
 the row stays visible with `references: []`, and the headline "Part 25 …
@@ -188,6 +287,8 @@ representation, `SCHEMA_VERSION`, the app).
 
 ### TCDS-17. Older "referenced above may be accessed" notes end the basis
 
+**Importance:** medium · **Scope:** A58NM (A380), T00063IB (A350), A60NM · **Effort:** M
+
 A pointer note inside a basis ("NOTE: The FAA Special Conditions referenced
 above may be accessed at internet location: http://www.airweb.faa.gov/…" or
 "…rgl.faa.gov…") is read as a `NOTE` field label, so the block ends there and
@@ -206,6 +307,8 @@ T00063IB and A60NM with the corpus line diff.
 
 ### TCDS-19. "FAR 36.1(a)(2) … amendments 1 through N" is not read
 
+**Importance:** medium · **Scope:** 342 lines in 66 TCDS · **Effort:** M
+
 342 regulation lines in 66 FAA TCDS (whole-corpus run, 2026-11-13, counted by
 regex, not read) cite Part 36 by its applicability paragraph: A00011LA Rev 13
 p. 5 "FAR 36.1(a)(2), dated December 1, 1969 with amendments 1 through 24
@@ -222,6 +325,8 @@ rows once the parser gives the same references.
 ## Process
 
 ### TCDS-20. Manufacturer names: former names aren't published, and the corpus has more variants
+
+**Importance:** medium · **Scope:** 51 name groups; former-name decision · **Effort:** M
 
 `tools/overrides/manufacturers.tsv` (typed rows: `spelling`, `renamed`,
 `distinct`, optional TCDS scope; built 2026-11-13) gives each company one
@@ -261,6 +366,8 @@ lookalike group and needs a `manufacturer_groups.tsv` row ("Airbus").
 
 ### TCDS-10. Path collisions when the parser runs on the whole corpus
 
+**Importance:** low · **Scope:** 24 fragments · **Effort:** S
+
 On a whole-corpus run, `aircraft.assemble` staged 1,446 of 1,470 fragments: 24
 collide on path because the same designation appears under two TCDS
 (PA-36-285/-300/-375 on A9SO and A10SO; OH-13H on H5SW/H7SW). `assemble`
@@ -272,6 +379,8 @@ else a holder/designation difference from the TCDS. List them with `uv run
 python -m tools.s02_emit.aircraft.assemble`.
 
 ### TCDS-13. Most regulation lines on aircraft have no references
+
+**Importance:** high · **Scope:** 1,074 of 1,794 regulation entries · **Effort:** L
 
 From the 2026-11-13 `data/`, FAA and EASA together:
 
@@ -293,7 +402,7 @@ A19SO, A00003SE), the DA 62 CS form (TCDS-4), "CS-23 Amendment 4: 23.853, …"
 (level, colon, sections: PZL M28, G 115E), and the ELOS citation "14 CFR §
 23. 807(e)" (A62CE P2006T, citations not references).
 
-Forms seen in the audits (DATA_FINDINGS F-20261112-08, F-20261113-09) that
+Forms seen in the audits (F-20261112-08, F-20261113-09) that
 the interpreter still doesn't read:
 
 - A level given by date: "FAR 23.1559 effective March 1, 1978", "FAR 23.1545

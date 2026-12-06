@@ -18,6 +18,8 @@ The layout is checked against the source with
 
 ### TEXT-6. Flat-failed texts show as one block
 
+**Importance:** medium · **Scope:** about 86 flat versions, all issuers · **Effort:** M
+
 86 versions on 2026-11-14 (150 before the TEXT-5/6 override rows). Paragraph
 refs to them are unverifiable. By cause:
 
@@ -49,6 +51,8 @@ refs to them are unverifiable. By cause:
 closes with its owner.
 
 ### TEXT-16. Source paragraph breaks still missing from the layout
+
+**Importance:** low · **Scope:** display only: about 1,500 same-item merges plus about 30 named cases · **Effort:** L
 
 TEXT-1/2/3/4/5/8 were closed on 2026-11-14 with reviewed `text.tsv` rows
 (tools a6cc5a0..7a99810). Every judgement-call note was checked against the
@@ -94,7 +98,10 @@ source by `layout_vs_source`; readers decided the rest. What was left:
     method …`, as TEXT-12). `TABLE 1.—CALIBRATION TABLE` ends the (e)(3)
     line, not a line of its own.
   - O25@CS25-17/-18: `(iii) … 45 minutes (3) Approach ice …` is one line
-    (CS25-17 p.298), so (3)'s items sit a level deep. `Part I—Meteorology`
+    (CS25-17 p.298), so (3)'s items sit a level deep (F-20261206e-04: the
+    `(b)(3)` label is lost and (i)/(ii) nest under the wrong parent; the seven
+    new figure lines have their captions left in running text; `g/m3` and
+    `g/m^{3}` are mixed). `Part I—Meteorology`
     and `(c) Horizontal extent` keep their paragraph on the heading line.
   - C25@CS25-3/-7/-16: Part I `(c) Takeoff maximum icing`, printed `c)`
     without its opening bracket, ends line (b).
@@ -108,11 +115,15 @@ starts.
 
 ### TEXT-7. FAA change brackets span paragraphs
 
+**Importance:** low · **Scope:** 1,232 FAA bracket rows (rendering) · **Effort:** M
+
 `bracket-spans`, 1,232 rows. Rendered per paragraph they look unbalanced.
 
 **To close:** the app needs a rendering rule.
 
 ### TEXT-10. Paragraph-ref verification checks existence only
+
+**Importance:** low · **Scope:** every paragraph-reference check · **Effort:** S
 
 `(a)(1)(2)` descends first, and `(c3)` is read as `(c)(3)`, so a ref can
 "verify" under a reading the TCDS didn't intend.
@@ -121,6 +132,8 @@ starts.
 or shows the qualifier verbatim.
 
 ### TEXT-11. Display formulas are still flattened into running text
+
+**Importance:** high · **Scope:** about 150 provision files, all issuers · **Effort:** L
 
 Schema v10 has inline markup (docs/DATA_FORMAT.md §Inline markup): FAA (DRS
 `<sub>`/`<sup>`, eCFR `<E T>`) and EASA (PDF geometry) extractors write
@@ -135,23 +148,71 @@ CS-25/14 CFR 25.331 (c)(2)(i) has formula rows so far (GitHub #4). Left:
   the rest of 25.331 ((c)(2)(iii): δ(t), t_{1}, t_{2}), 25.341, 25.343,
   Part 23/25/36 appendices. Each needs `replace_text` rows checked against the
   source; they are not rebuilt automatically.
+- 25.405 `(25.4+R)/76.2 x 222 N` and `(1+R/3) x 222 N` are bracket glyphs or
+  `( )` fragments (same in data/); CS 29.1401 lost the `I_{e}` subscript
+  data/ had and fuses the "Angle above or below the horizontal plane" label
+  into the formula cell (F-20261206e-07).
+- Named by the audits, all still in `data/` on 2026-12-06: scrambled in row
+  order, CS 29.1401 (effective intensity, CS29-0), CS 25.562 (HIC, CS25-0 to
+  -21: stacked-bracket glyphs `⎡ ⎢ ⎣`) and CS 25.335 (K_g and μ fractions,
+  CS25-0/-27); lost as DRS images, 14 CFR 36 F36@36-16 ("following formula:
+  Where: D_{50}…" with no equation), 23.443@23-34 (gust load, K_gt, μ, c̄),
+  27-44 (V_Y, V_NE, V_MIN IFR: "utilized instead of for compliance"); CAR 3
+  §3.217@CAR3-13 (the incremental tail load formula and its where-list are an
+  image, so the text ends `formula: ]`) and §3.186(a)@CAR3R-0 (the load-factor
+  formula is OCR salad; the scan shows n = 2.1 + 24,000/(W+10,000)).
 - Scripts the extractors can't see: one EASA PDF word that fuses a base and
   its script (`δ1` in CS-25 Amdt 27), and eCFR's single `E T="53"`
   (`1.4 Vs1`, 14 CFR 25), left flat rather than guessed.
 - Flattened tables: EASA-17, CAR-4 and FAA-25.
+- Formulas stored as figures (checked 2026-12-06, F-20261206b-01): of the 27
+  figures under 140 px high, 24 are display formulas with fractions, roots,
+  integrals or stacked scripts (FAA 23, 25, 27, 36 DRS/eCFR GIFs, NATO Ed. 1
+  App. D `F_{H max}`, CS-25 `aec36ffb5be7921a`), kept as images. The other
+  two are FAA 26 Table 2 (FAA-25). The one crop holding prose, NATO 349's
+  ΔCm legend, is now text. An image-only formula that inline markup can
+  write should become a formula row in the same way.
 
 **To close:** formula rows for the listed provisions; then this item goes.
 
 ### TEXT-12. Section opening words stay on the heading line
+
+**Importance:** low · **Scope:** assembled appendices, dozens of sections · **Effort:** M
 
 In assembled appendices, a section whose title has no end mark keeps its
 opening words on the `Sec. X.N` heading line (`Sec. F23.2 Part II--…
 Insulation Materials Use this test method …`). The segmenter (a pure function
 of the words) can't see the title boundary.
 
+Bare outline headings have the same limit (`A23.3 Content The contents of
+the manual …`): the six-word title split needs an end mark, so a title
+without one stays on the line with the section's opening sentence.
+14 CFR 23 App. A at 23-64 (F-20261206b-03; DRS prints `A23.3 Content` as an
+`hd3-paragraph` of its own, and A23.4, whose title ends in `.`, splits).
+Staged on 2026-12-06 the same holds in CS-23 G23.3, J23.1-3 (CS23-0),
+CS-25 H25.3 (CS25-0/-5/-8/-18/-19/-20/-25/-26/-27), N25.4 (CS25-6/-18/-27),
+CS-27 A27.3 (CS27-0/-2/-3/-7/-10) and CS-29 A29.3 (CS29-0/-2/-3/-8/-11):
+27 versions with the FAA one, found by matching a heading line
+`X.N Title The|Each|This|…` in the staged tree; also STANAG 4671 Ed. 1
+G.3, which that pattern misses.
+
+Seen in promoted EASA appendices (F-20261206e-08): H25.1(b) shares a line
+with (a); H25.3, H25.5, H25.6 and A29.3 headings run into their body.
+
+Seen in the promoted FAA appendices (F-20261206d-05, F-20261206b-03):
+K25.2.3 and K25.3.3 headings run into their body, O25 `PART I - METEOROLOGY`
+runs into the next body line (the source gives it its own heading), A36's
+contents list is one run-in line, with the `Note` paragraphs after (ii)
+indented as children of (ii), and `A23.3 Content The contents of the
+manual…` is one line.
+
 **To close:** pass the title boundary to the segmenter, or accept it.
+For DRS and eCFR the boundary is in the source (the heading is its own
+block); for EASA, the heading's bold font in the PDF.
 
 ### TEXT-13. A list that restarts inside one paragraph nests under its predecessor
+
+**Importance:** medium · **Scope:** about 27 versions (TEXT-6, DOD-4); format decision · **Effort:** L
 
 F23.1(b)@23-62 has `(1)…(3)`, a sentence, then a second `(1)…(4)`, laid out
 as `(b)(3)(1)…(4)`. The format can't repeat a label under the same parent.
@@ -160,6 +221,8 @@ Also DOD-4.
 **To close:** a format decision (contract change).
 
 ### TEXT-17. Figure captions a row restores run on into the text
+
+**Importance:** low · **Scope:** 2 known captions (516D) plus embedded-caption cases · **Effort:** M
 
 A `tools/overrides/figures.tsv` row with a `caption` puts back a caption the
 text layer lost (516D FIGURES 3-4). Layout gives the figure mark a line of
@@ -170,6 +233,45 @@ The two known cases (516D 9.3.4.1 FIGURE 4, 9.1.2 FIGURE 2) have
 `break_before` rows in `tools/overrides/text.tsv` (F-20261205-03). The scan
 check `caption-runon` (scripts/scan_checks.py) finds new ones.
 
+The reverse case is a caption the image already prints: 14 CFR 36 H36 figure
+`49ac70eb0225f11f` shows "Figure H1. Comparison of Measured and Reference
+Takeoff Profiles" and the text line after the figure line repeats it
+(confirmed for H1; K1 has an embedded caption too, its text not checked;
+F-20261206d-06).
+
 **To close:** carry captions on the figure line (`[[figure <id>]] Caption`,
 which the format allows) through layout: structure.py would need to know
 where a caption ends in flat text, e.g. a caption mark in tools only.
+
+### TEXT-20. A mid-paragraph line break becomes a paragraph, or lands at the wrong depth
+
+**Importance:** medium · **Scope:** 2 held FAA files plus unscanned others · **Effort:** M
+
+The FAA layout takes a DRS `<br>` as a paragraph start when the next line
+isn't flush-left. Where the source prints one paragraph, this adds false
+structure. Two staged files are held for it (F-20261206d-01, -02):
+
+- 14 CFR 27 Appendix B, `faa/27/B27.json` at 27-44: "Additional unrelated probable
+  failures affecting the control system must be considered. In addition—"
+  becomes an unlabelled line at (2)'s depth. eCFR Parts 27 and 29 print one
+  `<P>`; confirmed by a second reader.
+- `faa/23/221.json` 23-0, 23-7: "For the flaps-extended condition, the flaps
+  may be retracted during the recovery." on its own line. The DRS `<br>` is
+  there, but the line is flush-left while real paragraphs are indented 3 to 6
+  spaces, so it is probably a wrapped continuation (inferred; no print source
+  for Part 23; readers split 2:2, the second reader said staged is slightly
+  worse, medium).
+- Minor, promoted: 14 CFR 26.33 `26-7` (h): the unlabelled "Within 210 days…"
+  is indented as a sibling of (1)/(2) where DRS prints it unindented;
+  23.49@23-44 puts `[(e)]` on its own line (right) but indents it under (4)
+  and leaves `[(f)` at column 0; 29.807@29-3 has `[(1)` on its own line where
+  the source prints `[1)` (the `(` is added by a text override, a deliberate
+  repair of an FAA typo).
+
+Check candidate: an unlabelled line starting with a capital after a labelled
+line that ends in a full stop, at a sibling's depth; a line starting with a
+bracketed label `[(e)]` / `[(f)`.
+
+**To close:** a rule or `no_break` rows for the two held files, re-stage and
+promote them; then decide whether to scan FAA for other `<br>` splits (a
+check candidate above, PROC-21).

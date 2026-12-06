@@ -6,14 +6,15 @@ CAR 3 (CAA editions) and the CAB CAR 3 reissue, OCR'd from scans. Fixes are
 
 ### CAR-1. OCR-damaged and out-of-sequence labels leave texts flat
 
+**Importance:** low · **Scope:** 3 versions left, 16 sequence breaks · **Effort:** S
+
 - CAB CAR 3 reissue: `(bo)`/`(ob)` for `(b)`, `(ce)`/`(ec)` for `(c)`,
   `(ad)`/`(da)`, `G)`/`Gi)`/`(tii)` for `(i)`/`(ii)`/`(iii)`, `(0)`. The
   `inline-ocr-label` scan check (`scripts/scan_data.py`) finds them inside
-  flat texts, where `ocr-label` (line starts only) can't. On the staged tree
-  of 2026-11-14 (31 hits, 27 versions): 75, 82, 112, 115, 124, 171, 185,
-  186, 222, 225, 233, 625, 655, 667, 700, 745, 767, 771, 780 at CAR3R-0;
-  197, 383, 550, 637 at CAR3R-2; 109@R5; 123, 124, 780 at CAR3R-7. 84a@R0
-  and 85a@R7 were fixed by override rows (F-20261114c-01, -02).
+  flat texts, where `ocr-label` (line starts only) can't. The 2026-12-06
+  promotion of 47 CAR files fixed most (31 hits in 27 versions on 2026-11-14;
+  readers found every hunk a corrected label). Left on `data/` (2026-12-06):
+  `(ce)` in 233@CAR3R-0 and 383@CAR3R-2, `(ad)` in 637@CAR3R-2.
 - Sequence breaks (16): e.g. 3.655 at CAR3-0/2/10 and CAR3R-0, 3.6, 3.437,
   3.667.
 
@@ -22,12 +23,16 @@ scan.
 
 ### CAR-2. "NOTE: The following interpretation …" paragraphs are editorial
 
+**Importance:** low · **Scope:** CAR 3 interpretation notes (count unknown) · **Effort:** S
+
 They are not regulation text, but read as part of the paragraph before them
 (see TEXT-16).
 
 **To close:** decide whether to mark them (a note boundary) or leave them.
 
 ### CAR-3. OCR junk at the end of CAR 3 texts
+
+**Importance:** medium · **Scope:** about 60 CAB and CAA versions · **Effort:** M
 
 Left behind after the next group's centre heading was stripped:
 
@@ -47,10 +52,27 @@ Left behind after the next group's centre heading was stripped:
   CAR3R-0, GitHub #4, #20). The `caps-run`, `gibberish` and `figure-caption`
   scan checks list the rest.
 
+Seen by readers on 2026-11-14 and 2026-12-06, all in `data/`:
+
+- Debris in new text: CAA 11@CAR3-12 (d)(2) `Fcate. tion … requir onditions
+  … uired.`, 12@CAR3-3 ends `uance. clude all those` after the closing `]`,
+  702@CAR3-14 figure 3-15/16/17 table debris run into (b), CAB 359@CAR3R-0
+  keeps a leading `. . * * .` and trailing `§§ 3.359-1…tion]`, 75@CAR3R-0
+  ends `USCOMM-DC~10077 a2o` and also `shal]`, `con7 tinuous`; 698@CAR3R-0's
+  body still holds the next provision `3.699 Landing light installation`.
+- Printing notices and OCR in unchanged text: 778@CAR3R-7 "Advise the Civil
+  Aeronautics Board Part … since this printing" inside (c)(2); 744 `Maxi-mum`
+  and (b), (c) run onto the end of (a)(5); 655 `(vi) Oil quantity § 3.674).
+  indicator (see` and a garbled tail; 625 `FProvision`, `behirid`, `tn`; 667
+  stray `;`; 82 `(QD` for (1); 222 `Nore`, `atleron`; 225 run-in heading
+  `Controt System Loaps`.
+
 **To close:** `replace_text` overrides or an extractor rule, checked against
 the scans.
 
 ### CAR-4. CAB 3.304@CAR3R-7 castings table is OCR-damaged
+
+**Importance:** low · **Scope:** 2 sections (3.304@CAR3R-7, 3.44@CAR3-0) · **Effort:** S
 
 The table in (b) is flattened with OCR errors ("vusuai"), `{e)` should be
 `(c)` (so (c) is lost and (d) shows as a gap), and amendatory text of the next
@@ -58,10 +80,16 @@ sections ("§3.304-1 [Deletion] 21. By deleting…") is appended to (d).
 Sources: `CAR3R-7.raw.txt`:636-720, column layout in `CAR3R-7.txt` around
 line 340.
 
+CAA 44@CAR3-0 (definitions) is one line with a "Reference sections" column
+header run into the text (F-20261112-06); 655@CAR3-2's equipment table is now
+structured.
+
 **To close:** `replace_text` rows (label, trailing text) and the table in its
 flat form.
 
 ### CAR-5. OCR'd V-speed subscripts read as letters
+
+**Importance:** medium · **Scope:** V-speeds in many CAB and CAA sections · **Effort:** M
 
 CAR text is OCR with no geometry, so a subscript can't be told from the
 letters around it: `Vu` and `Vd` for V_d, `Vy,` for V_p, `Ve min` for
@@ -74,6 +102,8 @@ and 3.109 at CAR3R-0 (F-20261112-04). Read the scan, not the OCR letter: CAB
 scans (`input/Regs/CAR/3/CAR3R-*.pdf`, the CAA retype `CAR3-*_full.pdf`).
 
 ### CAR-6. 73 `TEXT MISSING` versions are untracked
+
+**Importance:** high · **Scope:** 73 TEXT MISSING versions (57 reached by a certification basis) · **Effort:** L
 
 CAR holds 73 of the dataset's 104 `TEXT MISSING` versions (CAB reissue 63, CAA
 10, 2026-11-07), none with a `provenance_notes` reason, and no issue lists
@@ -109,6 +139,8 @@ CAR3-0 scans) and CAB 3.241@CAR3R-0 (its text was the "§§ 3.241 through
 
 ### CAR-7. Section boundaries are wrong in sampled CAR texts
 
+**Importance:** medium · **Scope:** 5 sampled sections, more unknown · **Effort:** M
+
 Found by the 2026-11-08 accuracy pilot (PROC-17), which read 20 CAR versions
 against page images. 5 have a boundary or omission error:
 
@@ -132,8 +164,10 @@ use `replace_text` rows for the rest.
 
 ### CAR-8. cp1252 bytes in the CAA retype
 
+**Importance:** low · **Scope:** 48+ CAA versions (68 hits) · **Effort:** S
+
 48 CAA versions (42 at CAR3-0) hold C1 control characters where the source has
-punctuation: `\x97` for an em dash (57 places, "Subpart B\x97Flight
+punctuation (68 `encoding` hits in CAA versions on 2026-12-06): `\x97` for an em dash (57 places, "Subpart B\x97Flight
 Requirements"), `\x92` for an apostrophe ("pilot\x92s", 17), `\x93`/`\x94` for
 quotes. The retype was decoded as Latin-1 instead of cp1252. Found by the
 `encoding` scan check (2026-11-12).
@@ -143,15 +177,21 @@ rewrite the scan baseline.
 
 ### CAR-9. Tables of contents read into section texts
 
+**Importance:** medium · **Scope:** 7 versions · **Effort:** M
+
 The `toc-run` scan check found a run of five or more rising section numbers
 with titles in 18 CAA and 5 CAB versions (2026-11-12). Most were sections the
 CAA reprints bracket as amended (`[§ 3.652 …]`, GitHub #21): the splitter took
 no bracketed heading, so the contents entry was the section's anchor. Fixed
 2026-11-14 in the CAR extractor; re-emit and promote to clear them from `data/`.
 
-Left: CAA 186@CAR3-0 and 270@CAR3-0 (262 entries, 3.271 to 3.780; the CAR3-1
-reprint OCR has no `§ 3.270` heading, so 270's anchor is its contents entry),
-and CAB 246, 301 (91 entries), 564, 583 and 727 at CAR3R-0. The splitter takes
+Left (`toc-run`, 2026-12-06): CAA 186@CAR3-0 and 270@CAR3-0 (262 entries,
+3.271 to 3.780; the CAR3-1 reprint OCR has no `§ 3.270` heading, so 270's
+anchor is its contents entry; the source has only the TOC entry, so 270
+should be `TEXT MISSING` as 3.791@CAR3-0 is), and CAB 246, 301 (91 entries),
+564, 583 (the text is the Subpart E TOC; source line 14579 has the one
+sentence body: 100 F. at sea level, decreasing 3.6 F. per thousand feet) and
+727 at CAR3R-0. The splitter takes
 the contents listing that opens each subpart as the end of the preceding
 section, or anchors a section on its contents entry when the body heading is
 OCR-damaged.
@@ -160,6 +200,8 @@ OCR-damaged.
 check the affected sections against the scans.
 
 ### CAR-10. NPRM cites are not recorded as actions
+
+**Importance:** low · **Scope:** 6 revisions · **Effort:** S
 
 Several narrative amendments name the proposal they followed ("participate in
 the making of this amendment (21 F.R. 3388)"): CAR3-13 (20 F.R. 369), CAR3-14
@@ -173,6 +215,8 @@ on every version of the revision, with the narrative line as evidence; check
 the other narratives for the same sentence.
 
 ### CAR-11. CAA revision dates are adoption dates, not effective dates
+
+**Importance:** high · **Scope:** 8 of 13 CAA revisions, some CAB; decides TCDS resolution · **Effort:** M
 
 `caa/car-3/_document.json` `effective_date` comes from the `Effectivity Date`
 column of `input/regs.csv`. For 8 of 13 amendments that column is the
@@ -194,6 +238,8 @@ against the FR text in `input/Regs/CAR/FR/`, re-emit, and check that TCDS
 resolution doesn't change unexpectedly.
 
 ### CAR-12. CAB amendment versions hold amendment instructions, not sections
+
+**Importance:** high · **Scope:** 40 of 91 CAB amendment versions; format decision · **Effort:** L
 
 The CAB reissue amendments (CAR3R-1 to CAR3R-8) are Federal Register
 narratives. They print only the changed paragraphs, between `* * *`
@@ -239,6 +285,8 @@ amendment, which needs a format change (docs/DATA_FORMAT.md).
 
 ### CAR-13. `input/regs.csv` misses or misnumbers CAR sections
 
+**Importance:** high · **Scope:** 2 manifest errors (3.86a, CAR3-4) · **Effort:** M
+
 The CAR manifest is hand-compiled, and the extractor keeps only sections it
 lists (baselines) or writes nothing for the rest (amendments). Found
 2026-11-13 while fixing F-20261112-03:
@@ -259,6 +307,8 @@ override table, since regs.csv is a gitignored local file). Then re-extract,
 re-emit, and check TCDS resolution for CAR 3 dates between 3-3 and 3-5.
 
 ### CAR-14. CAR headings still mis-split from their text
+
+**Importance:** medium · **Scope:** about 60 titles and sections · **Effort:** M
 
 The extractor now carries a heading cut at a column wrap onto its next
 lines (2026-11-14, F-20261114c-01: 85a@CAR3R-7 and about 40 CAB titles such
@@ -292,6 +342,8 @@ list what is left (staged tree, 2026-11-14):
 anchor fixes, each checked with `compare_stages --full --only car`.
 
 ### CAR-15. Figures are not cut from the scans
+
+**Importance:** medium · **Scope:** all CAR 3 figures · **Effort:** L
 
 CAR 3's figures (V-n diagrams, Fig. 3-1, 3-2 …) are on the scanned pages;
 OCR turns them into junk or splices their labels into sentences (`caps-run`,

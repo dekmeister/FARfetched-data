@@ -6,6 +6,8 @@ The build (`build.py`, `certbuild/`) and the SQLite contract
 
 ### BUILD-3. DB and report are replaced in two steps
 
+**Importance:** low · **Scope:** the build output pair · **Effort:** S
+
 The build writes both `.new` files in full before replacing either, but the
 two `os.replace()` calls are separate, so a crash between them can pair a new
 DB with an old report.
@@ -14,6 +16,8 @@ DB with an old report.
 the report records the DB's `build_info`).
 
 ### BUILD-8. Aircraft model identity is `(manufacturer, model_designation)`
+
+**Importance:** medium · **Scope:** all aircraft models; contract decision · **Effort:** L
 
 A name used as a key, the smell schema v7 fixed for provisions. A
 manufacturer rename or a re-designated model splits one model's history, and
@@ -26,6 +30,8 @@ while `tools/` names the file with its own slug. They agree for all 325 files
 **To close:** decide on a stable model key, like `provisions.key`.
 
 ### BUILD-10. Parsed JSON is untyped `dict` in the build
+
+**Importance:** low · **Scope:** build internals · **Effort:** L
 
 `Source.doc` is `JsonObject` (`dict[str, Any]`), and versions flow through
 `provisions._resolve_alias_versions` as merged dicts. Schema validation
@@ -41,6 +47,8 @@ lives), with a test that each dataclass's fields equal its schema's
 
 ### BUILD-11. Build time
 
+**Importance:** low · **Scope:** 44 s build · **Effort:** M
+
 The real build takes ~44 s, ~34 s of it similarity scoring in pure Python,
 and `uv run pytest` builds the real data twice: the `real_db` fixture, and
 `tools/s99_tests/extract/faa/regs/test_extract.py`'s eCFR-marker test (both
@@ -54,6 +62,8 @@ changes shipped rows (a data decision).
 
 ### BUILD-12. "Zero unresolved references" does not measure basis coverage
 
+**Importance:** medium · **Scope:** build-wide coverage measure · **Effort:** M
+
 The report now has a `coverage` section (docs/SQLITE.md). It counts whether
 references exist, not whether they are right. Current figures are in each build's
 `cert_basis_report.json`.
@@ -63,6 +73,8 @@ come with a way to sample reference accuracy, or it rewards references that exis
 but are wrong.
 
 ### BUILD-13. `canonical_title` and `current_grouping` are unchecked copies
+
+**Importance:** medium · **Scope:** 768 titles and 129 groupings differ · **Effort:** M
 
 `provisions.number` must equal the latest version's number (the build fails
 otherwise). The title and grouping have no such check. On the 2026-11-11 build
@@ -82,6 +94,8 @@ wrong; a JSON schema change). See also EASA-6 (titles).
 
 ### BUILD-14. Nothing forces a `SCHEMA_VERSION` bump when the DDL changes
 
+**Importance:** medium · **Scope:** the contract process · **Effort:** S
+
 The bump is by convention. The app's `test_schema_drift.py` compares the
 vendored DDL and the version, but a DDL edit with no bump passes once the copy
 is re-vendored, and the test is skipped when the data repo isn't checked out
@@ -99,6 +113,8 @@ rule for closed-set additions into SCHEMA_HISTORY.
 
 ### BUILD-15. No post-build invariant stage
 
+**Importance:** low · **Scope:** the build · **Effort:** M
+
 Facts about the computed tables hold only because the Python is right: a
 resolved row's version belongs to its ref's document and isn't a deletion,
 search rowids are versions with text of their own, every text version has
@@ -109,6 +125,8 @@ offending rows) run after `foreign_key_check`. BUILD-13's agreement checks go
 in as report counts first. Run `scripts/compare_builds.py`: expect `identical`.
 
 ### BUILD-16. Contract surface the app doesn't use
+
+**Importance:** medium · **Scope:** aliases, paragraphs table (a quarter of the file) · **Effort:** L
 
 Measured on the v12 build (2026-11-11); re-measure on v15 before acting.
 
@@ -136,11 +154,12 @@ a contract bump that rides with the app release.
 
 ### BUILD-17. Small contract and documentation fixes
 
+**Importance:** low · **Scope:** 5 small fixes · **Effort:** S
+
 Found by the 2026-11-11 database review (schema v12); each is cheap.
 
-- docs/SQLITE.md says `SUPPORTED_SCHEMA = 7` in its consumer example and
-  "currently **14**" in the text; the code is 15. Add a sentence that `ordinal`
-  is the only revision order: ordinal and date order disagree for 40 revision
+- docs/SQLITE.md's consumer example and version text now match the code
+  (21). Still to add: a sentence that `ordinal` is the only revision order: ordinal and date order disagree for 40 revision
   pairs (FAA 25: 20, 29: 10, 27: 5, 23: 4, 36: 1), probably real, and resolution
   uses ordinal only.
 - The file isn't compacted: 945 free pages (3.7 MB) after the FTS `optimize`.

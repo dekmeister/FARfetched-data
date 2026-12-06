@@ -12,6 +12,8 @@ Widening the scope further (noise TCDS) is ROADMAP-9. [Index](../ISSUES.md)
 
 ### ETCDS-15. EASA TCDS citing FAR Part 36 that still don't resolve
 
+**Importance:** low · **Scope:** about 10 TCDS · **Effort:** M
+
 Part 36 lines in the Environmental Protection field are now read, as are soft
 hyphens, dotted dates and `App. G`. On the 2026-11-08 `data/`, these remain:
 
@@ -26,9 +28,94 @@ hyphens, dotted dates and `App. G`. On the 2026-11-08 `data/`, these remain:
 **To close:** split composite lines so each citation stands alone (ETCDS-9
 shape), and leave lines with no amendment unresolved.
 
+### ETCDS-27. EASA aircraft unpublished for a confirmed blocker
+
+**Importance:** high · **Scope:** 28 EASA TCDS, about 46 models · **Effort:** L
+
+Part of the 150 files unpublished on 2026-12-05 (`tools/overrides/aircraft_holds.tsv`
+has the model list; FAA side: TCDS-21). A reader found one of these against
+the local TCDS PDF (high confidence unless noted):
+
+- **Special conditions, ESFs, ELOS or deviations merged into run-on lines
+  with their identifiers lost.** Falcon 6X (A.580 pp. 6-7: 17 SC titles in one
+  line, deviations typed `other`); DA 50 C (A.639 p. 5: eight SCs in one
+  line; CS-23 Amdt 4, CS-ACNS and the anti-icing-only Amdt 5 list merged, so
+  23.2005/2010 read as unconditional); Cessna 525/525A/525B (IM.A.078: the
+  Additions table lost its section numbers, the SC and ELOS tables collapsed,
+  a 2342-character runaway on 525A, the 525-0600..0701 serial range run onto
+  the previous basis); Be-200ES-E (IM.A.114: Russian Aviation Regulations
+  Part 25 read as FAA Part 25 to 25-4, a runaway swallowing about 30 SCs of
+  3.1.3.2, ECR numbers detached from titles); HA-420 (IM.A.352: the whole
+  "EASA Airworthiness Requirements" section missing, SCs and ESFs merged);
+  767-300F (IM.A.035 p. 35: the SC table split off by one row); Z-526 AFS
+  (A.353: ELOS garbled, a stray `Findings:` label, one typed `exemption`);
+  PZL M28-05 (A.058: S/N-block qualifiers lost or cut); C-295 (A.186: runaway
+  lines of 6k, 10k and 12.5k characters, #42 read as all of CS-25 Amdt 17,
+  FW-only SCs with the wrong applicability: ETCDS-16, ETCDS-20); L-420
+  (A.026: `L16/I, Part II, Chapter 10` dropped); Z-143 LSi (A.028: the
+  `FAR PART 36, App. G (Amdt. 36-20)` printed beside the item 10 label
+  dropped).
+- **Basis cut off.** 747-8 and 747-8F (IM.A.196: the reversion table 4.1
+  stops after the first page, so the rest of 4.1 and 4.2-4.7 are missing);
+  EMB-550 (IM.A.526: stops after SC F-15; Dev D-11/D-20, all ESFs and CS 34 /
+  CS 36 missing).
+- **Basis deferred to notes that are not read.** Z-242-L (A.027 Note 5);
+  Cirrus SR20/SR22/SR22T (IM.A.007: Notes 4, 6 and 9, medium for 6 and 9);
+  PA-46 family (IM.A.077: notes 6, 7, 9-15; whole-CS-23 references that
+  ignore note 6; the SC a)/b) merge attaching CRI-F01 to the basic aeroplane);
+  Avanti II (A.059: "As per para A.II.4 / .5 / .9", and #1 merges three items
+  without the Mod headings that limit them).
+- **Applicability lost or inverted.** PC-12/47E (A.089: the MSN 1720/2001 scope
+  of 3.B.1-3.B.2 lost; 3.B.3-3.B.6 labelled "not applicable for MSN1720 and
+  subsequent", the opposite of the source); Grob G 115E (A.364 H.II: the
+  fatigue SC became the applicability of the HIRF SC).
+
+Related: ETCDS-9, ETCDS-20, ETCDS-23, TCDS-7 (the 525 family).
+
+**To close:** per cause, a parser rule (table rows as tables, sub-bullet
+boundaries, note-deferred bases) or reviewed `tcds_entries.tsv` rows;
+re-stage, read against the PDF, delete the model's hold row.
+
+### ETCDS-28. Categories: a model that prints two publishes one, and the set has no aerobatic
+
+**Importance:** high · **Scope:** about 30 models; contract decision · **Effort:** M
+
+Where a TCDS prints "Normal / Utility" or "Utility / Acrobatic" the data
+keeps one. The TCDS review counted it a blocker (TCDS-22), so these are out:
+Grob G 115, G 115A-E (A.364, 7 files), G 120TP-A (A.565, "Aerobatic"), F260F
+(A.586), DA 40 and DA 40 F (IM.A.022), and 15 more that miss a category only:
+PZL M18/M18A/M18B and the Zlin Z 42, 142, 242, 143, 43, 526 and 726 families
+(A.027, A.028, A.056, A.353). The category enum has no aerobatic, so
+`g-120tp-a` ("Utility and Aerobatic") and similar cannot be written even
+when read. Earlier audits also saw `z-43`, `siat-223-a1` (Normal and
+Utility) and `g-120tp-a` with a category dropped (2026-11-12, 2026-11-13).
+
+**To decide:** add an acrobatic value to the category enum (a contract change:
+schema, DDL, docs, app) or map it to utility with the printed words in a
+note. **To close:** then read the full category list in the parser, re-stage,
+and republish the models.
+
+### ETCDS-29. 91 models resolve to no provisions
+
+**Importance:** medium · **Scope:** 91 models in 48 TCDS · **Effort:** L
+
+The 2026-12-05 build of `data/` gave 91 models in 48 TCDS whose basis lines
+produced no provision (unpublished, reason "resolves to no provisions" in
+`aircraft_holds.tsv`). Largest groups: CEAPR (10), Piper (9), Leonardo and
+SIAI-Marchetti (8), CASA C-212/CN-235 (7), Zlin (7), Dornier 228 (5), Textron
+(6), Boeing (4), Aviat (4), Saab (3). Most cite JAR, BCAR, CAR 3 or an
+amendment form the interpreter doesn't read (TCDS-13, ETCDS-26), or a basis
+deferred to another section (ETCDS-6). Not read.
+
+**To close:** take them by cause with a whole-corpus count first; a model
+returns when at least its main basis line resolves. BUILD-12 covers the
+coverage measure.
+
 ## Sources
 
 ### ETCDS-1. Only the current issue exists, locally and upstream
+
+**Importance:** high · **Scope:** all 650 TCDS files (irreplaceable) · **Effort:** S
 
 EASA replaces files in place, so `input/TCDS/EASA/` is irreplaceable.
 
@@ -36,6 +123,8 @@ EASA replaces files in place, so `input/TCDS/EASA/` is irreplaceable.
 periodically to build up history.
 
 ### ETCDS-2. 29 TCDS have no downloadable file
+
+**Importance:** low · **Scope:** 29 TCDS · **Effort:** S
 
 Mostly withdrawn or transferred (catalogue `role=none`):
 
@@ -51,6 +140,8 @@ Mostly withdrawn or transferred (catalogue `role=none`):
 
 ### ETCDS-3. 4 scanned PDFs were OCR'd
 
+**Importance:** low · **Scope:** 4 OCR PDFs · **Effort:** S
+
 A.200, IM.A.343, IM.E.077, P.016. Header and ID text is unreliable
 (`[M.E.077`, `O1`, `Lid.`), and IM.A.343 says "Page 1 of 7" but has 8 pages.
 
@@ -59,6 +150,8 @@ PDF.
 
 ### ETCDS-4. `EASA.BA.025_Issue3.pdf` is not a TCDS
 
+**Importance:** low · **Scope:** 1 file · **Effort:** S
+
 It is a revocation notice that the catalogue labels `main`.
 
 **To close:** skip it in the parser (or relabel it in the catalogue).
@@ -66,6 +159,8 @@ It is a revocation notice that the catalogue labels `main`.
 ## Parser gaps
 
 ### ETCDS-6. Shared basis sections are not attached to models
+
+**Importance:** medium · **Scope:** 4 TCDS (incl. TBM 700) · **Effort:** M
 
 A section titled "General (All Models)" / "Data pertinent …" that holds a
 certification basis (IM.A.071, IM.A.080, IM.A.188; reported as a warning) is
@@ -79,6 +174,8 @@ covers.
 
 ### ETCDS-7. Series sections are not split into models
 
+**Importance:** medium · **Scope:** 42 TCDS · **Effort:** L
+
 42 TCDS, e.g. A.004 A330, A.015, A.064, IM.A.196 747-400, IM.A.229 EMB-110
 "(ALL VARIANTS)". Reported "several models in one section"; nothing staged.
 
@@ -86,6 +183,8 @@ covers.
 Models") and a rule for per-model scoped lines.
 
 ### ETCDS-8. 12 in-scope models refused as implausible designations
+
+**Importance:** low · **Scope:** 12 models · **Effort:** M
 
 A.004 `Passenger Models:`; A.182 `BAe 146 Model` / `AVRO 146-RJ Model`;
 IM.A.001 `EMBRAER ERJ 170-100 VARIANT` / `-200 VARIANT`; IM.A.003 `(-200
@@ -99,6 +198,8 @@ DESIGNATION" titles).
 
 ### ETCDS-9. Table-shaped basis fields split badly
 
+**Importance:** medium · **Scope:** SC/ESF tables (A.096 and others) · **Effort:** L
+
 3-column SC / ESF tables (Dornier A.096) come out as one entry per wrapped
 row, and cross-field tables ("as per D.II.2 as amended by:") become separate
 entries, like the FAA "additions" in TCDS-1.
@@ -107,6 +208,8 @@ entries, like the FAA "additions" in TCDS-1.
 
 ### ETCDS-10. PC-12 paragraph letters are unread
 
+**Importance:** low · **Scope:** A.089 rows · **Effort:** S
+
 EASA.A.089 rows such as `23.305 a (23-45)` (a letter without parentheses)
 resolve without the paragraph or come out `partial`.
 
@@ -114,12 +217,16 @@ resolve without the paragraph or come out `partial`.
 
 ### ETCDS-11. Environmental sub-labels fold into the field label
 
+**Importance:** low · **Scope:** all environmental lines (cosmetic) · **Effort:** S
+
 "Environmental Protection … Noise: …": the `other` entry starts with the
 sub-label. Cosmetic, but `raw_reference` should start at the value.
 
 **To close:** split the sub-label off.
 
 ### ETCDS-13. "basis cites no CS/JAR/FAR 23 or 25" misses indirect bases
+
+**Importance:** low · **Scope:** 76 TCDS · **Effort:** M
 
 76 TCDS, many correctly (sailplanes, CS-22). Some are aeroplanes whose basis
 points elsewhere ("same as …", L-410). (A330-941 in A.004 was a running
@@ -129,6 +236,8 @@ headline guard refuses it, ETCDS-16.)
 **To close:** distinguish the two before trusting the out-of-scope count.
 
 ### ETCDS-21. Rotorcraft variant sections repeat the model designation
+
+**Importance:** medium · **Scope:** 30 rotorcraft sections · **Effort:** M
 
 Since rotorcraft came into scope (2026-11-14), 30 rotorcraft sections are
 refused as "duplicate designation; merge by hand". Most are the EASA.R.009
@@ -144,6 +253,8 @@ Variant field as the designation) or one model with several bases, then fix
 
 ### ETCDS-22. Rotorcraft with CAR 6 / CAR 7 bases are out of scope
 
+**Importance:** low · **Scope:** about 10 rotorcraft models · **Effort:** S
+
 Rotorcraft whose basis cites only CAR 6 (or CAR 7) are refused as "basis
 cites no CS/JAR/FAR 27 or 29": EASA.IM.R.122 (Enstrom 280/F-28 series),
 IM.R.131 (Schweizer 269A–C-1), IM.R.512 (Bell 206A, 206L, 206L-1, 206L-3,
@@ -156,6 +267,8 @@ ingested.
 
 ### ETCDS-20. A scope heading applies to the rest of its field
 
+**Importance:** medium · **Scope:** long nested bases (C-295 and others) · **Effort:** M
+
 A citation-free line ending in ':' is the `applicability` of every item
 after it in the field, until the next scope. In long nested bases it
 overreaches: in the C-295 (EASA.A.186) "• For HIRF:" is the applicability of
@@ -167,6 +280,8 @@ F-20261112-10 (page footers), which split these items apart.
 by indent or label depth.
 
 ### ETCDS-19. `_tcds.json` State of Design often holds the wrong field
+
+**Importance:** low · **Scope:** 137 TCDS, about 30 wrong · **Effort:** S
 
 `state_of_design` in the EASA fragments' `_tcds.json` (2026-11-12 parse) is
 set on 137 of 594 TCDS. On about 30 it holds a neighbouring label or value,
@@ -184,6 +299,8 @@ check the 137 again.
 
 ### ETCDS-17. A category printed outside the model section is not read
 
+**Importance:** low · **Scope:** 8 TCDS (rows exist) · **Effort:** S
+
 The parser reads a model's category from its own section. Eight TCDS print it
 elsewhere, in a general section ("2. Airworthiness Category: Large Aeroplanes":
 A.096, A.192, A.407, IM.A.009, IM.A.162, IM.A.196, IM.A.211, IM.A.595) or in
@@ -196,6 +313,8 @@ text.
 TCDS then become stale (fatal) and are deleted in the same change.
 
 ### ETCDS-23. Leftovers of the two-column layout fix
+
+**Importance:** medium · **Scope:** 5 held files and about 10 leftovers · **Effort:** M
 
 The 2026-11-15 fix (word-box column gaps, label-column sub-items, hanging
 indents; F-20261114g-01..06) leaves these, found by the whole-tree checks
@@ -227,12 +346,37 @@ indents; F-20261114g-01..06) leaves these, found by the whole-tree checks
   Markings (G-01 (X1)) for a/c incorporating MOD OP-4305 …" keeps its scope
   inside `raw_reference` (F-20261114g-06).
 
+- Five Airbus Helicopters files wait in staged (not promoted, 2026-12-02):
+  AS 355 F1, F2, N, NP and EC 130 T2. F1's line #2 interleaves the two
+  columns (`Floatation System (EFS) (removable parts P/N` inside
+  `raw_reference`, cut out of `applicability`); F2 splits 2.1 at the
+  semicolon; N and NP are the runaways above; they all hold the unreferenced
+  FAR 29 `29-45 through 29-79` and FAR 27 Amdt lists (ETCDS-26).
+- Read before the 2026-12-02 re-stage and not re-checked since: EC 225 LP #2
+  merges `(F-09), see Note 7` with the MOD 07-53048 / Note 8 paragraph; EC 130
+  B4 #6 appends the footnote `(*) : see Note 2` to the E-01 exemption; EC 155 B
+  #7-#13 store the sub-headings `Reversions to FAR 29` and `Exemption from JAR
+  29 first issue` as `applicability`; AS 350 B3 #10-#15 carry the right
+  column's `as above (3.2) and:` in `applicability`; wrapped identifiers
+  `99A05290- 00`, `(G- 02)`, `E- 8194` (check `[A-Z]- \d{2,}` in
+  `raw_reference`).
+- Small, from the 2026-12-02 promotion: BO 105 LS A-3 / LSA-1
+  `raw_reference` starts with the source's `- ` bullet where data/ had none
+  (inconsistent with other EASA files); the `n/a` of 8.2 Emission and the
+  6.1/6.2 heading text were dropped when `See TCDSN … n/a` was split (BO 105
+  A/D, BK117 D-3/D-3m, EC 635); `Note: not applicable with Major Change
+  E-8194` is a line of its own with no `applicability` (BK117 D-3/D-3m,
+  AS 350 B3, EC 130 B4), and AS 350 B3 ELOS #16 keeps its MOD condition in
+  `raw_reference`.
+
 **To close:** split AS 355 N / NP 2.1 into its paragraphs (an entry row
 per model, or a rule that holds over the corpus); decide on a gap reason
 for unreadable section numbers; type ESF note rows as notes on the next
 line.
 
 ### ETCDS-24. AS 350 B3 CS 27.561(c) is withheld until the CS-27 text is fixed
+
+**Importance:** low · **Scope:** 1 model (AS 350 B3) · **Effort:** S
 
 EASA.R.008 AS 350 B3 2.3 "as above (2.2) with requirement CS 27.561 (c)
 Amdt. 3, …" reads as cs-27 561 (c) at CS27-3, but `cs-27/561.json` holds one
@@ -244,6 +388,8 @@ gives `references: []` and a note (2026-12-01).
 re-stage.
 
 ### ETCDS-26. Regulation lines that state an amendment and still have no references
+
+**Importance:** medium · **Scope:** about 35 lines in about 25 TCDS · **Effort:** L
 
 Left after F-20261201 (stated amendments on rotorcraft and the corpus-wide
 rules, 2026-12-01). Each is unread on purpose or for want of a clean rule;
@@ -297,6 +443,10 @@ none has a wrong reference.
   Amendment 18 … except … a) CS 25 paragraphs at amendment 7: …", AS 355 F2
   "Performance of … were established in accordance with FAR 29 requirements
   Part 29-45 through 29-79" (no basis level).
+- Citations with no entry or a gap (F-20261201-09): EC 225 LP `JAR 29 App B
+  §IV`; H160-B `CS-29, Appendix B VIII …`; EC 130 B4 `JAR 27.785(*) (a),(b),(j)`
+  keeps the gap but drops the paragraphs; AS 355 F / F2 FAR 29 `29-45 through
+  29-79` unlinked (no amendment printed).
 - Line boundaries seen while checking: Textron 700 "CS 25.853(g) at CS-25
   Amendment 23 …" runs on into CS-ACNS, CS-FCD, CS-MMEL and CS-SIMD lines
   (EASA.IM.A.620; its reference is right).
@@ -307,6 +457,8 @@ first; entry rows only for one-offs.
 ## Decisions needed
 
 ### ETCDS-25. A line that puts sections at another level than the basis line
+
+**Importance:** medium · **Scope:** about 10 rotorcraft TCDS; contract decision · **Effort:** L
 
 The build resolves each entry on its own (DATA_FORMAT §Resolution rules: a
 scoped ref replaces a document-wide one only within its entry), so a line
@@ -334,6 +486,8 @@ link), or keep showing both levels and say so in the app.
 
 ### ETCDS-18. "As defined in CRI A-01, latest Issue, and below" is a regulation entry
 
+**Importance:** low · **Scope:** 12 lines in 7 TCDS · **Effort:** S
+
 12 lines in 7 EASA TCDS (whole-corpus run, 2026-11-13, by regex), e.g.
 EASA.IM.A.042 Issue 9 A.II.4 "Certification Basis: As defined in CRI A-01,
 latest Issue, and below". They are typed `regulation` with no references, so
@@ -345,6 +499,8 @@ that isn't published and add nothing the lines below don't state.
 regulation lines.
 
 ### ETCDS-16. A330 lines cite all of CS-25
+
+**Importance:** high · **Scope:** A330 (2 models), 6 more models, C-295 · **Effort:** M
 
 Found on 2026-11-08 by reading a sample of aircraft references against the TCDS
 PDFs. EASA.A.004 Issue 70 (A330), 2 models:
