@@ -368,6 +368,32 @@ class TestSectionHeadings:
             assert [p.section for p in got if p.heading] == [one, two]
             assert [p.path for p in got if p.path] == [f"{one}(a)", f"{two}(a)"]
 
+    def test_outline_top_level_counting_in_tens(self) -> None:
+        # CS-25 App. S: S25.1, S25.10, S25.20. Only at the top level: deeper
+        # down a tens jump is text (`A36.3.9.2 through A36.3.9.10`).
+        text = "S25.1 General\n(a) A.\nS25.10 Cabin\n(a) B.\nS25.20 Exits\n(a) C."
+        got = parse_paragraphs(text).paragraphs
+        assert [p.section for p in got if p.heading] == ["S25.1", "S25.10", "S25.20"]
+        assert [p.path for p in got if p.path] == [
+            "S25.1(a)",
+            "S25.10(a)",
+            "S25.20(a)",
+        ]
+        got = parse_paragraphs("Section A36.3 M\nA36.3.1 G.\nA36.3.10 T.").paragraphs
+        assert [p.section for p in got if p.heading] == ["A36.3", "A36.3.1"]
+        got = parse_paragraphs("S25.1 General\n(a) A.\nS25.30 Skip").paragraphs
+        assert [p.section for p in got if p.heading] == ["S25.1"]
+
+    def test_outline_top_level_counting_in_odd_numbers(self) -> None:
+        # CS-23 App. A: A23.1, A23.3, A23.5, as CS sections are numbered. An
+        # even number can't follow by two, nor can a deeper level.
+        text = "A23.1 General\n(a) A.\nA23.3 Symbols\n(a) B.\nA23.5 More\n(a) C."
+        got = parse_paragraphs(text).paragraphs
+        assert [p.section for p in got if p.heading] == ["A23.1", "A23.3", "A23.5"]
+        for text in ("A23.1 G\nA23.2 H\nA23.4 J", "A23.1 G\nA23.1.1 H\nA23.1.3 J"):
+            got = parse_paragraphs(text).paragraphs
+            assert len([p for p in got if p.heading]) == 2
+
     def test_lettered_parts_group_sections(self) -> None:
         # 14 CFR 36 App. F (eCFR small capitals) and App. J (`Part B - …`).
         text = (

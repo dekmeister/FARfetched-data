@@ -55,11 +55,20 @@ The CS29-11 PDF prints `III. Trim` and then `(a) General. The helicopter must
 possess positive static longitudinal control force stability` with no
 `IV. Static longitudinal stability` line (CS29-0/1 and the FAA text have it,
 and the text itself cites "IV (b) to (f)"). Roman headings must run in order,
-so this version stays one flat line (`flat-failed`). Found fixing GitHub #17.
+so `V.` to `IX.` aren't read either: since v20 Parts I and II lay out and
+III-IX are one 9,586-character line (`section-flat III`). CS29-12 also lacks
+the line. Found fixing GitHub #17; confirmed on the CS29-11 page image (p. 33)
+on 2026-12-06 (TEXT-19 reader), which found no other extraction error in
+III-IX.
 
-**To close:** a `replace_text` override restoring the heading, with evidence
-from CS29-1 and the cross-references (needs the developer's call: it adds
-words the Amdt 11 PDF lacks).
+**To close:** decide whether to add words the Amdt 11 PDF lacks. If yes, this
+row (tested 2026-12-06: III-IX then lay out, with no `section-flat`):
+`easa/cs-29/B29.json CS29-11 replace_text` find `type. (a) General. The
+helicopter must possess`, replace `type. IV. Static longitudinal stability
+(a) General. The helicopter must possess`, evidence CS29-1.pdf App. B
+(`III. Trim. … appropriate to the type.` then `IV. Static longitudinal
+stability` then `(a) General. …`) and the CS29-11 cross-references; the same
+for CS29-12 once it's checked. If no, accept the flat III-IX.
 
 ### EASA-8. CS 25.773 at Amdt 16 is `TEXT MISSING`
 
@@ -276,6 +285,22 @@ section's words into them, found by the TEXT-5/6 source check (2026-11-14):
 
 **To close:** fix the column order and the heading match in extract;
 re-stage and check the three versions against their pages.
+
+### EASA-31. Text past an appendix's last section stays in that section
+
+Found reading CS-23 A23 and CS-25 S25 against their PDFs (TEXT-19,
+2026-12-06):
+
+- A23@CS23-0: Tables 1 and 2 and Figures A1-A7 (their captions and notes)
+  follow A23.13 with no heading, so the A23.13(d) line runs on into them.
+- S25@CS25-27: the AMC book's running header and title leak onto the end of
+  S25.60 (`… CS 25.795(b), (c) and (d). GENERAL ACCEPTABLE MEANS OF
+  COMPLIANCE (AMC) GENERAL ACCEPTABLE MEANS OF COMPLIANCE (AMC)`, p. 1283).
+  CS25-19 and CS25-21 are clean.
+
+**To close:** end S25 at `[Amdt 25/21]` in extract (or a `replace_text`
+row); decide how A23's trailing tables and figures are laid out (their own
+top-level lines).
 
 ### EASA-27. CS 27.561: paragraph (c) glued to (b)(3)(v), one version only
 

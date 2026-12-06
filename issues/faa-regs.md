@@ -286,6 +286,20 @@ GitHub #24.
 
 ## Groupings
 
+### FAA-36. H36.113 at 36-25/30 keeps the paragraph its amendment replaced
+
+The DRS copy of H36.113 at Amdt 36-25 (D6760A267C7B4A6D86256EC40068ECD7)
+prints the new `[(iii) The temperature and relative humidity measured at 33
+feet (10 meters) above the ground …]` in change brackets and then the old,
+unbracketed `(iii) The temperature and relative humidity measured at aircraft
+altitude …`. DRS 36-31 and eCFR carry only the 33-foot `(iii)`. 36-30 reuses
+the 36-25 text. A `no_break` row (TEXT-19, 2026-12-06) keeps the second
+`(iii)` in the first one's line, faithful to DRS.
+
+**To close:** check the Federal Register (69 FR 31234) and, if it confirms
+that the second `(iii)` was replaced, a `replace_text` row removing it at
+36-25 and 36-30 in place of the `no_break` rows.
+
 ### FAA-31. FAA `grouping_at_time` is the present-day DRS label
 
 DRS stamps today's `Subpart/Appendix` label on every historical version of a

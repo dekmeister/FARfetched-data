@@ -130,7 +130,7 @@ class HeadingRun:
         if rest == num or not re.fullmatch(dot + r"\d+(?:\.\d+)*", rest):
             return None
         numbers = tuple(int(x) for x in rest.lstrip(".").split("."))
-        if not _next(self.outline, numbers):
+        if not _next(self.outline, numbers, skips=True):
             return None
         self._place(self.prefix, numbers)
         return num
@@ -169,15 +169,28 @@ def contents_line(lines: list[str]) -> bool:
     )
 
 
-def _next(last: tuple[int, ...], new: tuple[int, ...]) -> bool:
+def _next(last: tuple[int, ...], new: tuple[int, ...], skips: bool = False) -> bool:
     """Does outline number `new` follow `last`: its first child, or the next
-    sibling of it or of one of its ancestors? `()` is before 1."""
+    sibling of it or of one of its ancestors? `()` is before 1. With `skips`
+    (bare outline numbers, not `Section K1`), an outline's top level may also
+    count in odd numbers, as CS and CFR sections do (CS-23
+    App. A: `A23.1`, `A23.3`, `A23.5`), or in tens: after `X.1` or a multiple
+    of ten, the next multiple of ten (CS-25 App. S: `S25.1`, `S25.10`,
+    `S25.20`). Not deeper down, where `A36.3.9.2 through A36.3.9.10` is a
+    cross-reference."""
     if new == (*last, 1):
         return True
     k = len(new)
-    return (
-        1 <= k <= len(last) and new[:-1] == last[: k - 1] and new[-1] == last[k - 1] + 1
-    )
+    if not (1 <= k <= len(last) and new[:-1] == last[: k - 1]):
+        return False
+    was, now = last[k - 1], new[-1]
+    if now == was + 1:
+        return True
+    if k > 1 or not skips:
+        return False
+    odd = was % 2 == 1 and now == was + 2
+    tens = (was == 1 or was % 10 == 0) and now == (was // 10 + 1) * 10
+    return odd or tens
 
 
 def _to_roman(n: int) -> str:

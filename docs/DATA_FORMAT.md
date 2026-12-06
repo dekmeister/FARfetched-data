@@ -286,7 +286,11 @@ Rules for a structured (multi-line) text, enforced by `build.py`:
    (STANAG 4671 App. K). An outline number counts only as the next one in its
    outline, under one prefix (`K`, `A36`, `N25`): the first child of the last
    number read (`A36.2.2` → `A36.2.2.1`), or the next sibling of it or of one
-   of its ancestors (`A36.2.3`, `A36.3`). A `Sec.`/`Section` heading or a
+   of its ancestors (`A36.2.3`, `A36.3`). The outline's top level may also
+   count in odd numbers, as CS and CFR sections do (CS-23 App. A: `A23.1`,
+   `A23.3`, `A23.5`), or in tens: after `….1` or a multiple of ten, the next
+   multiple of ten (CS-25 App. S: `S25.1`, `S25.10`, `S25.20`). Deeper down
+   it may not (`A36.3.9.2 through A36.3.9.10` is a cross-reference). A `Sec.`/`Section` heading or a
    `Section K6` heading sets the place in the outline, so `Section A36.2` is
    followed by `A36.2.1`. With no heading read yet the first outline number
    must be `….1` (`N25.1`). Each heading is a section of its own: `K6.1(d)`,
