@@ -5,7 +5,12 @@ with these names, so the two can never disagree. tests/test_tools_api.py
 pins them; don't rename or drop one without changing tools/ too.
 """
 
-from certbuild.text.labels import SECTION_HEADING_RE, HeadingRun, label_values
+from certbuild.text.labels import (
+    SECTION_HEADING_RE,
+    HeadingRun,
+    heading_number,
+    label_values,
+)
 from certbuild.text.markup import (
     FIGURE_MARK,
     FIGURE_RE,
@@ -38,6 +43,7 @@ __all__ = [
     "FIGURE_RE",
     "FORMULA_MARK",
     "HeadingRun",
+    "heading_number",
     "Paragraph",
     "ParsedText",
     "SECTION_HEADING_RE",

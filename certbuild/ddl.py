@@ -9,7 +9,7 @@ from __future__ import annotations
 
 
 # Bump on every change to the SQLite contract. Consumers require an exact match.
-SCHEMA_VERSION = 19
+SCHEMA_VERSION = 20
 
 
 SCHEMA_SQL = """
@@ -154,6 +154,10 @@ CREATE TABLE provision_paragraphs (
     path                 TEXT,
     section              TEXT,
     heading              INTEGER NOT NULL CHECK (heading IN (0, 1)),
+    -- A heading row's level (rule 7): 1 for a Part or roman heading; a
+    -- section's depth in its outline ('A36.2' 1, 'A36.2.2.1' 3), one more in
+    -- a text with Parts. NULL on every other row.
+    heading_level        INTEGER CHECK (heading_level >= 1),
     -- 'table': one line of a table block (its open line, a row, or its close
     -- line), with the markup kept in `text` (docs/DATA_FORMAT.md §Tables).
     -- 'formula': a display formula line, `$$ … $$` kept in `text`
@@ -170,6 +174,7 @@ CREATE TABLE provision_paragraphs (
     -- A heading row opens a section: top level, unlabelled, naming it.
     CHECK (heading = 0 OR (depth = 0 AND label IS NULL AND section IS NOT NULL)),
     CHECK (kind = 'text' OR (label IS NULL AND heading = 0)),
+    CHECK ((heading = 1) = (heading_level IS NOT NULL)),
     CHECK ((kind = 'figure') = (figure_id IS NOT NULL)),
     -- Inside a section, paths carry the section number: 'G23.3(a)(1)'.
     CHECK (path IS NULL OR section IS NULL

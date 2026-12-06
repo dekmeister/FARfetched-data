@@ -20,6 +20,7 @@ TEXT_API = {
     "FIGURE_RE",
     "FORMULA_MARK",
     "HeadingRun",
+    "heading_number",
     "SECTION_HEADING_RE",
     "TABLE_CLOSE",
     "TABLE_OPEN",

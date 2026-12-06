@@ -15,6 +15,7 @@ from certbuild.text.labels import (
     LABEL_GROUP_RE,
     LABEL_TOKEN_RE,
     HeadingRun,
+    contents_line,
     label_values,
 )
 from certbuild.text.markup import (
@@ -55,6 +56,7 @@ class Paragraph:
     text: str  # '' for a label-only block
     section: str | None = None  # 'F23.2' under a section heading, else None
     heading: bool = False  # the block is the section heading itself
+    level: int = 0  # a heading's level (HeadingRun.level); 0 on other blocks
     kind: str = "text"  # 'table' for a line of a table block; 'formula'; 'figure'
 
 
@@ -141,6 +143,8 @@ def parse_paragraphs(text: str) -> ParsedText:
     if len(lines) == 1:
         return _flat(*lines[0])
     parser = _Parser()
+    if contents_line([raw for _, raw in lines]):
+        parser.contents = lines[0][0]
     for n, raw in lines:
         parser.line(n, raw)
     return parser.finish()
@@ -212,6 +216,7 @@ class _Parser:
         self.sections: set[str] = set()
         self.headings = HeadingRun()  # which section headings may come next
         self.table: _Table | None = None
+        self.contents = 0  # the line number of a list of contents (rule 7)
 
     def line(self, n: int, raw: str) -> None:
         content = raw.lstrip(" ")
@@ -236,7 +241,7 @@ class _Parser:
             self._table_line(n, content, indent, opening)
         elif TABLE_TOKEN_RE.search(content) or is_table_row(content):
             raise TextFormatError(n, "table markup outside a table block")
-        elif not self._heading(n, content, indent):
+        elif n == self.contents or not self._heading(n, content, indent):
             self._item(n, content, indent, formula)
 
     def finish(self) -> ParsedText:
@@ -309,6 +314,8 @@ class _Parser:
         """Rule 7: a section heading closes every open level. Return whether
         the line is one."""
         h = SECTION_HEADING_RE.match(content)
+        if h and indent and _unindented_only(h):
+            return False
         found = self.headings.take(h) if h else None
         if found is None:
             return False
@@ -319,7 +326,10 @@ class _Parser:
             raise TextFormatError(n, f"section {found} repeats")
         self.sections.add(found)
         self.stack = []
-        self.out.append(Paragraph(len(self.out), 0, None, None, content, found, True))
+        level = self.headings.level
+        self.out.append(
+            Paragraph(len(self.out), 0, None, None, content, found, True, level=level)
+        )
         return True
 
     def _item(self, n: int, content: str, indent: int, formula: bool) -> None:
@@ -356,6 +366,17 @@ class _Parser:
                     self.section,
                 )
             )
+
+
+def _unindented_only(h: re.Match[str]) -> bool:
+    """The heading forms that are headings only on an unindented line: an
+    indented line in these forms is text, not a misplaced heading (schema
+    v20: `Section B36.1`, bare outline numbers `A36.2.1`, lettered Parts)."""
+    return bool(
+        (h.group("sec") and h.group(0).startswith("Section"))
+        or h.group("num")
+        or h.group("plet")
+    )
 
 
 def paragraph_ref_paths(qualifier: str, paths: set[str]) -> list[str] | None:

@@ -88,6 +88,18 @@ class TestContract:
                     (pv,),
                 )
 
+    def test_db_rejects_heading_level_off_a_heading(self, db: Path) -> None:
+        with sqlite3.connect(db) as conn:
+            (pv,) = conn.execute("SELECT id FROM provision_versions").fetchone()
+            for heading, level in ((0, 1), (1, None)):
+                with pytest.raises(sqlite3.IntegrityError):
+                    conn.execute(
+                        "INSERT INTO provision_paragraphs (provision_version_id, "
+                        "seq, depth, section, heading, heading_level, kind, text) "
+                        "VALUES (?, 99, 0, 'A1', ?, ?, 'text', 'x')",
+                        (pv, heading, level),
+                    )
+
     def test_db_rejects_figure_key_not_from_sha(self, db: Path) -> None:
         with sqlite3.connect(db) as conn:
             (doc,) = conn.execute("SELECT id FROM documents").fetchone()

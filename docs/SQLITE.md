@@ -91,13 +91,15 @@ version of another provision.
 `depth` (0 = top level, otherwise the number of labels in `path`), `label`
 (verbatim, e.g. `(ii)` or `[(4)`; NULL when unlabelled), `path` (e.g.
 `(a)(1)(ii)`; for an unlabelled block, its enclosing item's path; NULL at top
-level), `section` and `heading`, and `text` (`''` for a label-only block such
+level), `section`, `heading` and `heading_level`, and `text` (`''` for a label-only block such
 as `(c)` in `(c)(1)`). In a text with section headings (rule 7 of the text
 format), `section` is the section a block belongs to (`F23.2`, `IV`, `K6.1`; NULL before
 the first heading and in texts without one), `heading` is 1 on the heading
 block itself (top level, unlabelled), and every path starts with the section
 (`F23.2(b)(1)`), so paths stay unique within the version. CHECKs enforce
-both.
+both. `heading_level` (v20) is the heading's level for display, set on heading
+rows only (a CHECK): 1 for a Part or roman heading, a section's depth in its
+outline (`A36.2` 1, `A36.2.2.1` 3), one more in a text with Parts.
 `kind` is `table` for each line of a table block (rule 8: its `{|` open
 line, each row, its `|}` close line), with the markup kept in `text`, and
 `text` otherwise. Table rows are unlabelled and carry the path of the item

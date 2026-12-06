@@ -310,6 +310,90 @@ class TestSectionHeadings:
             got = parse_paragraphs(f"Section K1 General\n(a) A.\n{line}").paragraphs
             assert [p.section for p in got if p.heading] == ["K1"], line
 
+    def test_ecfr_section_headings_after_a_list_of_contents(self) -> None:
+        # 14 CFR 36 App. B (eCFR): `Section B36.n` like `Sec.`, any new number.
+        text = (
+            "Sec. B36.1 Noise. B36.3 Points.\nSection B36.1 Noise\n(a) A.\n"
+            "Section B36.3 Points\nThe points are:\n(a) B.\n  (1) C."
+        )
+        got = parse_paragraphs(text).paragraphs
+        assert [(p.section, p.level) for p in got if p.heading] == [
+            ("B36.1", 1),
+            ("B36.3", 1),
+        ]
+        assert [p.path for p in got if p.path] == [
+            "B36.1(a)",
+            "B36.3(a)",
+            "B36.3(a)(1)",
+        ]
+        assert got[0].section is None and got[0].level == 0
+
+    def test_numbered_outline_under_a_section(self) -> None:
+        # 14 CFR 36 App. A: A36.2 → A36.2.1 → A36.2.1.1 → A36.2.2 → A36.3,
+        # each a section of its own (the appendix cites `A36.2.2.2(c)`).
+        text = (
+            "Section A36.2 Conditions\nA36.2.1 General.\n"
+            "A36.2.1.1 This section applies.\n(a) No rain;\n  (1) Measured.\n"
+            "A36.2.2 Test environment.\nA36.2.2.1 Flat terrain.\n"
+            "Section A36.3 Measurement\nA36.3.1 Definitions."
+        )
+        got = parse_paragraphs(text).paragraphs
+        assert [(p.section, p.level) for p in got if p.heading] == [
+            ("A36.2", 1),
+            ("A36.2.1", 2),
+            ("A36.2.1.1", 3),
+            ("A36.2.2", 2),
+            ("A36.2.2.1", 3),
+            ("A36.3", 1),
+            ("A36.3.1", 2),
+        ]
+        assert [p.path for p in got if p.path] == ["A36.2.1.1(a)", "A36.2.1.1(a)(1)"]
+
+    def test_outline_number_out_of_its_run_is_text(self) -> None:
+        # Not the next number (a skip, a cross-reference to an earlier one,
+        # another prefix), or a first number that isn't .1.
+        for line in ("A36.2.3 Skipped.", "A36.1.1 Earlier.", "B36.2.2 Other."):
+            got = parse_paragraphs(
+                f"Section A36.2 C\nA36.2.1 General.\n{line}"
+            ).paragraphs
+            assert [p.section for p in got if p.heading] == ["A36.2", "A36.2.1"]
+        got = parse_paragraphs("(a) A.\nN25.2 Second.").paragraphs
+        assert not any(p.heading for p in got)
+
+    def test_bare_outline_sections(self) -> None:
+        # CS-25 App. N (`N25.1 General`) and STANAG 4671 App. K (`K.1 …`).
+        for one, two in (("N25.1", "N25.2"), ("K.1", "K.2")):
+            text = f"{one} General\n(a) A.\n{two} Next\n(a) B."
+            got = parse_paragraphs(text).paragraphs
+            assert [p.section for p in got if p.heading] == [one, two]
+            assert [p.path for p in got if p.path] == [f"{one}(a)", f"{two}(a)"]
+
+    def test_lettered_parts_group_sections(self) -> None:
+        # 14 CFR 36 App. F (eCFR small capitals) and App. J (`Part B - …`).
+        text = (
+            "part a - general Sec. F36.1 Scope. part b - noise F36.101 General.\n"
+            "part a - general\nSection F36.1 Scope.\n(a) A.\n"
+            "Part B - Noise Measurement\nSec. F36.101 General.\n(a) B."
+        )
+        got = parse_paragraphs(text).paragraphs
+        assert [(p.section, p.level) for p in got if p.heading] == [
+            ("A", 1),
+            ("F36.1", 2),
+            ("B", 1),
+            ("F36.101", 2),
+        ]
+        assert [p.path for p in got if p.path] == ["F36.1(a)", "F36.101(a)"]
+        assert got[0].section is None  # the list of contents, plain text
+
+    def test_roman_with_a_dash_and_capital_part(self) -> None:
+        # 14 CFR 25 App. E `I - Limited …`; App. O `PART II - AIRFRAME …`.
+        got = parse_paragraphs("I - Limited\n(a) A.\nII - Other\n(a) B.").paragraphs
+        assert [p.section for p in got if p.heading] == ["I", "II"]
+        caps = parse_paragraphs(
+            "Part I—Meteorology\n(a) A.\nPART II - AIRFRAME\n(a) B."
+        )
+        assert [p.section for p in caps.paragraphs if p.heading] == ["I", "II"]
+
     def test_indented_heading_fails(self) -> None:
         assert "must not be indented" in error("(a) A.\n  Sec. A23.1 General.")
 

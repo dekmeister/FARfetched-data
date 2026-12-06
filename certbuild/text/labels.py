@@ -21,20 +21,30 @@ from dataclasses import dataclass
 LABEL_GROUP_RE = re.compile(r"(\[ ?)?((?:\([A-Za-z0-9]{1,5}\))+)(?= |$)")
 LABEL_TOKEN_RE = re.compile(r"\(([A-Za-z0-9]{1,5})\)")
 # A section heading inside a provision text (rule 7). Labels restart under it.
-# - `sec`: an appendix assembled from its sections (`Sec. F23.2 Part II--…`).
-# - `rom`: roman numerals (`IV. Static longitudinal stability`).
+# - `sec`: an appendix section number after `Sec.` or `Section`
+#   (`Sec. F23.2 Part II--…`, eCFR's `Section B36.4 Test …`): any new number.
+# - `rom`: roman numerals (`IV. Static longitudinal stability`, and with a
+#   spaced dash, 14 CFR 25 App. E's `I - Limited Weight Credit …`).
 # - `part`: roman Parts (`Part II - Flammability …`, `Part V. Test …`,
-#   `Part I—Meteorology`): 14 CFR 25 and CS-25 Appendices F and O.
-# - `lsec` / `lsub`: lettered sections and their numbered subsections
-#   (`Section K6 Noise …`, `K6.1 General …`): 14 CFR 36 Appendix K.
+#   `Part I—Meteorology`, `PART II - AIRFRAME …`): 14 CFR 25 and CS-25
+#   Appendices F and O. They share the roman run.
+# - `plet`: lettered Parts (`Part B - Noise Measurement …`, and eCFR's small
+#   capitals `part a - general`): 14 CFR 36 Appendices F to J. Their own run.
+# - `lsec`: lettered sections (`Section K6 Noise …`): 14 CFR 36 Appendix K.
+# - `num`: a numbered outline under the appendix's prefix: `K6.1 General`
+#   under K6, `A36.2.2.1 Locations …` under A36.2.2 (14 CFR 36 App. A),
+#   `N25.1 General` (CS-25 App. N), `K.1 Introduction` (STANAG 4671 App. K).
 # All but `sec` count only where they continue their run (`HeadingRun`).
 SECTION_HEADING_RE = re.compile(
-    r"Sec\. (?P<sec>[A-Z]\d+\.\d+[a-z]?)(?= |$)"
-    r"|(?P<rom>[IVX]{1,6})\. (?=[A-Z])"
-    r"|Part (?P<part>[IVX]{1,6})(?: ?[-–—] ?|\. )(?=[A-Z])"
+    r"(?:Sec\.|Section) (?P<sec>[A-Z]\d+\.\d+[a-z]?)(?= |$)"
+    r"|(?P<rom>[IVX]{1,6})(?:\.| [-–—]) (?=[A-Z])"
+    r"|(?:Part|PART) (?P<part>[IVX]{1,6})(?: ?[-–—] ?|\. )(?=[A-Z])"
+    r"|(?:Part|PART|part) (?P<plet>[A-Za-z])(?: ?[-–—] ?|\. )(?=[A-Za-z])"
     r"|Section (?P<lsec>[A-Z]\d{1,2})(?= [A-Z]|$)"
-    r"|(?P<lsub>[A-Z]\d{1,2}\.\d{1,2})(?= [A-Z\[]|$)"
+    r"|(?P<num>[A-Z](?:\d{1,3})?\.\d{1,3}(?:\.\d{1,3})*)\.?(?= [A-Z\[\"“]|$)"
 )
+
+
 _ROMAN_DIGITS = {"i": 1, "v": 5, "x": 10}
 # Lower to upper bound of roman labels: i..xxxix. `l`, `c`, `d`, `m` are
 # letters, never numerals.
@@ -59,39 +69,115 @@ def _roman_value(token: str) -> int | None:
 class HeadingRun:
     """The section headings read so far in one text (rule 7).
 
-    A heading other than `Sec. X.N` counts only as the next one of its run, so
-    the same words elsewhere stay ordinary text: roman numerals (`I.` or
-    `Part I`) go I, II, III, ...; lettered sections K1, K2, ... (one letter);
-    subsections K6.1, K6.2, ... only under section K6."""
+    A heading other than `Sec. X.N` / `Section X.N` counts only as the next
+    one of its run, so the same words elsewhere stay ordinary text: roman
+    numerals (`I.` or `Part I`) go I, II, III, ...; lettered Parts A, B, C,
+    ...; an outline number is the first child of the last one (`A36.2.2` →
+    `A36.2.2.1`) or the next sibling of it or of one of its ancestors
+    (`A36.2.3`, `A36.3`), under one prefix (`A36`, `K`, `N25`). A
+    `Sec.`/`Section X.N` or `Section K6` heading sets the outline's place, so
+    the numbers under it follow on (`Section A36.2` → `A36.2.1`).
+
+    `level` is the heading level of the heading last taken: 1 for a Part or a
+    roman heading; for a section, its depth in the outline (`A36.2` 1,
+    `A36.2.2.1` 3), one more when the text has Parts."""
 
     roman: int = 0  # the last roman numeral read (I = 1)
-    letter: str = ""  # the lettered sections' letter, once one is read
-    number: int = 0  # the last lettered section read (K6 = 6)
-    sub: int = 0  # the last subsection read under it (K6.2 = 2)
+    part_letter: int = 0  # the last lettered Part read (A = 1)
+    parts: bool = False  # a Part heading has been read
+    prefix: str = ""  # the outline's prefix, once one is read ('A36', 'K')
+    outline: tuple[int, ...] = ()  # the last outline number read
+    level: int = 0
 
     def take(self, m: re.Match[str]) -> str | None:
         """The section number heading match `m` names if it continues its
         run, and record it; None if it doesn't (the line is text)."""
-        if m.group("sec"):
-            return str(m.group("sec"))
+        if sec := m.group("sec"):
+            prefix, _, n = sec.rpartition(".")
+            self._place(prefix, (int(re.sub(r"\D", "", n)),))
+            return str(sec)
         rom = m.group("rom") or m.group("part")
         if rom:
             if _roman_value(rom) != self.roman + 1:
                 return None
             self.roman += 1
+            self.parts = self.parts or bool(m.group("part"))
+            self.level = 1
             return str(rom)
-        if lsec := m.group("lsec"):
-            letter, number = lsec[0], int(lsec[1:])
-            if number != self.number + 1 or self.letter not in ("", letter):
+        if plet := m.group("plet"):
+            value = ord(plet.upper()) - ord("A") + 1
+            if value != self.part_letter + 1:
                 return None
-            self.letter, self.number, self.sub = letter, number, 0
+            self.part_letter, self.parts, self.level = value, True, 1
+            return plet.upper()
+        if lsec := m.group("lsec"):
+            letter, number = lsec[0], (int(lsec[1:]),)
+            if self.prefix not in ("", letter) or not _next(self.outline, number):
+                return None
+            self._place(letter, number)
             return str(lsec)
-        lsub = str(m.group("lsub"))
-        head, sub = lsub.split(".")
-        if head != f"{self.letter}{self.number}" or int(sub) != self.sub + 1:
+        return self._take_number(str(m.group("num")))
+
+    def _take_number(self, num: str) -> str | None:
+        if not self.prefix:
+            prefix, _, n = num.rpartition(".")
+            if n != "1" or not re.fullmatch(r"[A-Z]\d{0,3}", prefix):
+                return None
+            self._place(prefix, (1,))
+            return num
+        rest = num.removeprefix(self.prefix)
+        dot = r"\." if self.prefix[-1].isdigit() else r"\.?"
+        if rest == num or not re.fullmatch(dot + r"\d+(?:\.\d+)*", rest):
             return None
-        self.sub = int(sub)
-        return lsub
+        numbers = tuple(int(x) for x in rest.lstrip(".").split("."))
+        if not _next(self.outline, numbers):
+            return None
+        self._place(self.prefix, numbers)
+        return num
+
+    def _place(self, prefix: str, numbers: tuple[int, ...]) -> None:
+        self.prefix, self.outline = prefix, numbers
+        self.level = len(numbers) + (1 if self.parts else 0)
+
+
+def heading_number(m: re.Match[str]) -> str:
+    """The number heading match `m` names, whatever its run: `B36.1` for
+    `Sec. B36.1` and `Section B36.1` alike, `Part A` for `part a -`."""
+    if plet := m.group("plet"):
+        return f"Part {plet.upper()}"
+    for name in ("sec", "rom", "part", "lsec", "num"):
+        if value := m.group(name):
+            return str(value)
+    raise AssertionError("a heading match names no number")
+
+
+def contents_line(lines: list[str]) -> bool:
+    """Is the first of these lines a list of contents (rule 7)? It is when
+    it opens like a heading and the next line opens with a heading of the
+    same number: 14 CFR 36 Appendices A, B and F to J print their contents
+    first (`Sec. A36.1 Introduction. A36.2 …`, then `Section A36.1
+    Introduction`; `part a - general Sec. F36.1 Scope. part b - …`, then
+    `part a - general`)."""
+    if len(lines) < 2:
+        return False
+    first = SECTION_HEADING_RE.match(lines[0])
+    second = SECTION_HEADING_RE.match(lines[1])
+    return (
+        first is not None
+        and second is not None
+        and heading_number(first) == heading_number(second)
+    )
+
+
+def _next(last: tuple[int, ...], new: tuple[int, ...]) -> bool:
+    """Does outline number `new` follow `last`: its first child, or the next
+    sibling of it or of one of its ancestors? `()` is before 1."""
+    if new == (*last, 1):
+        return True
+    k = len(new)
+    return (
+        1 <= k <= len(last) and new[:-1] == last[: k - 1] and new[-1] == last[k - 1] + 1
+    )
 
 
 def _to_roman(n: int) -> str:

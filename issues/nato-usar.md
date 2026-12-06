@@ -88,3 +88,15 @@ the next sibling label) finds only this provision. Audit F-20261112-12.
 **To close:** keep a break before a whole source line that ends in `:` after
 a sentence end and before a sibling label (extractor and structure rule), or
 accept it for one provision.
+
+### NATO-8. Long appendices have no paragraph breaks within sections
+
+STANAG 4671 Ed. B App. K (and other guidance appendices) now split at their
+`K.1`…`K.8` headings (rule 7, v20, 2026-12-06), but each section is still one
+line of up to ~5000 characters: the text has no labels inside a section and
+the extracted text keeps no paragraph breaks (`source_breaks` keeps only
+breaks before a labelled line). Same for Ed. 1 App. G.
+
+**To close:** let the NATO extractor keep unlabelled paragraph starts from PDF
+geometry (indent / vertical gap) as source breaks, and extend
+`source_breaks` to take them as unlabelled lines.

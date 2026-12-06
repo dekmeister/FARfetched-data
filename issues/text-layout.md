@@ -22,10 +22,13 @@ The layout is checked against the source with
 refs to them are unverifiable. By cause:
 
 - **Appendix parts or sections that restart `(a)` with no `Sec.` heading
-  (39).** FAA E25, F25, O25, B36, H36@36-14/24, K36; EASA A23, J23, C25 x4,
-  F25 x9, H25 x8, N25 x3, Q25 x3, S25 x3. No override row can lay these out:
-  the segmenter needs a rule like the `Sec.` heading rule (STRUCTURE.md
-  §Section headings) for part/section headings such as `Part II` or `(II)`.
+  (39).** Rule 7 now covers them: `Part II` headings (v19) and, in v20
+  (2026-12-06, restaged for FAA/CAR/DoD/NATO, not promoted), `Section X.N`,
+  lettered Parts, numbered outlines (`A36.2.2.1`, `N25.1`, `K.1`), lists of
+  contents and a per-section flat fallback (`section-flat`, TEXT-19). FAA
+  B36, H36@36-25/30 and EASA H25, N25, J23, E25 now lay out; recount after
+  the EASA re-stage and promotion. Still flat: CS-23 A23 (one heading only,
+  sequence break at (c)); Q25 (`(SAL) 25.1` headings, no rule).
 - **Owned elsewhere:** DOD-4 (18); TEXT-13, the source repeats a label (9:
   27.143 x2, 27.175, 36.1, 36.6, H36@36-25/30, 25.773@CS25-27, NATO AppG);
   EASA-21 (B29@CS29-11); CAR-1 (1@CAR3R-0); CAR-4 (233@CAR3R-0); EASA-26
@@ -76,8 +79,8 @@ source by `layout_vs_source`; readers decided the rest. What was left:
   (the other reading fails later; a one-label lookahead in `_read` would drop
   them); CAR `dropped-break` counts a break a forced row now keeps (11
   versions).
-- **Stacked paths** in A36 and K25 (`A36.1(g)(c)(e)(a)...`, `(c)(c)(e)(e)(i)`)
-  point at a structure problem in those appendices.
+- **Stacked paths** in K25 (`(c)(c)(e)(e)(i)`) point at a structure problem
+  in that appendix. A36's are gone with the v20 outline headings.
 
 **To close:** fix or accept each bullet; give one its own item when work
 starts.
@@ -116,6 +119,25 @@ CS-25/14 CFR 25.331 (c)(2)(i) has formula rows so far (GitHub #4). Left:
 - Flattened tables: EASA-17, CAR-4 and FAA-25.
 
 **To close:** formula rows for the listed provisions; then this item goes.
+
+### TEXT-19. Sections left flat inside a structured appendix
+
+A section whose labels break the sequence goes flat on its own
+(`section-flat <section>: <reason>` in the structure report); the rest of the
+appendix is structured. On 2026-12-06 (trial over the staged tree):
+
+- 14 CFR 36 H36.113 at 36-25/30: sequence break at (2).
+- 14 CFR 36 J36.109 at 36-31: the source prints `(v) A windscreen …` after
+  `(d)(2) [Reserved]` (DRS blocks 99-100), so `(e)` can't follow. The
+  section's longest line is now 8036 characters (1066 before, when its labels
+  were placed with a gap). A `break_before` row with a parent for `(v)`, or a
+  replace_text row if the source misprints `(v)` for `(3)`, after reading the
+  page.
+- CS-25 S25.1 (sequence break at (b)), CS-29 B29 Part III, STANAG 4671
+  Ed. 1 AppG G.3 (sequence break at (II)).
+
+**To close:** read each section against its source; a reviewed row, or
+accept.
 
 ### TEXT-12. Section opening words stay on the heading line
 

@@ -197,8 +197,8 @@ def _insert_paragraphs(
     certbuild.figures before any insert)."""
     conn.executemany(
         "INSERT INTO provision_paragraphs "
-        "(provision_version_id, seq, depth, label, path, section, heading, kind, "
-        "text, figure_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, "
+        "(provision_version_id, seq, depth, label, path, section, heading, "
+        "heading_level, kind, text, figure_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "
         "(SELECT id FROM figures WHERE document_id = ? AND figure_key = ?))",
         [
             (
@@ -209,6 +209,7 @@ def _insert_paragraphs(
                 p.path,
                 p.section,
                 int(p.heading),
+                p.level or None,
                 p.kind,
                 p.text,
                 doc_id,

@@ -245,9 +245,10 @@ Rules for a structured (multi-line) text, enforced by `build.py`:
    indented less than they are. With no such item they are top-level text.
 6. **Label gaps** (`(a)` then `(c)`, or a text starting at `(b)`) are allowed,
    because real regulations drop paragraphs, and counted in the build report.
-7. **Section headings.** A line starting `Sec. ` and an appendix section
-   number (`Sec. F23.2 Part II--Test Method …`: a capital letter, digits, a
-   dot, digits) is a section heading. It closes every open level, so labels
+7. **Section headings.** A line starting `Sec. ` or `Section ` and an
+   appendix section number (`Sec. F23.2 Part II--Test Method …`, eCFR's
+   `Section B36.4 Test noise …`: a capital letter, digits, a dot, digits) is
+   a section heading. It closes every open level, so labels
    restart under it, and every path after it starts with its number
    (`F23.2(b)(1)`). Lines before the first heading have no section. A heading
    must not be indented, and a section number may not repeat in one text.
@@ -271,19 +272,45 @@ Rules for a structured (multi-line) text, enforced by `build.py`:
    numeral (`I` first). The text need not open with one. Used by 14 CFR 25
    and CS-25 Appendices F and O, whose Parts restart their `(a)…` runs.
 
-   **Lettered sections.** An unindented line `Section K4 Noise Limits` (a
-   capital letter, then a number) is a heading for section `K4`, and
-   `K6.2 Takeoff Reference Procedure.` for subsection `K6.2`. Sections run
-   K1, K2, … with one letter. Subsections run K6.1, K6.2, … and count only
-   under section K6, ahead of the next section. Each is a section of its own:
-   `K6.1(d)`, which is how the regulation cites itself ("section K6.1(d) of
-   this appendix"). Either may end its line or be followed by a capital or `[`
-   (`K7.1 [Reserved]`). The text need not open with one (14 CFR 36
-   Appendix K opens with a list of its sections). Used by 14 CFR 36
-   Appendix K.
+   **Lettered Parts.** An unindented line `Part B - Noise Measurement …`
+   (eCFR prints small capitals: `part b - noise measurement`) is a heading
+   whose section number is the letter, upper case (`B`). Lettered Parts have
+   their own run, A, B, C, …. Used by 14 CFR 36 Appendices F to J, whose
+   sections (`Section F36.101`) follow under them.
 
-   Any other line in these forms (out of order, another letter, a subsection
-   under the wrong section) is ordinary text.
+   **Lettered sections and numbered outlines.** An unindented line
+   `Section K4 Noise Limits` (a capital letter, then a number) is a heading
+   for section `K4`. A bare outline number is a heading for that subsection:
+   `K6.2 Takeoff Reference Procedure.`, `A36.2.2.1 Locations for measuring
+   …` (14 CFR 36 App. A), `N25.1 General` (CS-25 App. N), `K.1 Introduction`
+   (STANAG 4671 App. K). An outline number counts only as the next one in its
+   outline, under one prefix (`K`, `A36`, `N25`): the first child of the last
+   number read (`A36.2.2` → `A36.2.2.1`), or the next sibling of it or of one
+   of its ancestors (`A36.2.3`, `A36.3`). A `Sec.`/`Section` heading or a
+   `Section K6` heading sets the place in the outline, so `Section A36.2` is
+   followed by `A36.2.1`. With no heading read yet the first outline number
+   must be `….1` (`N25.1`). Each heading is a section of its own: `K6.1(d)`,
+   which is how the regulation cites itself ("section K6.1(d) of this
+   appendix"). An outline number may end its line or be followed by a
+   capital, `[` or a quote (`K7.1 [Reserved]`). The text need not open with
+   one (14 CFR 36 Appendix K opens with a list of its sections).
+
+   Any other line in these forms (out of order, another letter, a number
+   outside the outline) is ordinary text. An indented line in the forms that
+   are new in schema v20 (`Section X.N`, a bare outline number, a lettered
+   Part) is ordinary text too, not a misplaced heading; an indented `Sec. `,
+   roman or `Part II` heading is still an error.
+
+   **A list of contents.** Where the first line opens like a heading and the
+   second line opens with a heading of the same number, the first line is a
+   list of contents (14 CFR 36 Appendices A, B and F to J: `Sec. A36.1
+   Introduction. A36.2 …`, then `Section A36.1 Introduction`). It is
+   ordinary text, so the heading it names isn't read twice.
+
+   **Heading levels.** Each heading has a level, for display: 1 for a Part or
+   roman heading; for a section heading, its depth in the outline (`A36.2`
+   1, `A36.2.2.1` 3), one more in a text that has Parts. It is stored in
+   `provision_paragraphs.heading_level` ([SQLITE](SQLITE.md)).
 
    ```
    Sec. F23.1 Part I--Acceptable Test Procedure …
