@@ -139,9 +139,10 @@ and fix the amendment cite.
 
 ### FAA-18. `TEXT MISSING` in Parts 25, 27 and 29
 
-**Importance:** medium · **Scope:** about 14 versions, 3 recoverable stubs · **Effort:** M
+**Importance:** medium · **Scope:** 12 versions · **Effort:** M
 
-No DRS document and the date predates eCFR point-in-time data:
+No DRS document and the date predates eCFR point-in-time data (the
+`text_missing` rows of `incomplete_faa_{25,27,29}.tsv`):
 
 - Part 25: §733@25-48, §1181@25-11, Appendix M25@25-125.
 - Part 27: §87@27-0, 27-14, 27-21 (height-velocity envelope).
@@ -149,13 +150,12 @@ No DRS document and the date predates eCFR point-in-time data:
 - Part 29 Appendix B29@29-39: the subsection set differs from DRS's listing
   (B29.8 exists only at 29-31).
 
-Part 27 §401, §403 and §413 @27-27 are also `TEXT MISSING`, but recoverable:
-DRS has two equivalent "Removed" stubs for each (`csv_duplicate`), so they
-should be `deleted` versions. Until then they look live after 27-27. The
-worklist now fetches a kept `csv_duplicate` row.
+The FR rule texts for these amendments are amendatory instructions, not
+the section text, so each gap needs the section reconstructed from the
+earlier text plus the FR instruction, or a printed CFR edition of the time.
 
-**To close:** re-run Part 27 `worklist`/`extract`/`emit`, review and promote
-the three stubs; the rest need another source.
+**To close:** a source for each version (an override with evidence), or a
+recorded decision that they stay `TEXT MISSING`.
 
 ### FAA-23. Part 36 gaps
 
