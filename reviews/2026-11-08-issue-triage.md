@@ -37,7 +37,7 @@ ROADMAP-12 are decisions and the app release. BUILD-13 to BUILD-17 (from the
 
 **Phases: none is done.** Phase 0 and Phase 1 are in progress. Phases 2, 3 and 4
 are not started in any way that meets their "Done when" test (TCDS-2 is closed,
-and the multi-model TCDS work in `2026-11-10-multi-model-tcds-proposal.md`
+and the multi-model TCDS work in (open items: [TCDS-23](../issues/faa-tcds.md))
 advances Phase 2, but no coverage target is agreed). Phase 5 is a backlog, so it
 never completes. Each phase heading below has its own status line from
 2026-11-10, **not refreshed**. Delete this file once every phase is done and
