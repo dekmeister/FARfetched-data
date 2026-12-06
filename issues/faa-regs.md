@@ -159,23 +159,33 @@ recorded decision that they stay `TEXT MISSING`.
 
 ### FAA-23. Part 36 gaps
 
-**Importance:** medium · **Scope:** 8 Part 36 versions · **Effort:** M
+**Importance:** low · **Scope:** 2 Part 36 versions, 1 decision, 1 layout · **Effort:** M
 
-Eight versions are `TEXT MISSING`, none recoverable from DRS:
+Appendices A and B @36-24/36-26 and J @36-25/36-30 now assemble from their
+DRS subsection documents (fixed 2026-12-07: assembly compared only listing
+entries under the first subsection's `Subpart/Appendix` label, and DRS
+relabels an appendix's subsections when it is renamed, e.g. "… Measurement
+and Evaluation …" from 36-24, "… 7,000 Pounds" from 36-25). Restaged, not
+promoted. Left:
 
-- §1583@36-18: no DRS document, pre-2017. The text is the 36-11 text with one
-  cross-reference changed ("§ 91.56" → "§ 91.815").
-- Appendices A and B @36-24 and @36-26: DRS holds no text for the 2002
-  rewrite.
-- Appendix J @36-25 and @36-30: DRS holds J36 subsections only at 36-20.
-- Appendix F @36-9: the CITA lists 36-9, DRS has no F36 text there. Not
-  checked in the FR (43 FR 8754, 1978).
+- §1583@36-18 and Appendix F @36-9 stay `TEXT MISSING`. Neither has a DRS
+  document and both predate eCFR. §1583@36-18 is the 36-11 text with
+  "§ 91.56" changed to "§ 91.815" (54 FR 34330). F36@36-9 has not been checked
+  in the FR (43 FR 8754, 1978). Neither FR issue is in `input/cache/`. No
+  override can fill a gap: `structure_version` skips `TEXT MISSING`, so
+  `text.tsv` rows never apply to it. Filling one needs an FR text source in
+  extract (or a reviewed "previous version plus amendatory change" action)
+  and a fetch.
+- A36@36-24 and 36-26 are staged flat (`flat-failed`: "section A36.9
+  repeats"). DRS's A36.9 body opens with an image and its own heading
+  "Section A36.9 Adjustment of airplane flight test results." after the
+  assembler's `Sec. A36.9 (…)` line. Fix it in the assembler or with a
+  reviewed row.
+- Appendix C before 2002 is not in the dataset. DRS subsections
+  C36.1..C36.9 (36-0..36-15) are extracted but never planned: eCFR has no
+  Appendix C, so the manifest has no C36 rows (24 of the 26 `orphan` files).
 
-Not in the dataset: Appendix C before 2002. DRS subsections C36.1..C36.9
-(36-0..36-15) are extracted but never planned, because eCFR has no Appendix
-C, so the manifest has no C36 rows (24 of the 26 `orphan` files).
-
-**To close:** FR text for each gap (an override with evidence), and a
+**To close:** an FR text source for the two gaps, the A36.9 layout, and a
 decision on whether pre-2002 Appendix C should be planned.
 
 ## Extraction
