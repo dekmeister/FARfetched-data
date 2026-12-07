@@ -27,14 +27,6 @@ against the source before acting. Delete this file when it is empty.
 - **Pre-existing seen:** F25 Part III (g)/(h) run-in, Part VI/VII headings, TABLE 1 caption, O25 captions (already ISSUES TEXT); F25 Kh/HRR formulas, J36 formulas (TEXT-11, FAA-30); CS25-6 figure placement and running header (EASA-14); clipped caption edges (EASA-33); NATO G.3 heading run-in (NATO-8); A36@36-24/26 run-together layout (FAA-23); duplicate figures: 39 near clusters, 0 exact, 17 spanning documents, the 8 sampled all the same drawing (PROC-20; regenerate with `figsimilar.py --staged tools/out/staged`).
 - **Check candidates:** inline `(g) Heading (1) ` mid-line; stray `Appendix X (continued`; `Figure N –`/`TABLE N.—` caption at a prose line end; manifest "amended" row whose text equals the previous version; V-speed without subscript in a table cell `\bV(2|FTO|REF)\b`; footnote mark before its value `\| \(\d\) V_\{`; `Part <roman> –` heading holding a sentence; DRS Symbol-font letters read as Latin; DRS `<u>&gt;</u>` read as `>`.
 
-### F-20261207-02 · blocker · formula · faa/36/A36.json 36-24, 36-26 (staged, held)
-
-Underlined `>` and `<` (≥ and ≤) lose the underline, so 4 noy-equation ranges in A36.4.7.3 and `for k > 4` in A36.3 state strict inequalities. Also dropped there with no figure line: the Step 2 slope-change condition and Step 6 average-slope equation (those two: TEXT-11).
-- Data: `SPL > SPL (a)`, `for k > 4`
-- Source: `SPL <u>&gt;</u> SPL(a)`, `k <u>&gt;</u> 4` (input/cache/drs/far_doc/AE1A3E0CC6AA263886256C5B006BFE26.json, A52D0B4651F5E70D86256C5B0067F6B2.json)
-- Suggested area: issues/faa-regs.md (FAA-)
-- Promotion: held back
-
 ### F-20261207-03 · major · wrong-revision · easa/cs-25/F25.json CS25-19 (staged, held)
 
 Version identical to CS25-18. The Amendment 19 preamble lists Appendix H and S, not F; the manifest row "amended / change_info" appears to come from cross-references to Appendix F in new text.
