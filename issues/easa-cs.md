@@ -305,6 +305,11 @@ E29@CS29-11/12) and 17 `suppress` plus 16 `replace_text` rows. Left:
   and digits, so where one PDF printed `°` and the next a raised `o`, the
   re-extract may remove spurious versions: check its `VERSIONS n → m` lines. 143@CS25-13..27 and N25 are no longer
   `table-flattened` (structure report, 2026-12-07).
+- **Also waiting for the re-extract (F-20261207-03, tools 065239a):** the
+  change-information manifest no longer takes a wrapped cross-reference
+  ("Appendix F, Part II as required by") for an appendix heading. The
+  re-stage drops F25@CS25-19, A25@CS25-4 and O25@CS25-17/-18, each a copy
+  of the version before (compare_stages 2026-12-08).
 - Header rows of a ruled grid are marked only when a top-row cell spans
   rows; shaded tables mark them by fill.
 
