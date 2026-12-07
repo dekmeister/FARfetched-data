@@ -27,14 +27,6 @@ against the source before acting. Delete this file when it is empty.
 - **Pre-existing seen:** F25 Part III (g)/(h) run-in, Part VI/VII headings, TABLE 1 caption, O25 captions (already ISSUES TEXT); F25 Kh/HRR formulas, J36 formulas (TEXT-11, FAA-30); CS25-6 figure placement and running header (EASA-14); clipped caption edges (EASA-33); NATO G.3 heading run-in (NATO-8); A36@36-24/26 run-together layout (FAA-23); duplicate figures: 39 near clusters, 0 exact, 17 spanning documents, the 8 sampled all the same drawing (PROC-20; regenerate with `figsimilar.py --staged tools/out/staged`).
 - **Check candidates:** inline `(g) Heading (1) ` mid-line; stray `Appendix X (continued`; `Figure N –`/`TABLE N.—` caption at a prose line end; manifest "amended" row whose text equals the previous version; V-speed without subscript in a table cell `\bV(2|FTO|REF)\b`; footnote mark before its value `\| \(\d\) V_\{`; `Part <roman> –` heading holding a sentence; DRS Symbol-font letters read as Latin; DRS `<u>&gt;</u>` read as `>`.
 
-### F-20261207-01 · blocker · formula · faa/36/A36.json 36-24, 36-26 (staged, held)
-
-Symbol-font Greek letters come through as Latin letters (63 font runs in A36.4, .6, .7, .9). Still so after the 21:27 re-stage; 36-31 is right.
-- Data: `where h(d) is listed in Table A36-4`, `a(i) is the attenuation coefficient`
-- Source: `η(δ)`, `α(i)` (`<font face="Symbol">`; input/cache/drs/far_doc/1E94F3336796A53B86256C5B006E2E3A.json)
-- Suggested area: issues/faa-regs.md (FAA-)
-- Promotion: held back
-
 ### F-20261207-02 · blocker · formula · faa/36/A36.json 36-24, 36-26 (staged, held)
 
 Underlined `>` and `<` (≥ and ≤) lose the underline, so 4 noy-equation ranges in A36.4.7.3 and `for k > 4` in A36.3 state strict inequalities. Also dropped there with no figure line: the Step 2 slope-change condition and Step 6 average-slope equation (those two: TEXT-11).
@@ -64,4 +56,3 @@ Line-wrap hyphens left inside words: `thermo-couples`, `igni-tion`, `Chromel- Al
 - Source: input/Regs/EASA/CS-25/CS25-18.pdf, Appendix F
 - Suggested area: issues/easa-cs.md (EASA-)
 - Promotion: held back
-
