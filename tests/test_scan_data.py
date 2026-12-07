@@ -62,6 +62,14 @@ CASES = [
         "dropped-symbol",
         "text",
         "FAA",
+        "(b) The gust load factors must be computed as follows:\n  where-- K",
+        "(b) The gust load factors must be computed as follows:\n"
+        "  $$ n = 1 + K_{g}U_{de}Va/(498(W/S)) $$\n  where-- K",
+    ),
+    (
+        "dropped-symbol",
+        "text",
+        "FAA",
         "(f.p.s.); = Density of air",
         "; ρ = Density of air",
     ),

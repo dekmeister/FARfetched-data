@@ -137,8 +137,9 @@ or shows the qualifier verbatim.
 
 Schema v10 has inline markup (docs/DATA_FORMAT.md §Inline markup): FAA (DRS
 `<sub>`/`<sup>`, eCFR `<E T>`) and EASA (PDF geometry) extractors write
-`_{…}`/`^{…}`, and a `$$ … $$` formula line comes from an override row. Only
-CS-25/14 CFR 25.331 (c)(2)(i) has formula rows so far (GitHub #4). Left:
+`_{…}`/`^{…}`, and a `$$ … $$` formula line comes from an override row.
+Formula rows so far: CS-25/14 CFR 25.331 (c)(2)(i) (GitHub #4), and the FAA
+DRS formula images read on 2026-12-07 (below). Left:
 
 - F25 Part IV (f)(1)-(2) (heat release rate, CS25-8 to -19) and CS 25.109's
   Figure 2 curve equations (CS25-0: the 300 psi tail `V 3 V 2 V + 0⋅614`
@@ -173,11 +174,33 @@ CS-25/14 CFR 25.331 (c)(2)(i) has formula rows so far (GitHub #4). Left:
   ΔCm legend, is now text. An image-only formula that inline markup can
   write should become a formula row in the same way.
 
-Deferred 2026-12-07 (developer): the formula rows wait until no other
-session is re-staging. FAA image-only formulas: FAA-30 wrote the inline
-symbols as text (`faa_symbols.tsv`, 2026-12-07); its 222 held formula
-images (25.341, 23.443, 25.331, 23.341, 25.351, J36.109, …) are this item's,
-with readers' linear forms in `tools/out/reports/faa_symbols_held.tsv`.
+FAA formula images (FAA-30's 222 held, 2026-12-07, committed in tools, not
+re-staged: another session was re-staging FAA): each image located in its
+DRS line by script, read enlarged by Sonnet readers against the eCFR graphic
+where cached (tools/s00_docs/FAA_REGS.md §Symbols). 82 `replace_text` rows
+put a `$$ … $$` line where a display formula was (23.341 (b) n at 23-7/-42/-48,
+23.443, 23.725, 23.735, 25.331 pitching accelerations, 25.335, 25.341,
+25.533, 25.725, 25.735, J36.205 ΔJ, …) and 53 `faa_symbols.tsv` rows write
+formulas set in a sentence (23.157, 23.337, 25.351 K_gt, …). Checked by
+scratch extract + emit of Parts 23/25/27/29/36 against a same-code baseline:
+88 versions change, only by the formulas (words outside them unchanged,
+figures identical, no layout falls back to flat); `data/` with that overlay
+builds; `dropped-symbol` 16 hits gone (4 `where-- =` gaps the old
+`as follows … where` match hid now show). Held, no row (readings and
+reasons in `tools/out/reports/faa_formula_readings.tsv`):
+- 61 images read `unsure` (blurry subscripts, `ρ` drawn as `p`, decimal
+  points lost: 23.341@23-34 n and the K_g/μ_g definitions of 23.341, 23.443
+  μ_gt, 23.533/23.535, 23.735 `0.0444`, 25.493, D23.1, F36.201 …): a second
+  reading at higher zoom, or FR text of the amendment.
+- 32 `too_complex`: integrals with limits (HIC in 23/25/27/29.562, I_e in
+  23/25/29.1401, J36.109 SEL), braced two-row entries (25.415 (c)/(d),
+  C23.1 V_r/D_r): markup can't write them faithfully; they stay gaps.
+- Formula images not located in the staged text by script, so no row:
+  25.341@25-72 (K_g line) and @25-86 (R_1 line), 29.725@29-0/-3 (W_e
+  fraction), A36.4@36-24 (two), J36.109@36-20/-25 (the SEL integral, also
+  too complex), G25.1@25-54 (not staged). 25.331@25-141's ω already has the
+  GitHub #4 row.
+- Re-stage FAA (extract + emit) once no other session is, then promote.
 
 **To close:** formula rows for the listed provisions; then this item goes.
 

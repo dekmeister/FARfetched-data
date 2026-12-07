@@ -88,9 +88,10 @@ def finditer(rx: re.Pattern[str], value: str, group: int = 0) -> Iterator[Hit]:
         yield hit(value, m, group)
 
 
-def prose_lines(text: str) -> Iterator[str]:
+def prose_lines(text: str, formula: str | None = None) -> Iterator[str]:
     """The lines of a text that are running prose: not table lines, not
-    display formula lines. Indentation stripped."""
+    display formula lines (or `formula` in place of each, when given).
+    Indentation stripped."""
     in_table = False
     for line in text.split("\n"):
         s = line.strip()
@@ -99,8 +100,12 @@ def prose_lines(text: str) -> Iterator[str]:
         if in_table:
             in_table = s != TABLE_CLOSE
             continue
-        if s and not is_table_row(s) and formula_body(s) is None:
+        if not s or is_table_row(s):
+            continue
+        if formula_body(s) is None:
             yield s
+        elif formula is not None:
+            yield formula
 
 
 def prose(text: str) -> str:
@@ -354,8 +359,12 @@ _DROPPED_RE = re.compile(
 def dropped_symbol(f: Field, _: Context) -> Iterable[Hit]:
     """A symbol or formula the source had only as an image is missing:
     `greater than .`, `at 1.4 ;`, `the highest value of and ;`, `; = Density
-    of air`, `computed as follows--] where--` (#4, #24, FAA-25)."""
-    return finditer(_DROPPED_RE, prose(f.value))
+    of air`, `computed as follows--] where--` (#4, #24, FAA-25). A formula
+    line counts as content: `as follows:` / `$$ … $$` / `where` is not a
+    dropped formula (TEXT-11)."""
+    return finditer(
+        _DROPPED_RE, strip_inline("\n".join(prose_lines(f.value, "FORMULA")))
+    )
 
 
 # --- words ------------------------------------------------------------------

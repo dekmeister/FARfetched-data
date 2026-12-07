@@ -322,11 +322,12 @@ Left (`tools/out/reports/faa_symbols_held.tsv` lists each glyph with its
 reading and note; `faa_symbols_occurrences.tsv` maps glyph to image URL and
 section):
 
-- **Display formulas, 222 images** (153 glyphs): stacked fractions, roots,
-  definition-list formulas. Most in 25.341, 23.443, 25.331, 23.341 (GitHub
-  #24), 25.351, J36.109, 25.415, 23.725. They go with TEXT-11 (`$$` formula
-  rows or a `faa_symbols.tsv` row where a linear form is faithful); the
-  readers' linear forms are a starting point, not checked.
+- **Formula images**: read and written as rows on 2026-12-07 under TEXT-11
+  (82 `$$` rows in `text.tsv`, 53 in `faa_symbols.tsv`; not re-staged).
+  Still held there: 61 unsure readings, 32 too complex (integrals, braces),
+  a few not located. 23.341 (GitHub #24) has its n formula at 23-0/-7/-42/
+  -48; 23-34's n, K_g at 23-7/-42, μ_g at 23-34/-42 and 23-0's K for
+  W/S>16 are among the unsure.
 - **Unsure readings with no confirming text, 64 images** (21 sections; most
   25.533, 25.1325, A23.3, A23.9, 23.1047, J36.205, 25.725): blurry
   subscripts, `(delta)` spelled out, σ versus Ω. A second reading or the FR
@@ -339,8 +340,8 @@ section):
 - Lower case in subscripts that no reference text confirms was left as the
   image shows (`V_{le}`, G0159); FAA style is upper case.
 
-**To close:** promote the staged FAA tree, then answer GitHub #24 once
-23.341's formula is in (TEXT-11); settle the unsure and broken glyphs with a
+**To close:** re-stage and promote FAA, then answer GitHub #24 once
+23.341's formulas are in (TEXT-11); settle the unsure and broken glyphs with a
 second reading against FR text, as rows in `faa_symbols.tsv`.
 
 ## Groupings
