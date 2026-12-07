@@ -42,7 +42,7 @@ else is medium or low; each item carries its own rating.
 | [ETCDS-28](issues/easa-tcds.md) | models publish one of their categories; contract decision | M |
 | [ETCDS-16](issues/easa-tcds.md) | A330 and 8 more models refused: whole-CS-25 references | M |
 | [TCDS-13](issues/faa-tcds.md) | 60% of aircraft regulation lines have no references | L |
-| [FAA-30](issues/faa-regs.md), [TEXT-11](issues/text-layout.md) | symbols and formulas missing or scrambled in 150+ provisions | L |
+| [FAA-30](issues/faa-regs.md), [TEXT-11](issues/text-layout.md) | formulas missing or scrambled in 150+ provisions (FAA symbols staged, 297 images left) | L |
 | [EASA-17](issues/easa-cs.md), [EASA-28](issues/easa-cs.md) | flat tables; split words in 285 CS-29 provisions | L |
 | [CAR-6](issues/car.md), [CAR-16](issues/car.md) | CAR 3: four CAR3-0 gaps; promote the compiled CAB versions after the resolution check | M |
 | [PROC-10](issues/tooling.md), [ETCDS-1](issues/easa-tcds.md) | `input/` (irreplaceable EASA files) has no backup | S |

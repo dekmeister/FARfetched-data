@@ -300,40 +300,47 @@ are now unpublished, TCDS-21):
   four in `23-amdt64` would hold both provisions. No TCDS line does that
   today. If one appears, the interpreter should add an exclude ref on `23`.
 
-### FAA-30. Symbols that DRS has only as images are missing from the text
+### FAA-30. Symbols that DRS has only as images: the rest after the symbol table
 
-**Importance:** high · **Scope:** 1,692 images in 406 versions of 141 sections · **Effort:** L
+**Importance:** medium · **Scope:** 297 images (75 glyphs held) plus 4 not archived · **Effort:** M
 
-Where DRS prints a symbol or formula as an image, the text keeps the words
-around a gap: "must not be less than ; and" (23.51), "a power-off glide at
-1.4 ;" (23.1001), "the highest value of and ;" (23.49), and definition lists
-whose every symbol is gone, "; = density of air (slugs/cu.ft.); W/S = wing
-loading" (25.341). The `dropped-symbol` scan check finds 383 places in 69 FAA
-provisions (2026-11-12): mostly V-speeds in Parts 23 and 25 flight sections
-(23.145, 23.161, 23.67, 25.145, 25.175) and the gust and seaplane load formulas
-(23.341, 23.443, 25.341, 25.351, 25.531 to 25.535). GitHub #24 (23.341, "the
-equation … bunched in paragraph (c)") is one of them. FAA-25 is the same loss
-for tables; TEXT-11 is formulas that are present but flattened.
+DRS prints many symbols as small GIFs, so the text had gaps ("a power-off
+glide at 1.4 ;"). Done 2026-12-07, staged, not promoted: the 1,523 small
+DRS images were fetched from the Internet Archive (`fetch_figures.py
+--symbols`; DRS itself has no copy), grouped into 434 glyphs by decoded
+pixels, read by Sonnet readers and cross-checked by script against the same
+words in other versions and eCFR. 241 glyphs (1,222 images) are rows in
+`tools/overrides/faa_symbols.tsv`, which extract writes as text
+(tools/s00_docs/FAA_REGS.md §Symbols). FAA Parts 23, 25, 26, 27, 29 and 36
+were re-extracted offline and re-emitted: 335 staged versions change, each
+only by the symbols (same lines and labels; one restored space, 23.1325@23-50
+"1.8 V_{S1} with"). `data/` plus the staged FAA tree builds; the
+`dropped-symbol` scan check falls from 382 FAA hits to 50, with no new hits
+of any other check.
 
-Measured from the source (F-20261205-05, 2026-12-06): every DRS document
-behind the 3,964 extracted FAA versions, images under the 60 px figure
-threshold (s00_common/faa/figures.py) counted. 1,692 such images in 406
-versions of 141 sections (Part 23: 226 versions, 25: 142, 36: 17, 29: 12,
-27: 9). The most: A23 (152 over its versions; 23-48 has 32, among them the K
-formula and the P(x) equation of A23.11), 23.67, 23.145, 23.49, H36 (52; the
-approach angle and other symbols), 23.175, B27, 25.335. 40 versions have no
-DRS source (eCFR text) and were not counted. Too large for one pass: it needs
-a decision between `replace_text` rows per symbol (above) and an extractor
-that keeps a small image as an inline figure (a contract change: figure marks
-are line-only today).
+Left (`tools/out/reports/faa_symbols_held.tsv` lists each glyph with its
+reading and note; `faa_symbols_occurrences.tsv` maps glyph to image URL and
+section):
 
-Fractions are the same loss: "no more than inch thickness" (F23@23-49),
-"nominal inch I.D." (23-34) and "nearest -inch" (F25@25-32) lost their
-fraction images (F-20261113-06, still in `data/`).
+- **Display formulas, 222 images** (153 glyphs): stacked fractions, roots,
+  definition-list formulas. Most in 25.341, 23.443, 25.331, 23.341 (GitHub
+  #24), 25.351, J36.109, 25.415, 23.725. They go with TEXT-11 (`$$` formula
+  rows or a `faa_symbols.tsv` row where a linear form is faithful); the
+  readers' linear forms are a starting point, not checked.
+- **Unsure readings with no confirming text, 66 images** (22 sections; most
+  25.533, 25.1325, A23.3, A23.9, 23.1047, J36.205, 25.725): blurry
+  subscripts, `(delta)` spelled out, σ versus Ω. A second reading or the FR
+  text decides each.
+- **Broken glyphs, 9 images** (23.562, 23.735, 25.175, A36.9, 25.341): the
+  image doesn't show a symbol; only FR or eCFR text of the same amendment can
+  supply one.
+- **Not archived, 4 images** (fetch_symbols_faa.tsv `missing`).
+- Lower case in subscripts that no reference text confirms was left as the
+  image shows (`V_{le}`, G0159); FAA style is upper case.
 
-**To close:** `replace_text` rows writing the symbols (`1.4 V_{S1}`) and
-formula lines, checked against the Federal Register or eCFR text, then answer
-GitHub #24.
+**To close:** promote the staged FAA tree, then answer GitHub #24 once
+23.341's formula is in (TEXT-11); settle the unsure and broken glyphs with a
+second reading against FR text, as rows in `faa_symbols.tsv`.
 
 ## Groupings
 

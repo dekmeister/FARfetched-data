@@ -173,6 +173,12 @@ CS-25/14 CFR 25.331 (c)(2)(i) has formula rows so far (GitHub #4). Left:
   ΔCm legend, is now text. An image-only formula that inline markup can
   write should become a formula row in the same way.
 
+Deferred 2026-12-07 (developer): the formula rows wait until no other
+session is re-staging. FAA image-only formulas: FAA-30 wrote the inline
+symbols as text (`faa_symbols.tsv`, 2026-12-07); its 222 held formula
+images (25.341, 23.443, 25.331, 23.341, 25.351, J36.109, …) are this item's,
+with readers' linear forms in `tools/out/reports/faa_symbols_held.tsv`.
+
 **To close:** formula rows for the listed provisions; then this item goes.
 
 ### TEXT-12. Section opening words stay on the heading line
