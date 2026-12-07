@@ -34,14 +34,6 @@ Version identical to CS25-18. The Amendment 19 preamble lists Appendix H and S, 
 - Suggested area: issues/easa-cs.md (EASA-)
 - Promotion: held back
 
-### F-20261207-04 · blocker · formula · faa/27/B27.json 27-19, 27-44 (staged, held)
-
-Both V_{YI} symbols in (c) Performance are still missing after the symbol-table re-stage.
-- Data: `If differs from V_{Y} , climb performance at and with maximum continuous power`
-- Source: images 0.4FC.gif and 0.1196.gif; 27-46 reads `If V_{YI} differs from V_{Y}, climb performance at V_{YI}` (input/cache/drs/far_doc/D50611059A2A0E3D852565F6007075B1.json)
-- Suggested area: issues/faa-regs.md (FAA-30)
-- Promotion: held back
-
 ### F-20261207-05 · minor · other · easa/cs-25/F25.json (staged, held)
 
 Line-wrap hyphens left inside words: `thermo-couples`, `igni-tion`, `Chromel- Alumel`, `¼- inch`.

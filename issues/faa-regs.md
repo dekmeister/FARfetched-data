@@ -302,7 +302,7 @@ are now unpublished, TCDS-21):
 
 ### FAA-30. Symbols that DRS has only as images: the rest after the symbol table
 
-**Importance:** medium · **Scope:** 297 images (75 glyphs held) plus 4 not archived · **Effort:** M
+**Importance:** medium · **Scope:** 295 images (74 glyphs held) plus 4 not archived · **Effort:** M
 
 DRS prints many symbols as small GIFs, so the text had gaps ("a power-off
 glide at 1.4 ;"). Done 2026-12-07, staged, not promoted: the 1,523 small
@@ -327,10 +327,11 @@ section):
   #24), 25.351, J36.109, 25.415, 23.725. They go with TEXT-11 (`$$` formula
   rows or a `faa_symbols.tsv` row where a linear form is faithful); the
   readers' linear forms are a starting point, not checked.
-- **Unsure readings with no confirming text, 66 images** (22 sections; most
+- **Unsure readings with no confirming text, 64 images** (21 sections; most
   25.533, 25.1325, A23.3, A23.9, 23.1047, J36.205, 25.725): blurry
   subscripts, `(delta)` spelled out, σ versus Ω. A second reading or the FR
-  text decides each.
+  text decides each. B27.9(c) (G0215, the image shows `V_{Si}`) was
+  settled as `V_{YI}` from B27.2(a), 27-46 and eCFR (F-20261207-04).
 - **Broken glyphs, 9 images** (23.562, 23.735, 25.175, A36.9, 25.341): the
   image doesn't show a symbol; only FR or eCFR text of the same amendment can
   supply one.
