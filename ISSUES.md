@@ -44,7 +44,7 @@ else is medium or low; each item carries its own rating.
 | [TCDS-13](issues/faa-tcds.md) | 60% of aircraft regulation lines have no references | L |
 | [FAA-30](issues/faa-regs.md), [TEXT-11](issues/text-layout.md) | formulas missing or scrambled in 150+ provisions (FAA symbols staged, 297 images left) | L |
 | [EASA-17](issues/easa-cs.md), [EASA-28](issues/easa-cs.md) | flat tables; split words in 285 CS-29 provisions | L |
-| [CAR-6](issues/car.md), [CAR-16](issues/car.md) | CAR 3: four CAR3-0 gaps; promote the compiled CAB versions after the resolution check | M |
+| [CAR-6](issues/car.md), [CAR-16](issues/car.md), [CAR-17](issues/car.md) | CAR 3: four CAR3-0 gaps; promote the compiled CAB versions after the resolution check | M |
 | [PROC-10](issues/tooling.md), [ETCDS-1](issues/easa-tcds.md) | `input/` (irreplaceable EASA files) has no backup | S |
 | [PROC-15](issues/tooling.md) | NATO and EASA reuse terms unresolved in a public repo | L |
 
@@ -67,7 +67,7 @@ Cross-cutting groups:
 - **Reported by site readers:** FAA-32 (GitHub #19), CAR-3 (GitHub #20),
   CAR-5 (GitHub #23), FAA-30
   (GitHub #24).
-- **Found by the damage scan** (`scripts/scan_data.py`): CAR-8, CAR-9, CAR-14,
+- **Found by the damage scan** (`scripts/scan_data.py`): CAR-9, CAR-14,
   FAA-30, PROC-18.
 
 ## Conventions

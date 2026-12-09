@@ -114,14 +114,13 @@ scans `CAR3-00c/d_full.pdf` have no OCR sidecar: OCR them
 
 ### CAR-7. Section boundaries are wrong in sampled CAR texts
 
-**Importance:** medium · **Scope:** 5 sampled sections, more unknown · **Effort:** M
+**Importance:** medium · **Scope:** 4 sampled sections, more unknown · **Effort:** M
 
 Found by the 2026-11-08 accuracy pilot (PROC-17), which read 20 CAR versions
-against page images. 5 have a boundary or omission error:
+against page images. 4 still have a boundary or omission error. (§3.422, and
+the same cut at a line-final "§" in §§3.146, 3.232, 3.245 and 3.386, were fixed
+2026-12-09, F-20261209-07.)
 
-- CAR3-0 §3.422: stops at "compliance with §". The rest of (b) and all of (c)
-  are missing, about 70 words. A section reference at a line end looks like the
-  cause.
 - CAR3-0 §3.791: its body is the §3.792 heading and the AUTHORITY note.
 - CAR3R-0 §3.735: holds §3.737 and its heading.
 - CAR3R-2 §3.75 and §3.383: hold the amendment instructions that follow them.
@@ -136,19 +135,6 @@ Word-level OCR errors are also common in the CAR3R scans (8 of 10 versions).
 
 **To close:** check how many versions share each cause, fix the splitter, and
 use `replace_text` rows for the rest.
-
-### CAR-8. cp1252 bytes in the CAA retype
-
-**Importance:** low · **Scope:** 48+ CAA versions (68 hits) · **Effort:** S
-
-48 CAA versions (42 at CAR3-0) hold C1 control characters where the source has
-punctuation (68 `encoding` hits in CAA versions on 2026-12-06): `\x97` for an em dash (57 places, "Subpart B\x97Flight
-Requirements"), `\x92` for an apostrophe ("pilot\x92s", 17), `\x93`/`\x94` for
-quotes. The retype was decoded as Latin-1 instead of cp1252. Found by the
-`encoding` scan check (2026-11-12).
-
-**To close:** decode the CAA retype as cp1252 in the extractor, re-emit, and
-rewrite the scan baseline.
 
 ### CAR-9. Tables of contents read into section texts
 
@@ -211,8 +197,7 @@ list what is left (staged tree, 2026-11-14):
   factor The flight load factors specified."
 - **False anchors:** 74@R0 "and the minimum weight as" (a cross-reference
   to §3.75 at a line start), 106@R0 "need not be exceeded, with." (§3.106's
-  real heading is missed; its title is the tail of a sentence), 255@R0,
-  CAA 0@CAR3-10 "… maximum weights of.".
+  real heading is missed; its title is the tail of a sentence), 255@R0.
 - **OCR in titles:** 113@R0 "Generali.", 636@R0 "Engine battery i tems.",
   676@R0 "indicati system", 584@R0 "jvead", 675@R0 "enegines". There is no
   override action for a title (`text.tsv` changes `text` only).
@@ -271,3 +256,41 @@ to do:
   prints.
 - **Docs.** Document the three new tables and the `missing` action in
   `tools/s00_docs/CAR.md`.
+
+### CAR-17. Left open by the F-20261209-07..12 fixes (CAR 3 CAA)
+
+**Importance:** medium · **Scope:** 9 sections · **Effort:** M
+
+Fixed 2026-12-09: the C1 control characters (cp1252 decode in the extractor,
+CAR-8), a section cut at a line-final "§", a heading's bracketed first
+sentence, and OCR fragments in §§3.120, 3.174, 3.386, 3.700 and 3.780
+(override rows). The sidecars carry such fragments because the OCR layer adds
+lines the PDF's own text layer lacks. No general filter was safe: aligning
+each page against `pdftotext -raw` flagged about 40 real fragments per
+document. Each fragment is a `replace_text` row read against the page. What is
+left:
+
+- **§3.184 design-speed formulas are bitmaps** (V_c = 38√(W/S) for N and U,
+  42√(W/S) for A; V_d = 1.40, 1.50, 1.55 V_c min; V_p = V_s√n), printed on
+  pp.44-45 of CAR3-7_full.pdf. Their OCR no longer sits after §3.174, but §3.184
+  still has no formula text (TEXT-11). The scans are 96 ppi: the radical
+  extents, the subscripts and the V_p "N=" (probably n) are unreadable.
+- **§3.186(a)@CAR3-0 formula operator.** The row writes
+  `n = 2.1 + 24,000/(W + 10,000)`. The bitmap's operators look like ÷ in the
+  scan, so the + comes from the rule as the same text prints it elsewhere, not
+  from the pixels. §3.188's gust-factor formula is also a bitmap, and its OCR
+  junk (`np,LIMITPOSITIVE*`, `ACHOHATIC`) still fills §3.188.
+- **§3.233(b)@CAR3-0** holds `lO¥W.S+ 10` for a formula image.
+- **§3.245@CAR3-0 (c)** holds `vertical ground ontacting ground
+  simultaneously. reactions` (a page-edge fragment), and the Figure 3-11 table
+  text at the end of the section.
+- **Image OCR in three more sections** (found by the 2026-12-09 reader, also
+  in data/): §3.267@CAR3-0 holds OCR of the Fig. 3-12 table and Fig. 3-13
+  caption between (b) and its continuation; §3.354@CAR3-0 ends
+  `§ 3.243. —_A_ Wer Wed`; §3.1@CAR3-7 and CAR3-10 hold `al IT-Sp ly f` in
+  the "(d) Speeds —" line (CAR3-10 also after "son."). None is printed.
+- **§3.700@CAR3-4 (a)** has a lone `1` after "is installed." It is printed
+  there with no footnote text on the page, so it stays.
+- **Source-faithful, no change:** §3.391@CAR3-4 prints `§ 3.386.[The` with no
+  space. §3.703@CAR3-4 prints its subscripts as plain letters (`yo`, `y o`,
+  `x o`) and ends with a `]` that has no `[`.
