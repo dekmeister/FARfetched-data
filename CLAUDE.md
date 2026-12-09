@@ -53,6 +53,7 @@ format changes.** They are the field-level contract.
 - Prefer stdlib and hand-written code over dependencies.
 - `build.py` is only the CLI. The build is the `certbuild/` package, one
   module per reason to change: see [Code map](#code-map).
+- Multiple Claude agents are often working simultaneously in the repo. Work around them and only commit your own work unless instructed otherwise.
 
 ## Tech Stack
 
