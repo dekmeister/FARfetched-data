@@ -4,7 +4,7 @@
   "key": "1470",
   "number": "1470",
   "current_grouping": "Subpart F \u2014 Equipment",
-  "canonical_title": "Emergency locator transmitter",
+  "canonical_title": "Emergency locator transmitter (ELT)",
   "subject_group": null,
   "versions": [
     {
@@ -27,6 +27,26 @@
           "reference": "ED Decision 2018/007/R",
           "issued_on": null,
           "source_url": "https://www.easa.europa.eu/en/document-library/agency-decisions/ed-decision-2018007r",
+          "notes": null
+        }
+      ],
+      "provenance": {
+        "source": "scraped"
+      }
+    },
+    {
+      "designator": "CS27-10",
+      "grouping_at_time": "Subpart F \u2014 Equipment",
+      "title_at_revision": "Emergency locator transmitter (ELT)",
+      "text": "Each emergency locator transmitter, including sensors and antennae, required by the applicable operating rule, must be installed so as to minimise damage that would prevent its functioning following an accident or incident.",
+      "publication_cite": "ED Decision 2023/001/R",
+      "source_url": "https://www.easa.europa.eu/en/downloads/137572/en",
+      "actions": [
+        {
+          "type": "easa_decision",
+          "reference": "ED Decision 2023/001/R",
+          "issued_on": null,
+          "source_url": "https://www.easa.europa.eu/en/document-library/agency-decisions/ed-decision-2023001r",
           "notes": null
         }
       ],

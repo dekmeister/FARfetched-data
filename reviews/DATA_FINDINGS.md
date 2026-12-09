@@ -57,3 +57,33 @@ The candidate build fails with one error: `a109e.json EASA.R.005 line 4: ref 604
 - **Next:** the staged aircraft tree was regenerated, so re-run `/promote-staged` from step 1. The override change in `tools/` is uncommitted.
 
 - **Read against the Federal Register (later 2026-12-09):** 55 FR 38964-38966 (21 Sept 1990) removes §§27.401, 27.403, 27.413, effective 22 Oct 1990, so the TCDS entry names a section that did not exist at that amendment. The override's evidence now cites it. Open questions are tracked in ETCDS-30 (the p.38 occurrence, a corpus count, saving the FR issue under `input/`). This finding is closed.
+
+## 2026-12-09b promote-staged (scope 5 of 12: documents/easa/cs-27; 0 promoted, 1 held)
+
+- **Next:** scopes 1–4 and 6–12 of the `scopes.json` made this session (before the scope 1 run above promoted anything and before another session promoted easa/cs-25), so re-make delta and scopes.json first. Whole tree at the time: 329 files, must-read ~3.5M tokens, over the 800k hard stop. The user chose scope 5 as the cheapest first run.
+- **Delta (scope 5):** 1 file, `documents/easa/cs-27/C27.json`, layout-only (appendix C27.1/C27.2 text split into label lines, 5 versions). Whole-tree overlay build: OK, 0 unresolved (base 0). Not rebuilt after promotion; nothing was promoted.
+- **Checked by script:** fields.py 0 changes in scope (119 for the whole tree: 14 effective_date and 88 provenance unverifiable, title_at_revision 11 flag (CAR reissue OCR titles) and 5 ok, 1 canonical_title unverifiable). figcheck for the whole tree: 494 figures, 0 errors, 8 `placement` flags and 1 `text-crosses-edge` flag (CS25-6, not in scope, not read).
+- **Read:** 5 of 5 layout-only items, 1 batch by Sonnet. The words match data/ after whitespace normalisation (checked by diff, source PDF not opened). The new check hit on CS27-9 was read.
+- **Cost:** estimated ~56k, actual ~64k reader tokens (1 reader, 1 wave), about 14% over. Within a third, so no constant change.
+- **Promoted:** none. **Held:** documents/easa/cs-27/C27.json (F-20261209b-01). No figure orphans checked (no figures in scope). Orphans were not reclassified in this run.
+- **Check candidates:** `label-gap` where a list entry's continuation "(c) and (e) …" starts a line after a line ending in "– Engines." (the existing check already catches it).
+
+### F-20261209b-01 · minor · structure · easa/cs-27/C27.json CS27-9 (staged, held)
+
+Layout splits inside the C27.2 list: "(c) and (e)" belongs to the 29.903(b), (c) and (e) entry but starts a new line as if it were paragraph label (c). Words unchanged and the other five versions don't split here. This is the new `label-gap` hit, read once with medium confidence from the text diff, not against the PDF.
+- Data: `29.903(b), – Engines.\n(c) and (e) 29.908(a) – Cooling fans.`
+- Source: `29.903(b), – Engines. (c) and (e)` (one entry; input/Regs/EASA/CS-27/CS27-9.pdf, not opened)
+- Suggested area: issues/text-layout.md (TEXT-). The other 4 versions are fine. Fixing the labeller for the CS27-9 appendix list would let the file promote.
+- Promotion: held back. A confirmed new check hit holds the file. The words are identical and the rest of the file is an improvement on data/, so the user may accept it as is.
+
+## 2026-12-09c promote-staged (scope 4 of 11: documents/easa/cs-27; 2 promoted, 0 held)
+
+- **Next:** scopes 1–3 and 5–11 of the 11-scope split made this run (1 caa/car-3 ~336k; 2 cab/car-3-reissue [main] ~882k, too big; 3 reissue [samples] + easa/cs-25; 5 faa/23; 6 faa/25 [main] too big; 7 faa 27/29/36 + 2 aircraft groups; 8–11 aircraft). Re-make the delta and scopes.json first. Whole-tree must-read was ~3.25M tokens.
+- **Closes F-20261209b-01.** Cause: a committed `break_before` row for CS27-9 (from f5686a8) forced the break at `(c) and (e) 29.908(a)`. It was wrong, because the PDF (p. 94) wraps that text inside the `29.903(b),` table cell. The row was removed from tools/overrides/text.tsv (uncommitted) and CS-27 re-staged; the `label-gap` hit is gone. Still to check: other `break_before` rows with "x0 0 pt" evidence.
+- **Delta (scope 4):** 2 files: C27.json (layout-only, 1 metadata) and 1470.json (versions-added 1 → 2, canonical_title). The overlay build of the whole staged tree on data/ was OK, 0 unresolved (base 0). After promotion `build.py --check` and `build.py` pass.
+- **Checked by script:** fields.py 1 change (canonical_title, unverifiable, so read). No new check hits in scope. Whole tree figcheck: 494 figures, 0 errors, 8 `placement` and 1 `text-crosses-edge` flag (CS25-6, not in scope).
+- **Read:** 6 of 6 items, 1 Sonnet reader, 0 findings. 1470 CS27-10 is a real amendment (ED Decision 2023/001/R, heading now "(ELT)"; body word-for-word as CS27-5). C27 layout hunks have identical words after whitespace normalisation (CS27-0/4/5/10).
+- **Cost:** estimated ~58k, actual ~65k reader tokens (1 reader, 1 wave), about 12% over, so no constant change.
+- **Promoted:** documents/easa/cs-27/C27.json and 1470.json (`_document.json` identical). No figures. 263 orphans left for the user (`tools/out/reports/promote_orphans.tsv`); no figure orphans.
+- **Pre-existing seen:** none.
+- **Check candidates:** `break_before` rows in text.tsv whose evidence says `x0 0 pt` (a table-cell wrap, not a paragraph start).
