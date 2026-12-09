@@ -1,6 +1,6 @@
 ---
 name: promote-staged
-description: Review what promoting tools/out/staged/ (documents, aircraft, deviation records and figures) into data/ would change and promote it if there are no major problems. Diffs staged against data/, verifies mechanical field changes and every figure by script (and reports duplicate figures for later consolidation), runs automated checks, has Sonnet subagents read only what changed (plus new content) against the local source copies within a token budget, holds back files that regress, promotes the rest and logs remaining problems to reviews/DATA_FINDINGS.md. Use when the user asks to review, check or promote the staged tree. Never changes the pipeline.
+description: Review what promoting tools/out/staged/ (documents, aircraft, deviation records and figures) into data/ would change and promote it if there are no major problems. Diffs staged against data/, verifies mechanical field changes and every figure by script (and reports duplicate figures for later consolidation), runs automated checks, has Sonnet subagents read only what changed against the local source copies within a token budget (new content is diffed against its closest known-good relative in data/ where there is one, and repeated substitutions are sampled once per document), holds back files that regress, promotes the rest and logs remaining problems to reviews/DATA_FINDINGS.md. Use when the user asks to review, check or promote the staged tree. Never changes the pipeline.
 ---
 
 # promote-staged
@@ -18,6 +18,25 @@ right?"** Pre-existing problems don't block promotion, so readers don't
 look for them: whole-tree auditing is the `audit-data` skill's job. Scripts
 answer what scripts can (field values, layout-only, identical-apart-from-X);
 readers get only the changes and new content, with source slices.
+
+**data/ is the known-good starting point.** Most runs are mostly small
+updates to regulations and TCDSs data/ already holds, so reading works from
+diffs, never from scratch:
+
+- a changed file is read as its hunks, each with the immediate surrounding
+  words and a slice of the source;
+- new content with a close relative in data/ is diffed against it too
+  (`baseline.py`): an added version against the version before it
+  (`amended`), a new TCB against the closest copy of its TCDS
+  (`tcb-rebased`). Only content with no relative, or that a diff would
+  mostly rewrite, is read whole;
+- one substitution repeated across a document (`V_{S1}` restored in 300
+  places) is one sampled `pattern` item (`patterns.py`), not 300 hunks.
+
+Readers of an update **don't read the whole file or the whole source
+document**: only the hunks, their slices, and a source page when a slice
+doesn't settle a hunk (READER.md *Mode: diff*, "Read the change, not the
+file"). Say so in every dispatch prompt.
 
 ## Rules
 
@@ -81,8 +100,9 @@ scalar `fields` changes and a `residual` flag (anything else changed).
 |---|---|---|
 | `fields-only` | is each changed field value right? (the file is otherwise identical to data/) | `fields.py`; readers get only its flags plus a sample |
 | `metadata` | some field changed (alongside other changes, or alone) | `fields.py`, as above |
-| `words` | does each word hunk move towards the source? | reader, diff mode: every one |
-| `versions-added` / `new-file` | is the new content faithful? | reader, full mode (new documents sampled, see 3) |
+| `words` | does each word hunk move towards the source? | reader, diff mode: every hunk no pattern covers; a pattern's sample |
+| `versions-added` | is the new version faithful? | reader, diff mode against the version before it (`amended`) when data/ has that one; else full mode |
+| `new-file` | is the new content faithful? | reader, full mode (new documents sampled, see 3); a new TCB whose TCDS data/ holds: diff mode (`tcb-rebased`) |
 | `versions-removed` | why did it go? | you: find the reason (dry-run flag, `suppress` row) |
 | `markup-lost` | was data/'s markup wrong? | **hold back** unless reading shows it was |
 | `markup-only` / `layout-only` | words unchanged (machine-checked): is the new markup or layout right? | reader, diff mode, a sample |
@@ -252,6 +272,15 @@ in READER.md):
   unnoticed about 4% of the time (0.85²⁰).
 - **diff**: each changed version or TCB, with only the changed hunks or
   lines, the data/ side, and a source slice (page and lines) for each.
+  Also new content with a known-good base (`baseline.py`): an `amended`
+  version against the version before it, a `tcb-rebased` TCB against the
+  closest copy of its TCDS (same revision on another model first, else the
+  latest revision). Either falls back to full mode when over half of it
+  differs from the base. And `pattern` items (`patterns.py`): a word
+  substitution seen at least 5 times in one document is one item with 3
+  sampled occurrences (spread across files); the hunks it covers leave
+  their items, and an item left with none isn't read. Items with a new
+  check hit keep every hunk. Members: `$S/batches/patterns.json`.
   Identical changes across files (one TCDS shared by many models) are one
   item, and so is the same change in several versions of one document (a
   layout fix applied to every amendment): the item lists the other versions
@@ -263,7 +292,9 @@ in READER.md):
   dpi with the bbox in pixels (or, for a web figure, the cached download),
   figcheck's flags, and the text around the figure line.
 
-Always read: words, versions-added, basis-line diffs, new or added TCBs,
+Always read: words (the hunks no pattern covers), pattern samples, amended
+and tcb-rebased diffs, versions-added with no base, basis-line diffs, new or
+added TCBs with no base,
 field flags (deviation ones included), figure flags and unverifiable
 figures (at most 3 per source PDF and flag kind; the rest are listed in
 `plan.json` `figure_capped`), anything with a new hit. Sampled:
@@ -274,7 +305,9 @@ the sample tests the script), layout-only and
 markup-only (8 each), new-file document versions (all when ≤24, else 24
 stratified), new deviation records (`--dev-sample 16`, stratified by issuer,
 kind and stage), figures that passed (`--fig-sample 12` per document,
-stratified by source PDF; at most 4 for web figures). Never read: verified fields beyond the sample, new
+stratified by source PDF; at most 4 for web figures). Never read: pattern occurrences beyond the sample, text an `amended` or
+`tcb-rebased` item carries unchanged from its base, verified fields beyond
+the sample, new
 deviation records beyond the sample, markup-lost (held), TCBs identical to
 data/, `figure-lines` hunks, figures the same as in data/, figcheck errors.
 
@@ -323,7 +356,9 @@ allows 20). Start the next wave as readers finish. Prompt:
 > Read `.claude/skills/audit-data/reference/READER.md`: *Core*, *Output* and
 > the sections for the modes in your batch: **<modes, from the file name>**
 > (a figure-only batch reads only *Mode: figure*). Your batch is `$S/batches/<name>.jsonl`:
-> staged changes about to be promoted into data/. Write your findings to
+> staged changes about to be promoted into data/. For diff items, read the
+> change, not the file: work from the hunks and their source slices; don't
+> read the whole provision, TCDS or source document. Write your findings to
 > `$S/findings/<name>.jsonl`. Patterns already known (don't suggest them as
 > candidates): <the last run's Check candidates line from
 > reviews/DATA_FINDINGS.md>.
@@ -348,6 +383,9 @@ Hold back a file when it has any of:
 - `markup-lost` that no reading justifies;
 - versions removed, or a `VERSIONS` flag, with no reason found;
 - a confirmed new hit from step 2c;
+- a confirmed regression in a `pattern` sample: hold every file in that
+  pattern's `relpaths` (`$S/batches/patterns.json`). A substitution wrong
+  once is a rule bug; log it as one finding;
 - a figcheck `error` (the build fails), or a confirmed figure problem: a
   figure in the wrong place (`blocker`), or one cut short or holding body
   text (`major`, but new damage: hold it). Hold the files that place the
@@ -460,7 +498,8 @@ relations: those stay list-only.
 Append one run to `reviews/DATA_FINDINGS.md` in the format in
 `.claude/skills/audit-data/reference/LOG.md`. The header gives the delta
 classes, what scripts checked (fields.py counts), what was read (items by
-reason, from `plan.json`, and what was sampled), estimated and actual
+reason, from `plan.json`, and what was sampled; patterns with their
+occurrence and file counts), estimated and actual
 subagent tokens, files promoted, files held back (each with its finding ID),
 SAFE figure orphans deleted, and orphans left for the user (UNSAFE
 figure orphans with their reasons, and all other orphans). Then list the findings, grouped by cause.
@@ -488,6 +527,8 @@ Tell the user, briefly:
 | `listing.py` | deviation records: cached listing entry, `listed` and `derived` verifiers | `test_fields.py` |
 | `cites.py` | `cited`: FR cites from a reviewed override, checked against the FR copy | `test_cites.py` |
 | `items.py` | builds field/diff/full items from a delta row (deviation records too); dedup | `test_batches.py` |
+| `baseline.py` | known-good bases in data/ for new content: the version before an added version, the closest copy of a new TCB's TCDS | `test_baseline.py` |
+| `patterns.py` | folds a word substitution repeated in one document into one sampled `pattern` item | `test_baseline.py` |
 | `batches.py` | selection, sampling, cost estimate, downscale, packing | `test_batches.py` |
 | `packing.py` | cost estimate, family packing across modes, weighted item limits | `test_batches.py` |
 | `scopes.py` | splits an over-budget tree into scopes; scope filters for delta.py and batches.py | `test_batches.py` |
@@ -504,5 +545,6 @@ uv run pytest .claude/skills/promote-staged/scripts/   # with PYTHONPATH as abov
 Cost constants (`READER_OVERHEAD`, `BASE` in `packing.py`) are estimates
 calibrated on the 2026-11-13 run; the 110k batches and the family packing
 (2026-12-07) have not had a real run yet, so the first one recalibrates them
-(ISSUES PROC-22). When a run's actual tokens differ from the
+(ISSUES PROC-22). A `pattern` item is costed as `BASE["diff"]` per sample,
+a guess until a run has one. When a run's actual tokens differ from the
 estimate by more than a third, say so in the log so they can be adjusted.

@@ -102,6 +102,37 @@ others by `relpath` and designator, and `source_context` holds slices from the
 first and the last. Check the first and last; if the change is wrong in one,
 say it is wrong in all `family_size`.
 
+**Read the change, not the file.** A diff item is an update to something
+data/ already holds, and data/ was read when it went in: it is the known-good
+starting point. Work from the hunks and their `source_context` slices. Don't
+open the whole provision, TCDS or deviation file, and don't read the whole
+source document or PDF. Open a source page only when a slice is missing,
+garbled or doesn't settle the hunk, and then only the page around it. One
+whole-file read can cost as much as a dozen hunks, and most runs are mostly
+small changes.
+
+Two more kinds of diff item:
+
+- **Against a base** (`reason: amended` or `tcb-rebased`, with `base`): new
+  content diffed against a known-good relative in data/ instead of read
+  whole. `amended`: an added version against the version before it
+  (`base.designator`); the hunks' `base` side is that version, and the
+  `staged` side must match the **new** revision's source (`source` and
+  `source_context` are the new revision's). `tcb-rebased`: a new TCB against
+  the closest copy of the same TCDS in data/ (`base.relpath`, `base.tcds`:
+  another model on the same sheet, or an earlier revision). Lines not in
+  `changed` are the same text as the base and out of scope, as are the
+  base's own problems (`pre_existing`). A staged side that only repeats the
+  base where the new source changed it is a blocker: say so if the slice
+  shows it.
+- **Pattern** (`reason: pattern`): one substitution (`pattern.data` →
+  `pattern.staged`, edge punctuation ignored) made `occurrences` times
+  across `files` files of one document. `samples` holds a few occurrences,
+  each a hunk with its own `relpath`, `designator` and `source_context`.
+  Check each sample against its source. Your verdict decides every
+  occurrence: give one finding per wrong sample, and say in the summary
+  whether the substitution is right wherever the source prints it.
+
 - Judge **only what changed**. For each hunk or line: does the staged side
   match the source (a fix), or move away from it (a regression), or neither?
   Say which in the summary.
@@ -118,9 +149,11 @@ say it is wrong in all `family_size`.
   extractor removes a figure's printed labels from the text. The removed
   words must be labels printed inside that figure on the page (open the
   page); body text removed with them is lost text, a blocker.
-- Read the wider file (`relpath`, or `<staged root>/<relpath>`; the staged
-  root is `tools/out/staged` unless the prompt names another) only to
-  understand a hunk, not to review it.
+- If a hunk can't be understood without more of its text, read only the few
+  lines around it in the file (`relpath`, or `<staged root>/<relpath>`; the
+  staged root is `tools/out/staged` unless the prompt names another; use
+  `grep -n` and a line range, not the whole file). That is to understand the
+  hunk, not to review the rest.
 
 ## Mode: full
 

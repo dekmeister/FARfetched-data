@@ -6,9 +6,16 @@ Three modes, each with its own section in READER.md:
          (`changed`: word hunks, line hunks or basis lines added, removed
          or re-parsed) with the data/ side and a slice of the source around
          each change (context.py). Unchanged text is out of scope.
-  full   new content with no data/ side: a new or added version, a TCB
-         not in data/ anywhere, a new deviation record. The whole text (or
-         record) against the source.
+         New content with a known-good base in data/ (baseline.py) is a
+         diff too: an added version against the version before it
+         (`amended`, hunks `{before, base, staged, after}`), a new TCB
+         against the closest copy of its TCDS (`tcb-rebased`). `base`
+         names what it was diffed against.
+  full   new content with no base: a new or added version with nothing
+         before it in data/, a TCB whose TCDS isn't in data/ at all, a
+         new deviation record, or anything whose diff against its base
+         changes most of it. The whole text (or record) against the
+         source.
   field  a field value fields.py could not confirm, or a sampled pass
          (built in batches.py from fields.jsonl).
 
@@ -30,6 +37,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from baseline import MAX_CHANGED, basis_diff, basis_share, changed_share, tcb_base
+from baseline import version_base
 from context import load_text, locate, excerpt, slice_for, tcds_paths
 from listing import source as listing_source
 from sample import source_copies
@@ -109,7 +118,16 @@ def _diff_needles(hunks: list[dict[str, Any]]) -> list[str]:
     return needles
 
 
-def _version_item(rel: str, des: str, reason: str, new: dict, old: dict | None) -> dict:
+def _version_item(
+    rel: str,
+    des: str,
+    reason: str,
+    new: dict,
+    old: dict | None,
+    base: dict | None = None,
+) -> dict:
+    """A diff item against `old` (data/'s version), an `amended` diff
+    against `base` (the version before, see baseline.py), or a full item."""
     issuer, doc_name, key = rel.split("/")[1:4]
     src = source_copies(issuer, doc_name, key.removesuffix(".json"), new)
     item: dict[str, Any] = {
@@ -122,6 +140,29 @@ def _version_item(rel: str, des: str, reason: str, new: dict, old: dict | None) 
         "source_key": (src["source"] or src["extracted"] or [rel])[0],
         **src,
     }
+    if base is not None:
+        b, n = base.get("text") or "", new.get("text") or ""
+        hunks = [
+            {
+                "before": h["before"],
+                "base": h["data"],
+                "staged": h["staged"],
+                "after": h["after"],
+            }
+            for h in word_hunks(b, n)
+        ]
+        item |= {
+            "mode": "diff",
+            "reason": "amended",
+            "base": {"designator": base.get("designator")},
+            "changed": hunks[:MAX_HUNKS],
+            "hunks_total": len(hunks),
+            "chars": [len(b), len(n)],
+            "source_context": _source_slices(
+                src["extracted"] + src["source"], _diff_needles(hunks)
+            ),
+        }
+        return item
     if old is None:  # full: new content
         item |= {
             "mode": "full",
@@ -132,6 +173,8 @@ def _version_item(rel: str, des: str, reason: str, new: dict, old: dict | None) 
         return item
     o, n = old.get("text") or "", new.get("text") or ""
     hunks: list[Any] = word_hunks(o, n) if reason == "words" else line_hunks(o, n)
+    if reason == "words":
+        item["all_hunks"] = hunks  # for patterns.fold, which drops it
     item |= {
         "mode": "diff",
         "changed": hunks[:MAX_HUNKS],
@@ -172,7 +215,12 @@ def document_items(
         )
         if new is None or not (new.get("text") or (old or {}).get("text")):
             continue  # nothing to read; a text that was removed is read as a diff
-        out.append(_version_item(rel, des, reason, new, old))
+        base = (
+            version_base(new_doc, old_doc, des) if reason == "versions-added" else None
+        )
+        if base and changed_share(base["text"], new.get("text") or "") > MAX_CHANGED:
+            base = None  # mostly rewritten: read it whole
+        out.append(_version_item(rel, des, reason, new, old, base))
     return out
 
 
@@ -254,10 +302,36 @@ def _tcb_full_item(rel: str, tcb: dict[str, Any], reason: str) -> dict[str, Any]
     }
 
 
+def _tcb_rebased_item(
+    rel: str, tcb: dict[str, Any], base: tuple[str, dict[str, Any]], diff: dict
+) -> dict[str, Any]:
+    """A new TCB as a diff against the closest copy of its TCDS in data/."""
+    ch = {k: [_line(ln) for ln in diff[k]] for k in ("lines_added", "lines_removed")}
+    ch["lines_changed"] = [
+        {"old": _line(c["old"]), "new": _line(c["new"])} for c in diff["lines_changed"]
+    ]
+    item = _tcb_diff_item(rel, tcb, ch)
+    base_rel, base_tcb = base
+    item["reason"] = "tcb-rebased"
+    item["base"] = {"relpath": base_rel, "tcds": base_tcb["tcds"]}
+    return item
+
+
+def _line(line: dict[str, Any]) -> dict[str, Any]:
+    out = {k: v for k, v in line.items() if k != "display_order"}
+    out["raw_reference"] = str(out.get("raw_reference", ""))[:600]
+    return out
+
+
 def aircraft_items(
-    row: dict[str, Any], staged: Path, known_tcbs: set[str]
+    row: dict[str, Any],
+    staged: Path,
+    known_tcbs: set[str],
+    bases: dict[tuple[str, str], list[tuple[str, dict[str, Any]]]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
-    """(items, notes). Notes name TCBs skipped as copies of data/."""
+    """(items, notes). Notes name TCBs skipped as copies of data/. With
+    `bases` (baseline.tcds_index), a new TCB whose TCDS data/ already holds
+    is a `tcb-rebased` diff against it, unless most of its lines differ."""
     rel = row["relpath"]
     record = _load(staged / rel) or {}
     tcbs = {
@@ -285,6 +359,11 @@ def aircraft_items(
         if _tcb_sig(tcb) in known_tcbs:
             notes.append(f"{key}: identical TCB already in data/")
             continue
+        if bases and (base := tcb_base(tcb, bases)):
+            diff = basis_diff(base[1], tcb)
+            if basis_share(diff, tcb) <= MAX_CHANGED:
+                items.append(_tcb_rebased_item(rel, tcb, base, diff))
+                continue
         items.append(
             _tcb_full_item(
                 rel, tcb, "new-file" if row["status"] == "new" else "tcb-added"

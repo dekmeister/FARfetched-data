@@ -5,9 +5,18 @@ Inputs: delta.jsonl (delta.py), fields.jsonl (fields.py), figures.jsonl
 built by items.py (modes diff, full, field) and figitems.py (mode figure);
 see there and READER.md.
 
+Known-good bases (baseline.py): an added version whose previous version is
+in data/ is an `amended` diff against it, and a new TCB whose TCDS is in
+data/ a `tcb-rebased` diff against the closest copy, instead of a full read.
+Rewrite patterns (patterns.py): a substitution repeated at least
+patterns.MIN_OCCURRENCES times in one document's word hunks is one `pattern`
+item of patterns.SAMPLE occurrences; the hunks it covers leave their items,
+and items left empty are not read. Members: OUT_DIR/patterns.json.
+
 What is read:
-  always    words, versions-added, basis-lines / references diffs, new or
-            added TCBs, field flags and unverifiable fields, figure flags and
+  always    words (less the hunks a pattern covers), pattern samples,
+            amended and tcb-rebased diffs, versions-added and new or added
+            TCBs with no base, basis-lines / references diffs, field flags and unverifiable fields, figure flags and
             unverifiable figures, and any item with a new check hit;
   sampled   --field-sample passes per verbatim/date field (stratified by
             directory), and as many over all `listed` deviation fields
@@ -86,6 +95,7 @@ from items import (  # noqa: E402
     merge_same_hunks,
     tcb_index,
 )
+from baseline import tcds_index  # noqa: E402
 from packing import (  # noqa: E402,F401
     BASE,
     DEFAULT_BATCH_TOKENS,
@@ -100,11 +110,15 @@ from packing import (  # noqa: E402,F401
 from sample import round_robin  # noqa: E402
 
 import figitems  # noqa: E402
+import patterns  # noqa: E402
 import scopes  # noqa: E402
 
 WAVE = 16  # readers dispatched at once (the harness allows 20)
 ALWAYS = {
     "words",
+    "pattern",
+    "amended",
+    "tcb-rebased",
     "versions-added",
     "basis-lines",
     "references",
@@ -231,6 +245,7 @@ def build_pools(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict], d
         json.loads(ln) for ln in args.delta.read_text(encoding="utf-8").splitlines()
     ]
     known = tcb_index(args.data)
+    bases = tcds_index(args.data)
     hits = load_hits(args.hits)
     items: list[dict[str, Any]] = []
     notes: dict[str, list[str]] = defaultdict(list)
@@ -241,7 +256,7 @@ def build_pools(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict], d
             if (dev := deviation_item(row, args.staged)) is not None:
                 items.append(dev)
         else:
-            its, nts = aircraft_items(row, args.staged, known)
+            its, nts = aircraft_items(row, args.staged, known, bases)
             items += its
             notes[row["relpath"]] += nts
     flags, passes = field_items(args.fields)
@@ -253,11 +268,15 @@ def build_pools(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict], d
         "figures": fig_pools,
         "figure_errors": fig_errors,
         "figure_capped": fig_capped,
+        "patterns": [],
     }
-    for it in dedup(merge_same_hunks(items)) + flags + fig_must:
+    items = dedup(merge_same_hunks(items))
+    for it in items + flags + fig_must:
         loc = it.get("designator", "") if it["relpath"].startswith("documents/") else ""
         if found := [h for rel in it["relpaths"] for h in hits.get((rel, loc), [])]:
             it["hits"] = found
+    items, pools["patterns"] = patterns.fold(items, random.Random(args.seed))
+    for it in items + pools["patterns"] + flags + fig_must:
         if (
             it.get("hits")
             or it["reason"] in ALWAYS
@@ -422,6 +441,7 @@ def main(argv: list[str] | None = None) -> int:
         "figure_errors": len(pools["figure_errors"]),
         # flag group -> figures not read: decided with the group's readings
         "figure_capped": pools["figure_capped"],
+        "patterns": len([i for i in picked if i["reason"] == "pattern"]),
     }
     if (
         not args.scope
@@ -440,6 +460,24 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(split, indent=1) + "\n", encoding="utf-8"
         )
         print(scopes.table(split), file=sys.stderr)
+    pats = [i for i in picked if i["reason"] == "pattern"]
+    (args.out_dir / "patterns.json").write_text(
+        json.dumps(
+            [
+                {
+                    "group": i["group"],
+                    **i["pattern"],
+                    "occurrences": i["occurrences"],
+                    "relpaths": i["relpaths"],
+                }
+                for i in pats
+            ],
+            indent=1,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     (args.out_dir / "plan.json").write_text(
         json.dumps(plan, indent=1) + "\n", encoding="utf-8"
     )
@@ -460,6 +498,8 @@ def main(argv: list[str] | None = None) -> int:
                         k: v
                         for k, v in item.items()
                         if k not in ("group", "source_key")
+                        # a pattern's members are in patterns.json
+                        and not (k == "relpaths" and item["reason"] == "pattern")
                     },
                 }
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")

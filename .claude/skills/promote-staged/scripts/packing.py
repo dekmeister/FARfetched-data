@@ -45,7 +45,8 @@ def est(item: dict[str, Any]) -> int:
             if "deviation" in item
             else "full-doc"
         )
-    return BASE[mode] + len(json.dumps(item, ensure_ascii=False)) // 4
+    base = BASE[mode] * len(item.get("samples") or [None])  # a pattern: per sample
+    return base + len(json.dumps(item, ensure_ascii=False)) // 4
 
 
 def family(relpath: str) -> str:
