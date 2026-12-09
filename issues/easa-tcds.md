@@ -113,6 +113,32 @@ coverage measure.
 
 ## Sources
 
+### ETCDS-30. A109E cites FAR 27.401 at Amendment 27, which removed it
+
+**Importance:** low · **Scope:** 1 TCDS line (EASA.R.005 Issue 26 p.26, A109E) · **Effort:** S
+
+The line reads `27.401 Amdt. 27`. Federal Register 55 FR 38964-38966 (21 Sept
+1990, effective 22 Oct 1990) removed §§27.401, 27.403 and 27.413; the FAA's
+records label that rule Amendment 27-27. The build refused the reference
+(F-20261209-01), so `tools/overrides/tcds_entries.tsv` now gives that line no
+reference for 401 and says why. `raw_reference` is unchanged. Open:
+
+- The same text `27.401 Amdt. 27` is on p.38 of the same PDF (another model's
+  basis). It never failed the build; find out why (other model, held, or
+  resolved differently) and treat it alike.
+- Nothing in the pipeline looks for other TCDS that cite a section at an
+  amendment that already removed it. Only a pinned reference fails loudly; one
+  absorbed into a wider line passes silently. Count them across the corpus.
+- What the authors meant (another paragraph, an earlier amendment) is
+  unknown. Not decidable from the sources we hold.
+- The 1990 issue (208 MB, govinfo `FR-1990-09-21.pdf`) was downloaded to the
+  session scratchpad only. The override's evidence cites it, so it needs
+  saving as a source copy in `input/` (and the backup in ETCDS-1 / PROC-10
+  covers it).
+
+**To close:** the p.38 line and the corpus count done, the FR issue kept in
+`input/`.
+
 ### ETCDS-1. Only the current issue exists, locally and upstream
 
 **Importance:** high · **Scope:** all 650 TCDS files (irreplaceable) · **Effort:** S

@@ -33,3 +33,27 @@ Line-wrap hyphens left inside words: `thermo-couples`, `igni-tion`, `Chromel- Al
 - Source: input/Regs/EASA/CS-25/CS25-18.pdf, Appendix F
 - Suggested area: issues/easa-cs.md (EASA-)
 - Promotion: held back
+
+## 2026-12-09 promote-staged (stopped at step 2b, nothing promoted)
+
+- **Scope:** whole staged tree, 479 files that would change (205 new aircraft, 1 aircraft basis-lines, 5 new documents, 64 versions-added, 4 versions-removed, 206 words, 72 metadata, 4 layout-only, 1 markup-lost, 1 fields-only, 1 figure-lines).
+- **Result:** the candidate (data/ with staged overlaid) fails to build, so nothing was promoted and no readers were dispatched (0 tokens). `build.py` on data/ alone builds.
+- **Scripts run:** delta.py, dry runs, fields.py (`title_at_revision 11 flag / 5 ok`, `provenance 88` / `effective_date 14` / `canonical_title 1` unverifiable), figcheck.py (494 figures, 8 `placement` and 3 `text-crosses-edge` flags, 0 errors; these are the same counts as on 2026-12-07), checks.py (732 hits) and scan_data.py (346 hits). Checked by script only; none of it was read.
+- **Orphans left for the user:** not classified (run stopped before step 5).
+- **Next:** fix the blocker in the pipeline or overrides, re-stage, re-run.
+
+### F-20261209-01 · blocker · references · aircraft/leonardo-s-p-a/a109e.json (staged, new)
+
+The candidate build fails with one error: `a109e.json EASA.R.005 line 4: ref 604 resolves 401 to a revision that deleted it`. The staged A109E TCB (EASA.R.005 rev 26) cites a provision (ref 604, in the FAR 27 / JAR 29 basis lines around display_order 5) whose resolved revision (401) is a deletion. The paragraph the TCDS cites is probably resolved to the wrong revision, or the deletion record is wrong (possibly from the CAR-16 rescission handling or the EASA stated-amendment work).
+- Source: not yet read against input/; `a109e.json` line 5 `raw_reference` ("27.1555 Amdt. 21; 27.1557 Amdt. 11; ...").
+- Suggested area: issues/easa-tcds.md (ETCDS-)
+- Promotion: held back (whole run, since the build fails)
+
+## 2026-12-09 promote-staged follow-up: F-20261209-01 resolved
+
+- **Cause:** the A109E TCDS (EASA.R.005 Issue 26 p.26) literally lists `27.401 Amdt. 27`. FAR 27.401 was removed at Amendment 27-27 (data/ `faa/27/401.json`, `Removed.`, 55 FR 38966), so the reference points at a deleted version and the build rejects it. Only A109E has it (checked by script across all EASA.R.005 fragments).
+- **Fix:** two rows in `tools/overrides/tcds_entries.tsv` for that line (`references` without the 401 entry, and a `notes` row stating why). `raw_reference` is unchanged. Re-ran the EASA.R.005 parse and `assemble`.
+- **Result:** the candidate (data/ with staged overlaid) now builds (resolved 78400, base 71782). `test_tcds_entries.py` passes. Checked by script; the rows were not re-read by a reader.
+- **Next:** the staged aircraft tree was regenerated, so re-run `/promote-staged` from step 1. The override change in `tools/` is uncommitted.
+
+- **Read against the Federal Register (later 2026-12-09):** 55 FR 38964-38966 (21 Sept 1990) removes §§27.401, 27.403, 27.413, effective 22 Oct 1990, so the TCDS entry names a section that did not exist at that amendment. The override's evidence now cites it. Open questions are tracked in ETCDS-30 (the p.38 occurrence, a corpus count, saving the FR issue under `input/`). This finding is closed.
