@@ -289,7 +289,8 @@ E29@CS29-11/12) and 17 `suppress` plus 16 `replace_text` rows. Left:
 - **Title-only change**: 1093's retitling at CS25-27 ("Powerplant Icing" to
   "Air intake system de-icing and anti-icing provisions") showed only
   because table noise made a version there. Emit doesn't version a title
-  change on its own: EASA-32.
+  change on its own (EASA-32, fixed 2026-12-09: emit now versions a title
+  change that isn't just case, wrap or scrambled-extraction noise).
 - **Left from the 2026-12-06 reads (F-20261206e-02, -05, -06, -08):** the
   25.143(h) table's header row is marked `|` not `!` (next bullet). N25
   Table 4 at CS25-6 has a spurious empty second column, Table 2 a `From |
@@ -325,18 +326,14 @@ rows), or `replace_text` rows writing the table, for the provisions above.
 - CS-25 Appendix F stays flat at CS25-6 (`flat-failed`): its source prints
   no `Part III –` heading (p.199 opens at "(a) Criteria for Acceptance";
   none in the text layer or as an image), so no heading rule can structure
-  it. Figures now stay near their marks (`figure-shifted`), but two are
-  off (reader, 2026-12-06): Part VI Figure 8 sits after `(3) Report the
-  flame propagation distance.`, about four paragraphs before its place
-  between (5) and (6); the five Part II seat-cushion figures (p.194-198)
+  it. Figures now stay near their marks (`figure-shifted`), but one is
+  still off (reader, 2026-12-06; Figure 8 fixed 2026-12-09): the five Part II seat-cushion figures (p.194-198)
   follow the end of Part III's text. Also at CS25-6, about 16 Part V/VI
   figures sit between a run-in heading and its body (`(b) Test apparatus (1)
   Radiant panel test chamber.` / `(2) Radiant heat source.`, Pilot Burner,
   Thermocouples, Test burner, Nozzle; the figure precedes the heading, CS25-6
-  pp.213-214); at CS25-11 the caption numbers `3` and `4` (Part II,
-  pp.198-199) and `4.` (Part IV, p.213) are dropped as if they were figure
-  labels (F-20261206e-01), and the running header `Appendix F (continued`
-  stays before a figure. CS27-10's 573 opens with its wrapped title line
+  pp.213-214); (the CS25-11 caption numbers and the `Appendix F (continued` header are
+  fixed, 2026-12-09). CS27-10's 573 opens with its wrapped title line
   `Rotorcraft Structures` as text (see EASA-6). A `break_before` row for the missing
   heading's place, or accept. CS25-8 and -12 are structured since the
   2026-12-06 column fixes (F-20261206-02).
@@ -415,33 +412,40 @@ ETCDS-24). Whether CS-27 Amendment 3 changed 27.561 isn't checked.
 **To close:** fix the layout, check 27.561 at CS27-3 against the source,
 re-stage CS-27.
 
-### EASA-32. The spurious-version collapse drops a title change
-
-**Importance:** medium · **Scope:** 1 provision held (25.1093@CS25-27); others unchecked · **Effort:** S
-
-The collapse of versions that differ only by table markup, figure ids or wrap
-hyphens (2026-12-06; 145, 397, 509, 511, C25, R25, E29 were promoted) compares
-words and the title. Staged `1093.json` drops the CS25-27 version and sets
-`canonical_title` to "Powerplant Icing", though CS25-27 and CS25-28 print "Air
-intake system de-icing and anti-icing provisions" (data/'s CS25-27 has it).
-The text is word-identical, so the collapse is right for the words and wrong
-for the title (F-20261206e-03). The other seven collapses kept their title.
-
-**To close:** make emit keep the later title when it removes a version, or keep
-the version when the title differs (with EASA-30's rule on figures); re-stage
-1093 and promote. Check candidate: a staged version list that isn't a superset
-of data/'s unless the removed version is text- and title-identical (PROC-21).
-
 ### EASA-33. Figure crops that include the neighbouring caption
 
-**Importance:** low · **Scope:** 3 crops in held files (CS-25 O25, F25@CS25-11) · **Effort:** S
+**Importance:** low · **Scope:** none known in CS-25 after the 2026-12-09 fix · **Effort:** S
 
-O25 figures `8b84ae15efee01a4` and Fig 1 clip the top of the caption word
-"Content"; two F25@CS25-11 crops carry the printed footer "FIGURE 3"
-(`43e941e522592d27`, CS25-11.pdf p. 198) and "FIGURE 4" (`ea988e227ec5f279`,
-p. 199) inside the image (F-20261206e-09). Placement of the figures on 34.01,
-34.02 and one more batch was checked by script and crop only.
+Fixed 2026-12-09 for CS-25 (F-20261209-06): the whitened sliver now takes its
+anti-aliased fringe with it (`figure_pixels.fringe`), and a bare `FIGURE` word
+with its number set apart is no running header (`cs_headers`), so F25@CS25-11
+keeps its caption numbers as text. A scan of the 238 staged CS-25 figures
+finds no mark in the top or bottom row outside a drawn frame. CS-23/27/29 not
+re-scanned.
 
-**To close:** tighten those crops (the `figure_pixels.py` border rule covers
-only ink touching the edge) or add figures.tsv bbox rows; re-stage with
-F25/O25.
+**To close:** scan the other CS figure sets after their next re-extract, then
+delete this item.
+
+### EASA-35. CS-25 findings left from F-20261209-02..06 (2026-12-09)
+
+**Importance:** medium · **Scope:** CS-25 re-stage · **Effort:** M
+
+- **Stale column-text cache (cause of F-20261209-03):** fixed; `text_cached`
+  now compares a code fingerprint. A forced CS-25 re-extract was run.
+- **Regressions from the 2026-12-07 EASA-17 table work, not promotable yet:**
+  509 gets 6 versions (loose-word towing tables), 511 gets 3 and the title
+  "unsymmet- rical", 405 and 1391 lose CS25-27, L25 gains CS25-28 titled
+  "Strength Value". Five `override_stale` rows (331@CS25-21 x3, 331@CS25-27,
+  1453@CS25-4).
+- **Version drops promote now flags (`LOST`):** F25 CS25-11 (a caption-digits
+  difference only; right to lose, F25 gains CS25-18 with the CS25-17 words),
+  A25 CS25-4, O25 CS25-17/-18 (manifest fix). Decide, or add suppress rows.
+- **F25 Part IV (f)(1)/(f)(2) calibration and heat-release formulas** are
+  garbled: TEXT-11 EASA phase (`$$...$$` replace_text rows, read from the PDF).
+- **`Part III – T Test Method`** stray `T` in F25 CS25-8/11/12/17/18 (also in
+  data/).
+- **CS25-6 App F** is flat-failed (no Part III heading, EASA-14), so
+  `FIGURE 5 (a) Criteria...` runs on; Figure 8 now sits between (5) and (6).
+- **title_change versions not yet checked against their PDFs:** CS-23 851,
+  CS-27 1470, CS-29 975 (carburettor/carburetor); re-check at their next
+  re-extract.
